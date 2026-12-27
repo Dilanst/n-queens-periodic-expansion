@@ -38,3 +38,4 @@ residue classes:
 ## License
 
 The code in `lean/`, `certificate/`, `certificate_checks/`, `b3/` and `numerics/` is distributed under the MIT License.
+The exception is the folder `lean/fuentes/SoporteL2/`: its three modules come from Mathlib and keep the Apache License 2.0.

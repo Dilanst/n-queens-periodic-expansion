@@ -49,3 +49,8 @@ sources.
 The 536 modules listed in `previous_modules.txt` are identical to those of the formalization of *Completability of the final
 layers in the n-queens problem*, in the folder `es/lean_completabilidad_ultimas_capas/fuentes` of
 [n-queens-last-layers](https://github.com/Dilanst/n-queens-last-layers).
+
+The three modules in the folder `fuentes/SoporteL2` come from Mathlib, at the same revision, and keep its license, Apache 2.0, which
+is in that folder. `Continuas.lean` and `Interior.lean` are identical to the files `LpSpace/ContinuousFunctions.lean` and
+`StronglyMeasurable/Inner.lean` of `Mathlib/MeasureTheory/Function`. `L2Space.lean` is the file with the same name, with two imports
+changed.
