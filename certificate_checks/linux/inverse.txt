@@ -1,0 +1,26 @@
+p max 1.40675 row 1.04901 err 1.57196e-08
+Z max 1.46965 row 0.876423 err 0.0909395
+defect max 1.03491e-07 row 1.22405e-08 err 1.0349e-07
+validated radius 1.65237e-07
+defect max 1.2112e-07 row 2.30248e-08 err 1.2112e-07
+validated radius 3.86736e-07
+D max 0.669094 row 0.427293 err 1.37993e-07
+O max 0.997817 row 0.682617 err 1.37993e-07
+B+ max 2.22582 row 0.936917 err 9.1939e-06
+B- max 0.555556 row 0.306733 err 1.57196e-08
+Bi max 1.10152 row 0.641568 err 1.76713e-06
+defect max 1.35231e-05 row 5.682e-06 err 1.35231e-05
+validated radius 5.71219e-05
+defect max 1.99827e-08 row 6.30645e-09 err 1.99827e-08
+validated radius 2.52654e-08
+defect max 1.96354e-06 row 3.99153e-07 err 1.96354e-06
+validated radius 4.29045e-06
+joint defect 0.000462022 0.000623355 8.42043
+joint defect 0.00018993 0.000292417 3.15549
+up max 5.84792 row 3.22494 err 0.00157179
+um max 0.472659 row 0.264365 err 2.52654e-08
+uo max 1.9838 row 1.18516 err 0.000230817
+ir max 3.32821 row 2.14681 err 0.000867017
+io max 1.29404 row 0.816619 err 0.00013272
+oo+ max 4.5482 row 2.21635 err 0.00086016
+oo odd max 2.25955 row 1.155 err 0.000375246

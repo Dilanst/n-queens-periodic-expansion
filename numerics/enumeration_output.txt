@@ -1,0 +1,3 @@
+connected diagrams of cost one: 2158
+resolved forms: 474  with nonzero total weight: 474
+by number of roots: {0: 34, 1: 158, 2: 280, 4: 2}

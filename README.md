@@ -4,11 +4,17 @@ Dilan Steven Mejia
 
 DOI: [10.5281/zenodo.25677288](https://doi.org/10.5281/zenodo.25677288)
 
-This repository contains the Lean 4 formalization of the main theorems of the paper.
+This repository contains the Lean 4 formalization of the main theorems of the paper, the programs of its two computer-assisted
+proofs, and those that give its numerical estimates.
 
 | Folder | Contents |
 |---|---|
 | `lean/` | The Lean 4 project (Lean 4.19.0, Mathlib `c44e0c8`): sources, fingerprints, and a file that shows the statements and their axioms |
+| `certificate/` | The interval computation of Appendix J, which is part of the proof of Theorem 2.4 |
+| `certificate_checks/` | The same computation repeated under Linux, and an exact check that its cells cover the domains |
+| `ROWS.md` | Which integral of the paper each of the 49 rows of the certificate encloses |
+| `b3/` | The exact integration that proves Proposition J.2, the enclosure of b₃ |
+| `numerics/` | The programs and the finite values that give Table 4. They are estimates without error bounds, and no proof uses them |
 
 ## Verified results
 
@@ -22,8 +28,12 @@ This repository contains the Lean 4 formalization of the main theorems of the pa
 | Corollary 2.3: every period is even | `Elemental.periodoPar` | B₂ ≠ 0 | `Corolario3.lean` |
 
 All the proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. Section 5.4 of the paper says what the
-formalization covers and what it does not. The bounds for B₂ and b₃ are not formalized.
+formalization covers and what it does not. The bounds for B₂ and b₃ are not formalized. The first is proved with the interval
+computation of `certificate/`, and the second with the exact integration of `b3/`. Together they give the order of the six
+residue classes:
+
+    c₃(2) = c₃(4) < c₃(0) < c₃(1) = c₃(5) < c₃(3)
 
 ## License
 
-The code in `lean/` is distributed under the MIT License.
+The code in `lean/`, `certificate/`, `certificate_checks/`, `b3/` and `numerics/` is distributed under the MIT License.
