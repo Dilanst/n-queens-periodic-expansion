@@ -1,0 +1,82 @@
+\subsection{The trace, and the faces of a field on the lines}
+
+We turn to the term with the trace in~\eqref{eq:motion-functional}. The matrix
+\(K_{\rm det}=X_1-\diag(\widehat A_1)\mathcal H_n\) does not depend on \(z\). Its crossing matrix \(X_1\)
+has the weight \(h g_1\), where
+\[
+ A_1=3q,\qquad
+ \xi=(I+\mathcal H)^{-1}3q,\qquad
+ g_1=p_1+3p^2=6p^2-p\,\mathcal T\xi.
+\]
+Here \(\widehat A_1\) is the sample of the continuous field, whereas in the finite list of sources the
+integral of \(p^2\) along a line remains a discrete sum until the face is taken. By cyclicity and
+\(\mathcal H_n L_z=(I-L_z)/z\),
+\[
+ \tfrac12\tr(L_z K_{\rm det})
+ =\tfrac12\tr((I+E_n-d_z)X_1)
+ -\tfrac1{2z}\tr\big(\diag(\widehat A_1)(d_z-E_n)\big).
+\]
+The trace of \(X_1\) vanishes. The terms with \(E_nX_1\) and \(\diag(\widehat A_1)E_n\) are sums over a
+single cell and over a single axial line, respectively, so they have zero parity. In \(d_z X_1\) the two
+orders of a crossing cancel the divisor two. Hence
+\begin{equation}\label{eq:ot-trace}
+ \mathfrak B_z\big(\tfrac12\tr(L_z K_{\rm det})\big)
+ =-\mathcal D_z(g_1)-\frac1{2z}\mathcal K_z(A_1).
+\end{equation}
+The apparent pole at zero is removable, by~\eqref{eq:ot-face}.
+
+The weight \(g_1\) contains the term \(p\,\mathcal T\xi\), the product of \(p\) and of the sum of a field
+over the four lines of the cell. For weights of this form the functionals \(\mathcal D_z\),
+\(\mathcal A_z\) and \(\mathcal K_z\) are related.
+
+\begin{lema}\label{lem:reduction}
+Let \(v\) be a symmetric, bounded and measurable field on the lines, with a value at every point. For
+every \(z\) in \(\Omega\),
+\begin{equation}\label{eq:ot-reduction}
+ \mathcal D_z(p\,\mathcal T v)=\mathcal A_z(v)-\mathcal K_z(v)/z ,
+\end{equation}
+where the quotient is defined at \(z=0\) by continuity.
+\end{lema}
+
+\begin{proof}
+Since \(\mathcal K_z\) contains the factor \(z^2\), we may assume that \(z\ne0\). By linearity,
+\(\mathcal D_z(p\,\mathcal T v)-\mathcal A_z(v)\) is the value of \(\mathcal P_z\) on the weights
+\(p(X)(v_i(X_i)+v_j(X_j))\), \(i<j\). In its first integral \(p(P_0(c))=w(c)\), and the terms with \(v_C\)
+give \(z\int_c v_C(c)w(c)^2T_c\), because \(T_c=g_D+g_A\). This is minus the first term of
+\(\mathcal K_z(v)/z\). With \(P=P_0(c)\), it remains to prove that
+\[
+ \begin{split}
+ -2\int_{-1}^1 v_D(s)L_{DD}(s,s)\,ds={}&\int_c w(c)^2\sum_{j\in\mathcal O}g_j(c)v_j(P_j)\\
+ &+z\int_X p(X)\big(v_D(X_D)+v_A(X_A)\big)L_{DA}(X_D,X_A).
+ \end{split}
+\]
+
+By~\eqref{eq:pa-kernels} and the definition of the kernels by their sections, \(V+zK_oV=zK_o\) at every
+pair of oblique labels. Apply this identity to the sum of the two unit masses on the oblique lines through
+\(P_e(t)\). By~\eqref{eq:pa-contact} we obtain \(G^e=zK_oF^e\). In particular,
+\[
+ F_D^0(s,t)=\delta(s+t)-z\int_{-1}^1(K_o)_{DA}(s,a)F_A^0(a,t)\,da ,
+\]
+where the integral is a bounded function of \(s\) and is defined at every point. Substitute this for the
+first factor in \(L_{DD}(s,s)=\int_0^1w(t)^2F_D^0(s,t)F_D^1(s,t)\,dt\). The deltas of the two factors are
+at \(s=-t\) and \(s=1-t\), so they never coincide. The first one gives
+\(F_D^1(-t,t)=-G_D^1(-t,t)=-g_D(t)\). In the other term \((K_o)_{DA}(s,a)\) is \(p(X)/2\) at the cell with
+\(X_D=s\) and \(X_A=a\), and it vanishes if there is no such cell in the board, while \(ds\,da=2\,dX\).
+Each \(F\) is a sum of a point mass and a bounded density, so the order of integration can be changed, and
+\[
+ \int_{-1}^1 v_D(s)L_{DD}(s,s)\,ds
+ =-\int_c w(c)^2g_D(c)v_D(P_D)
+  -z\int_X p(X)v_D(X_D)L_{AD}(X_A,X_D).
+\]
+Here \(L_{AD}\) includes its double delta.
+
+Reflection of the columns exchanges the two oblique families. It gives \(g_D(1-c)=g_A(c)\) and
+\(L_{AD}(a,s)=L_{DA}(a,s)\). In the last integral we may therefore replace \(v_D(X_D)L_{AD}(X_A,X_D)\) by
+\(v_A(X_A)L_{DA}(X_D,X_A)\). Reflection of the rows gives \(L_{DA}(x,y)=L_{DA}(-y,-x)\). It leaves this
+integral unchanged and replaces \(v_A(X_A)\) by \(v_D(X_D)\). By the reflection of the columns, \(g_Dv_D\)
+can also be replaced by \(g_Av_A\) in the first integral. The mean of the two forms is minus one half of
+the right-hand side above. This proves the identity, and with it~\eqref{eq:ot-reduction}.
+\end{proof}
+
+The proof does not use the power series in \(z\), nor any regularity of \(v\). This will be needed in
+Appendix~\ref{app:adjoint}, where the lemma is applied at \(z=1\) to a field with a corner.

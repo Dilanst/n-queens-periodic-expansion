@@ -1,0 +1,55 @@
+\subsection{Two contacts on different paths}
+
+There remain the pairs of two contacts. Suppose first that they use the columns of the two roots and lie
+on different paths. The column ports of both sites are then used. If the continuation of each contact ends
+at the other site, the product of the signs of the contacts is \((-1)^{i_X+i_Y}\). The remaining pair must
+be the identity on \(R\), since with an oblique path or an oblique identity alone a unit diagonal step is
+still possible. With this identity, the row of a direct contact differs from the common row of the roots
+by \(\pm(c-d)\), which is not identically zero. No pair counted here is therefore a repetition of a pair
+with a root row.
+
+Write \(X=(r,c)\), \(Y=(r,d)\) and \(W(r,c,d)=p(r,c)p(r,d)w(c)w(d)\). The row identity changes the sign of
+the outer factor, and we obtain
+\begin{equation}\label{eq:pa-separate}
+ B_{\rm sep}=\frac{z^2}{2}\int W
+    \sum_i F_i^0(Y_i,c)\sum_j F_j^1(X_j,d)\,dr\,dc\,dd ,
+\end{equation}
+where the sums are over \(\mathcal O\). Let \(q=|c-d|\), \(g=\sum_i G_i^0(Y_i,c)\) and
+\(k=\sum_j G_j^1(X_j,d)\). Almost everywhere, the deltas of the first sum fix \(r=q\) and those of the
+second fix \(r=1-q\). Hence
+\[
+ \begin{aligned}
+ B_{\rm sep}=\frac{z^2}{2}\bigg[&
+   \int Wgk\,dr\,dc\,dd
+   -\int (Wk)_{r=q}\,dc\,dd\\
+   &-\int (Wg)_{r=1-q}\,dc\,dd
+   +\int_0^{1/2} W(1/2,c,c+1/2)\,dc\bigg].
+ \end{aligned}
+\]
+In the last integral both deltas are present, so \(r=q=1/2\). Each sign of \(c-d\) has the Jacobian
+\(1/2\), and the two contributions agree, as one sees by interchanging the columns.
+
+\subsection{Two contacts joined by oblique lines}
+
+Suppose now that both contacts lie on the path from \(X_C\) to \(Y_C\). The part of the path between them
+must consist of crossings of two oblique lines. If there is no crossing between them, both contacts use
+the same oblique line. This forces \(|c-d|=1\) and a second collapse, so the section has measure zero. For
+\(k\ge1\) intermediate crossings, the \(k+1\) oblique labels satisfy \(k\) equalities of parity. The
+density \(2^{-k}\) and the sign \((-1)^{k+3}=(-1)^{k+1}\) give the factor \(z^2 w(c)w(d)T(P_0(c),P_1(d))\)
+for the path. Before the section is imposed, the oblique labels of the two contacts are free real
+variables, so neither contact repeats the row of a root.
+
+The remaining sign is \((-1)^{j_X+j_Y}\). If there are fewer than two identities, it is fixed only by a
+row identity together with a transmission of the parity along the other path, since otherwise a diagonal
+step with an odd displacement of the columns is allowed. The possible pairs of identities are \(\{R,D\}\),
+\(\{R,A\}\) and \(\{D,A\}\), and each of them merges the roots. With \(T_*(c,d)=T(P_0(c),P_1(d))\) we
+obtain
+\begin{equation}\label{eq:pa-oblique}
+ \begin{aligned}
+ B_{\rm O}=\frac{z^2}{2}\bigg[&
+  \int W(r,c,d)T_*(c,d)T((r,c),(r,d))\,dr\,dc\,dd\\
+  &-3\int p(r,c)^2 w(c)^2 T_c\,dr\,dc\bigg].
+ \end{aligned}
+\end{equation}
+In the second integral the pair \(\{D,A\}\) has the same measure as the other two, by the rule for two
+identities given after Proposition~\ref{prop:two-sites}.

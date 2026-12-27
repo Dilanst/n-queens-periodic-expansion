@@ -1,0 +1,61 @@
+\subsection{One root row and one contact}
+
+Suppose next that one extreme is the row of a root and the other is a contact through the column \(X_C\)
+of a root. If its continuation ends at \(Y\), the contact has the sign \((-1)^{j_X}\chi_Y\). It can be
+paired with the row \(X_R\) if \(\chi_X=\chi_Y\), and with the row \(Y_R\) if \(j_X\equiv j_Y\pmod2\). The
+column port at \(X\) is already used. Without an identity, or with a single oblique identity, an odd
+displacement of the columns is still possible. The second pairing therefore requires a row identity
+together with the transmission of the parity, or two identities that merge the roots. In either case the
+two root rows coincide, so it is enough to consider the first pairing.
+
+Put \(X=P_0(c)\), \(P=P_1(c)\) and \(Y=(s,d)\). By reflection of the columns we may assume that the path
+of the contact ends at the line \(D\) of \(Y\). The only other oblique line at \(Y\) is then \(A\). The
+character \(\chi_X\chi_Y\) must be transmitted by one of the other two pairs, either by a path from \(i\)
+at \(X\) to \(A\) at \(Y\) or by the identity on \(A\). Indeed, the only axial identity that is available
+is that of \(R\), and it is not sufficient by itself. The last pair ends on an axis of \(Y\). Put
+\[
+ \begin{aligned}
+ B&=\sum_{\gamma\in\mathcal O}V_{\gamma D}(P,Y),&
+ Q_i&=V_{iA}(X,Y),\\
+ N_i&=\sum_{\substack{a\in\{R,\bar i\}\\ b\in\{R,C\}}}U_{ab}(X,Y),&
+ \delta_i&=\delta(X_i-Y_i).
+ \end{aligned}
+\]
+Either root can supply the column, and the path of the contact can end on either oblique line. These two
+choices multiply the outer factor \(-1/2\) by four. Hence
+\begin{equation}\label{eq:pa-one}
+ \begin{aligned}
+ B_{\rm one}
+ &=-2z\int w(c)^2p(Y)
+   \bigl[\delta(P_D-Y_D)-B\bigr]\,\Psi\,dc\,ds\,dd,\\
+ \Psi&=\sum_{i\in\mathcal O}
+  (Q_i-\mathbf1_{\{i=A\}}\delta_A)(N_i-\delta_R).
+ \end{aligned}
+\end{equation}
+When the deltas are resolved, \(B_{\rm one}\) becomes the sum of the six integrals in
+Table~\ref{tab:una-raiz}. Each of them has the common factor \(-2z w(c)^2p(s,d)\), and the free variables
+carry Lebesgue measure.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Free variables & Substitution & Remaining factor\\
+\midrule
+\(c,s,d\) & none & \(-B\sum_i Q_iN_i\)\\
+\(c,d\) & \(s=0\) & \(B\sum_i Q_i\)\\
+\(0\le d\le c\le1\) & \(s=1+d-c\) & \(\sum_i Q_iN_i\)\\
+\(0\le d\le c\le1\) & \(s=c-d\) & \(BN_A\)\\
+\(c\) & \(s=0,\ d=c\) & \(-B\)\\
+\(1/2\le c\le1\) & \(s=1/2,\ d=c-1/2\) & \(-N_A/2\)\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:una-raiz}\par\nobreak\smallskip\nobreak
+\textbf{Table \thetable.} Integrals for one root row and one contact.
+\end{center}
+In the first, third, fourth and sixth rows, \(N_i\) contains the direct crossing of the row of \(X\) with
+the column of \(Y\). Its cell \((0,d)\) lies on the boundary of the board along the whole section, and the
+crossing has its full weight, by the convention stated after~\eqref{eq:pa-kernels}. The fifth row comes
+from two identities between the sites. In the last row the identity on \(A\) and the contact with \(D\)
+give \(s+d=c\) and \(s-d=1-c\), a system whose determinant has modulus two. The row identity together with
+\(s-d=1-c\) would force \(c=1\) and \(d=0\), a section of measure zero, so the remaining products of
+deltas do not contribute.

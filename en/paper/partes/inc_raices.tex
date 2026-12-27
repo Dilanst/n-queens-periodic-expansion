@@ -1,0 +1,52 @@
+\begin{proposicion}[Possible contents]\label{prop:contents}
+On the full integer lattice of any such word at cost one, a difference of two row or column coordinates
+has content \(0,1,2\) or \(3\). The same holds when either coordinate is a free axial index. Content zero
+means that the forms agree identically. Content three requires two sites with three ports each, which we
+call cubic, one identity between them, and two direct crossings between them. In particular, every
+occurrence has degree two in \(z\).
+\end{proposicion}
+
+\begin{proof}
+We use the bounds for the cost and the rank in~\cite[Lemma~A.1]{c2}. The reduction is given in detail,
+because an additional condition on the parity of a step would change its content.
+
+\paragraph{How many different sites are possible?} Merge the sites whose positions agree as linear forms
+on the solution space of the identities, and call the resulting groups \emph{roots}. Two different roots
+may still coincide for some values of the variables, and these terms are included in the sum. Every marked
+component has positive integer cost, so at cost one the products in~\eqref{eq:marked} have a single
+factor. The pair of sites of cost zero in the first example of Section~\ref{sec:contracciones} does not
+occur here. With the notation of that section and \(x_*=x_b+x_d\), we have
+\[
+ 1=\mathfrak r-q-f+k+x_b,\qquad q+2f+2x_*\le4.
+\]
+Suppose that there are \(p_0\ge2\) roots. Let \(a_i\) be the number of sites in the root \(i\), and let
+\(b_i\) be the number of directions in which it is joined to other roots by identities, directly or
+through a common knot. The rank argument in the proof of~\cite[Lemma~A.1]{c2} gives
+\[
+ \mathfrak r\ge2(q-p_0)+\sum_i\mu(b_i),\qquad
+ 1\ge\sum_i\big(a_i-2+\mu(b_i)+D_i/2\big)+(f+x_*)/2 ,
+\]
+where \(\mu(0),\ldots,\mu(3)\) are \(0,1/2,1,5/4\), and \(D_i=(3-b_i)_+\) for a single site,
+\(D_i=\mathbf1_{\{b_i=0\}}\) otherwise. Two roots joined in two different directions would be the same
+root, so \(b_i\le p_0-1\). A single site contributes \(1/2\) for \(b_i\le2\) and \(1/4\) for \(b_i=3\). A
+multiple root contributes at least \(a_i-3/2\). Three roots would therefore cost at least \(3/2\), and
+they are excluded.
+
+Four roots require \(q=4\), \(f=x_*=0\) and three directions at each root. Then \(\mathfrak r\ge5\) and
+\(k=0\). All six pairs of roots are joined, and one direction can occur twice only on opposite edges of
+this complete graph. Since there are four directions and six edges, at least two directions are repeated,
+and the corresponding pairs of parallel edges form a parallelogram, which is not degenerate for generic
+values of the variables. Its diagonals have distinct directions. If one side were axial and the other
+oblique, their vectors could be taken to be \((s,0),(t,t)\). One diagonal would have to be vertical,
+forcing \(s=\pm t\), and the other would have absolute components \(2|t|,|t|\), which is impossible. For
+two axial sides the oblique diagonals require equal absolute lengths. For two oblique sides the axial
+diagonals require equal absolute coordinate steps. In either case the step can be any integer before the
+configuration is restricted to the board, and all the differences within one axial family are zero, one or
+two times the step.
+
+With two roots the same inequality forces \(f=x_*=0\). If the two roots share a direction, there is
+exactly one equation besides the \(2(q-2)\) equations inside the roots, and hence
+\begin{equation}\label{eq:two-links}
+ k=4-q\le2 .
+\end{equation}
+The case of two roots without a common direction has to be considered as well.

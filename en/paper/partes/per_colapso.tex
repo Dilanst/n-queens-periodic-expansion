@@ -1,0 +1,70 @@
+\begin{proof}
+We first compute the error that is made along the fibers, when the sum over the common translation is
+replaced by the integral \(G\). Over \(y=z'/n\), \(z'\in\Lambda_0\), the two ends of the fiber are
+multiples of \(h\), and the points of the sum are the midpoints of all the mesh intervals of the fiber. If
+the two ends are equal, both the integral and the sum are zero. Let \(J_v(y)\) denote the jump of
+\(\partial_t f\) at a transverse cut in the open interval. We claim
+\begin{equation}\label{eq:translation-error}
+ \begin{split}
+ n^2\left(W_n(f)-h^{d-1}\sum_{z'\in\Lambda_0}G(z'/n)\right)
+ &=-\frac1{24}\int_{V\cap[0,1]^a}\partial^2_{t,{\rm reg}} f\,dx_\Lambda\\
+ &\quad-\frac1{16}\int\sum_{v\ {\rm interior}}J_v(y)\,dy+o(1).
+ \end{split}
+\end{equation}
+For the regular part we use the argument with averages over cells of Lemma~\ref{lem:wall}, where now all
+the coordinates of the base are rounded to lattice points. We consider the complete cells of the sampled
+fiber and extend the error by zero elsewhere. After the ramps have been subtracted, the scaled difference
+is bounded, also when the fiber has a single cell or is parallel to a wall. The faces of the cube
+\([0,1]^a\) have relative measure zero in \(V\), since the common translation crosses them. Almost every
+interior point of a piece admits the quadratic approximation relative to \(V\). Hence the integral of the
+regular part has the first limit in \eqref{eq:translation-error}.
+
+For a transverse cut, \(2nv=n-z'_i-z'_j\). The cut is therefore either at a node of the mesh or at the
+midpoint of an interval. In~\eqref{eq:fiber-midpoint} only the cuts at midpoints contribute, with the
+value \(-J_v(y)/8\). Let \(e_R\) be the vector with ones in the row coordinates and zeros in the column
+coordinates. Then \(e_R-(e_R)_1\mathbf1\in\Lambda_0\) changes \(z'_i+z'_j\) by one modulo two. In either
+parity of \(n\), exactly half the classes of \(\Lambda_0/2\Lambda_0\) give a midpoint for this cut, each
+with the same limiting integral after normalization by class density. This gives the factor \(1/16\)
+in~\eqref{eq:translation-error}. The argument considers one cut at a time and does not assume any
+independence between them.
+
+If several cuts coincide identically, the total jump is used. A transverse cut cannot coincide with an end
+of the fiber on an open region of the base. This would require the linear forms \(y_i+y_j\) and \(2y_k\)
+to agree on the base, where \(y_k\) is the maximum or the minimum, and the translation by
+\(e_R-(e_R)_1\mathbf1\) shows that they do not, since it changes the parity of the first one. The other
+points of the base at which a cut meets an end, two distinct cuts meet, or a parallel wall passes through
+the fiber have normalized mass \(O(h)\), because they lie in strips of width \(O(h)\), and their scaled
+contribution per fiber is bounded. If the base has dimension zero there are no transverse cuts, since a
+transverse cut requires that rows and columns can be translated independently. This proves
+\eqref{eq:translation-error} in all cases.
+
+It remains to identify the jumps of \(\nabla G\) in~\eqref{eq:wall}. Consider first the points at which
+the fiber has positive length. The two contributions of a moving interior cut cancel, because \(f\) is
+continuous. When two cuts change order or a cut reaches an end, the interval on which the formula changes
+has length tending to zero, and the one-sided derivatives of the integrand stay bounded; on the other
+intervals the limit follows by dominated convergence. The contributions of the two outer ends are
+continuous as long as the same coordinates are the maximum and the minimum. Thus \(\nabla G\) can jump
+only where the maximum or the minimum changes, or at a parallel cut, and all these walls lie in
+homogeneous planes \(y_i-y_j=0\).
+
+Now consider the active part of a plane \(P\) on which a fiber collapses. On one side the fiber has length
+\(1-g_P\nu\cdot y\), and on the other side it is empty. When \(G\) is differentiated, the integral of the
+derivative of \(f\) tends to zero, and the boundary terms tend to \(-g_P\nu f(y+a(y)\mathbf1)\). The
+exterior gradient is zero. With the sign convention of Lemma~\ref{lem:wall} this gives \(j_P=g_P
+f(y+a(y)\mathbf1)\). If two pairs of coordinates give the same hyperplane, the two linear forms agree on
+the base, so there is a single jump. The intersections of distinct planes have measure zero on the face.
+
+The constant \(C_{\rm reg}\) is the sum of the two terms on the right-hand side
+of~\eqref{eq:translation-error} and of the contribution of the homogeneous walls,
+\[
+ -\frac1{12}\sum_{P:\,c=0}\int_P j_P\,d\lambda_P ,
+\]
+where \(\widetilde B_2(0)=1/6\). The remaining terms in~\eqref{eq:wall} give~\eqref{eq:collapse}.
+\end{proof}
+
+A face of content one gives the same value for all \(n\). For a face of content two, the value for even
+\(n\) minus the value for odd \(n\) is \(-J_P/4\). For a face of content three, the value when \(3\mid n\)
+minus the value for the other \(n\) is \(-J_P/3\). In both cases the result must still be multiplied by
+the factor, with its sign, of the word. Since the error term in~\eqref{eq:collapse} is not uniform in the
+word, we shall use this formula only at a fixed degree, and Appendix~\ref{sec:third} extends the result to
+the full inverse.

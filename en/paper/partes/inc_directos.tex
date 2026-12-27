@@ -1,0 +1,111 @@
+\subsection{The direct pairings of content two}\label{sec:direct}
+
+There is one family of contributions to \(B_2\) that can be listed completely. Take two sites with three
+ports each, in a given order, and join them by one identity. Pair each of the other two ports of the first
+site with a port of the second by a direct crossing \(M_n\). We call these the \emph{direct pairings}.
+They have cost one and degree two in \(z\), and the twelve pairings of Proposition~\ref{prop:thirds} are
+among them. They can be counted as follows. Fix the family of the line that the two sites share. The two
+crossings use different ports at each site, and each of them joins lines of different families. Since
+three families remain at each site, there are nine choices. The set \(\mathcal D\) of direct pairings
+therefore has \(36\) elements. Put
+\begin{equation}\label{eq:Jax-Job}
+ \begin{aligned}
+ J_{\rm ax}&=\int_0^{1/2}
+     p(1/2,c)\,p(1/2,c+1/2)\,p(0,c)\,p(1,c+1/2)\,dc,\\
+ J_{\rm ob}&=\int_0^{1/2}
+     p(r,0)\,p(r+1/2,1/2)\,p(r,1)\,p(r+1/2,0)\,dr .
+ \end{aligned}
+\end{equation}
+
+\begin{proposicion}[Direct part of the parity coefficient]\label{prop:direct}
+The direct pairings contribute \(z^2B_{2,\mathcal D}\) to the coefficient of \((-1)^n\) in the second mesh
+coefficient, where
+\begin{equation}\label{eq:direct}
+ B_{2,\mathcal D}=\frac{4J_{\rm ax}+8J_{\rm ob}}8
+   =\tfrac12J_{\rm ax}+J_{\rm ob}>0 .
+\end{equation}
+\end{proposicion}
+
+\begin{proof}
+We use the notation \(XY\) introduced in the proof of Proposition~\ref{prop:thirds}, and give the
+positions relative to the first root, with the row first. When the two sites share a row, they lie at
+\((0,0),(0,v)\), and the possible crossings are
+\[
+ \begin{array}{lll}
+ CD:\ (-v,0), & CA:\ (v,0),  & DA:\ (v/2,v/2),\\
+ DC:\ (v,v),  & AC:\ (-v,v), & AD:\ (-v/2,v/2).
+ \end{array}
+\]
+When they share a difference line, they lie at \((0,0),(s,s)\), and the possible crossings are
+\[
+ \begin{array}{lll}
+ RC:\ (0,s), & RA:\ (0,2s),  & CA:\ (2s,0),\\
+ CR:\ (s,0), & AR:\ (s,-s),  & AC:\ (-s,s).
+ \end{array}
+\]
+Transposition gives the pairings with a common column, and reflection those with a common sum line.
+
+As in that proof, the lattice of each pairing is parametrized bijectively by two integer translations and
+a step, which can have either sign. In the second list the step is \(s\). In the first list it is \(v\),
+unless two oblique lines cross, in which case \(v=2s\) and the step is \(s\). Let \(w_R\) and \(w_C\) be
+the numbers of steps that the four cells span in the row coordinate and in the column coordinate. These
+widths are given in Table~\ref{tab:anchuras}. Once the symmetric cases have been added, twelve pairings
+have widths two and one in some order, six have widths \((2,2)\), six have widths \((1,1)\), and the
+remaining twelve have one width equal to three. The last twelve are the pairings of
+Proposition~\ref{prop:thirds}.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Common line & Pairs of crossings & \((w_R,w_C)\)\\\midrule
+Row & \(\{CD,DC\},\ \{CA,AC\}\) & \((2,1)\)\\
+ & \(\{CD,AC\},\ \{CA,DC\}\) & \((1,1)\)\\
+ & \(\{DA,AD\}\) & \((2,2)\)\\
+ & \(\{CD,DA\},\ \{CA,AD\},\ \{DC,AD\},\ \{DA,AC\}\) & \((3,2)\)\\\midrule
+Difference line & \(\{RC,CA\},\ \{CR,AC\}\) & \((2,1)\)\\
+ & \(\{RC,AR\},\ \{CR,RA\}\) & \((1,2)\)\\
+ & \(\{RC,CR\}\) & \((1,1)\)\\
+ & \(\{RA,AC\},\ \{AR,CA\}\) & \((2,2)\)\\
+ & \(\{RA,AR\}\) & \((1,3)\)\\
+ & \(\{CA,AC\}\) & \((3,1)\)\\\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:anchuras}\par\nobreak\smallskip\nobreak
+\textbf{Table \thetable.} Widths of the direct pairings in units of the step.
+\end{center}
+
+The content of a difference of two rows, or of two columns, is the number of steps between them, and the
+difference between a row and a column has content one. In continuous units, for \(s>0\) the translations
+of the row coordinate and of the column coordinate run over intervals of lengths \(1-w_Rs\) and
+\(1-w_Cs\), so a face of content two lies at \(s=1/2\). At this value of the step, a configuration with a
+width of three does not fit in the board, and one with widths \((1,1)\) contains no difference of content
+two. With widths \((2,2)\) both translations are fixed, so the active part of the face is a single point
+and has measure zero. Only the twelve pairings with widths two and one remain. For them one translation is
+fixed and the other runs over an interval of length \(1/2\). By the symmetries of the profile, the four
+cells can be taken as
+\[
+ \begin{aligned}
+ &(1/2,c),\ (1/2,c+1/2),\ (0,c),\ (1,c+1/2),
+    &&0<c<1/2,\quad\text{for a common axis},\\
+ &(r,0),\ (r+1/2,1/2),\ (r+1/2,0),\ (r,1),
+    &&0<r<1/2,\quad\text{for a common oblique}.
+ \end{aligned}
+\]
+The first configuration occurs four times and gives \(J_{\rm ax}\), and the second occurs eight times and
+gives \(J_{\rm ob}\).
+
+As in the proof of Proposition~\ref{prop:thirds}, the divisor \(2!\) cancels with the two signs of the
+step, the identity has sign minus, and the two crossings carry the factor \(z^2\). By~\eqref{eq:collapse}
+with \(g_P=2\), each of the twelve pairings contributes
+\[
+ z^2\,J\,\widetilde B_2(n/2),\qquad
+ J=J_{\rm ax}\ \text{or}\ J_{\rm ob} .
+\]
+Since \(\widetilde B_2(0)=1/6\) and \(\widetilde B_2(1/2)=-1/12\), the coefficient of \((-1)^n\) in this
+term is \(z^2J/8\). Adding the twelve gives~\eqref{eq:direct}. The profile is bounded below by a positive
+constant, so both integrals are positive.
+\end{proof}
+
+The remaining words of content two have factors of both signs, as the example at the end of the previous
+subsection shows. Proposition~\ref{prop:direct} therefore does not determine the sign of \(B_2\), which is
+found in Appendices~\ref{app:paths}--\ref{app:enclosure}. All the results of this appendix refer to words
+with a fixed number of factors. In Appendix~\ref{sec:third} they are extended to the complete inverse,
+without assuming that the sum over all the words converges absolutely.

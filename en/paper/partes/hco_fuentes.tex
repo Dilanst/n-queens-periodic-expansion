@@ -1,0 +1,86 @@
+\subsection{Single paths and the bridge between two sources}
+
+For \(i<j\), let \(\{\ell,m\}=\mathcal I\setminus\{i,j\}\). We say that a field \(v\) on the lines is
+\emph{symmetric} if it is invariant under the symmetries of the square, so that \(v_R=v_C\) is even about
+\(1/2\) and \(v_D=v_A\) is even. Similarly, the weights \(B_{ij}=B_{ji}\), \(i\ne j\), on the square
+respect its symmetries if \(B_{\tau i,\tau j}(\tau X)=B_{ij}(X)\) for every symmetry \(\tau\), which acts
+also on the families. For such weights, for a symmetric field \(v\) and for a symmetric function
+\(\varphi\) on the square, put
+\begin{equation}\label{eq:ot-face}
+ \begin{aligned}
+ \mathcal P_z(B)
+ &=z\int_c w(c)\sum_{j\in\mathcal O} g_j(c) B_{Cj}(P)
+     +z^2\int_X B_{DA}(X)L_{DA}(X_D,X_A),\\
+ \mathcal K_z(v)
+ &=-z^2\int_c v_C(c)w(c)^2T_c
+     +2z^2\int_{-1}^1 v_D(s)L_{DD}(s,s)\,ds,\\
+ \mathcal D_z(\varphi)&=\mathcal P_z\big((\varphi)_{i<j}\big),\\
+ \mathcal A_z(v)&=\mathcal P_z\big((p(v_\ell(X_\ell)+v_m(X_m)))_{i<j}\big).
+ \end{aligned}
+\end{equation}
+In \(\mathcal D_z\) the same function \(\varphi\) is used for all six pairs of families. These functionals
+collect the faces of a single path, as we now explain. They must not be confused with the matrix
+\(\mathcal K_1\) of~\eqref{eq:frozen-inverse}, which we denote by \(K_{\rm det}\) in this appendix.
+
+The functional \(\mathcal P_z(B)\) gives the faces of the sum \(\int_X\sum_{i<j}B_{ij}u_{ij}\), in which
+the two extremes are selected on one path \(u_{ij}\) or among this path and the root \(X\). A contact at
+the column of the root can be paired with the row of the root only if its path continues along oblique
+lines to an oblique port of the same root. The direct path already repeats the root. When it is removed
+from the contacts, there remains \(-G_j^1\), which gives the positive first term after the factor of the
+face. An intermediate column requires both contacts, and the two ends of the path must be oblique, so that
+their signs are connected through the root. This gives the second term. The functional \(\mathcal K_z(v)\)
+gives in the same way the faces of the sum \((v,k)_L\) over the returns \(k_i\) of a path to its initial
+line. If this line is a column, the return needs a nonempty oblique part. An intermediate column requires
+that the initial line is oblique, and the two oblique families give the factor two.
+
+In \(\mathrm{F1}\), two different paths cannot both use the column of the root. In \(\mathrm{F2}\), two
+returns cannot share an intermediate column, and two returns to the same column have independent oblique
+signs. In the diagonal part of \(\mathrm{B1}\), the site of \(q_i\) is attached to the return only by its
+line \(i\). For \(i=C\) the sign inside the return is independent of the sign of the site, and for other
+\(i\) an intermediate column still needs both contacts. Hence
+\begin{equation}\label{eq:ot-local-faces}
+ \begin{aligned}
+ \mathfrak B_z(\mathrm{F1})&=\mathcal P_z\big((p\,u_{\ell m})_{i<j}\big),\\
+ \mathfrak B_z(\mathrm{F2})&=-\tfrac32\mathcal K_z(k),\\
+ \mathfrak B_z(\mathrm{B1})&=-6\mathcal D_z(p^2)-\tfrac72\mathcal K_z(q).
+ \end{aligned}
+\end{equation}
+
+\paragraph{The bridge.} In \(Q_f\) and \(\mathrm{FP}\) two sources are joined by a bridge. Suppose first
+that it is a field edge. When it is removed, the labels at its two ends are independent. Two contacts at
+an intermediate column of the bridge would require that the two oblique ends that remain are already
+linked. With a contact at the column of one source, the oblique line on the other side is independent of
+the sign of the site of that column. With contacts at the columns of both sources, the difference of these
+columns can be moved by one. The bridge itself therefore contributes no pair of extremes. Two extremes in
+different sources also fail the test, because the bridge can at most equate two oblique parities, and a
+simultaneous unit translation of a row and a column remains free in either source. The same holds if a
+source has no site and is attached to a single line. A bridge that is a field edge therefore enters only
+through its mean \(U\).
+
+Suppose now that the bridge is an identity. An oblique identity leaves a free diagonal step, so it does
+not fix the parity of the difference of the rows. A column identity removes the column port from the local
+paths of the two sites, and the returns to that column have independent oblique signs. A row identity
+allows one contact at the column of each root, for the same root row \(r\). A return to a row does not
+supply such a column, and a mark has no path of its own. The only pair of extremes that is divided between
+the two sources is therefore in \(-a_R^2/2\), and in its transpose. Both continuations must be nonempty,
+since a direct path repeats the common row. The pairs that use the common row itself have already been
+counted with a single source.
+
+Define
+\[
+ J_e(r)=\int_c p(r,c)w(c)\sum_{i\in\mathcal O}G_i^e(X_i,c),
+ \qquad R_z=I-U .
+\]
+Here and below, a kernel that acts on a field is integrated with the measure on the lines. The product of
+the two nonempty continuations has a positive sign. Together with the factor \(-1/2\) of the bridge and
+the factor of the face, it gives the last term of the first formula below. The other terms are obtained by
+applying~\eqref{eq:ot-face} to the derivatives of~\eqref{eq:ot-list} with respect to \(a\) and \(b\),
+\begin{equation}\label{eq:ot-sources}
+ \begin{aligned}
+ \mathfrak B_z(Q_f)
+ &=\mathcal A_z(-R_z\Delta)+\mathcal K_z(a-U\Delta)
+         +\tfrac{z^2}{2}\int_0^1 J_0(r)J_1(r)\,dr,\\
+ \mathfrak B_z(\mathrm{FP})
+ &=\mathcal A_z(-R_zf)+\mathcal K_z(R_zf).
+ \end{aligned}
+\end{equation}

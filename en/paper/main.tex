@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[english]{babel}
+\addto\captionsenglish{\renewcommand{\figurename}{Figure}}
+\input{estilo}
+\input{operadores}
+\hypersetup{pdfauthor={Dilan Steven Mejia},
+ pdftitle={A periodic asymptotic expansion for the n-queens problem},
+ pdfsubject={Asymptotic enumeration; periodic expansion of the error of the canonical predictor},
+ pdflang={en}}
+\title{A periodic asymptotic expansion\\for the $n$-queens problem}
+\author{Dilan Steven Mejia\thanks{\href{mailto:mejiadilan@hotmail.com}{%
+ \nolinkurl{mejiadilan@hotmail.com}}}}
+\date{}
+\begin{document}
+\maketitle
+\input{partes/resumen}
+\input{partes/intro}
+\input{partes/resultado}
+\input{partes/guia_notacion}
+\input{partes/mapa_prueba}
+\input{partes/normalizacion}
+\input{partes/contracciones}
+\input{partes/dependencias}
+\input{partes/resultados_importados}
+\input{partes/suma}
+\input{partes/datos}
+\input{partes/estados}
+\input{partes/verificacion}
+\appendix
+\input{partes/transferencia}
+\input{partes/inversa}
+\input{partes/mallas}
+\input{partes/perfil}
+\input{partes/incidencias}
+\input{partes/tercero}
+\input{partes/caras_ternas}
+\input{partes/caras_resto}
+\input{partes/adjunto}
+\input{partes/recinto}
+% la seccion 6 va despues de los apendices y conserva su numero
+\setcounter{section}{5}\setcounter{subsection}{0}
+\renewcommand{\thesection}{\arabic{section}}\renewcommand{\theHsection}{\arabic{section}}
+\input{partes/abiertos}
+\input{partes/declaracion}
+\input{bibliografia}
+\end{document}

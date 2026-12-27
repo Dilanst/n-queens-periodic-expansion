@@ -1,0 +1,13 @@
+\section{One continuous inverse for all fixed orders}\label{sec:inverse}
+
+The sums \(u_j(n)\) of Theorem~\ref{thm:costtransfer} depend on \(n\) in two ways that cannot be expanded
+directly: the Poisson masses solve a system of equations with one unknown for each line, and the field
+\(d_n\) contains the inverse of a matrix whose size grows with \(n\). In this appendix we replace both by
+products with a bounded number of factors, with any prescribed precision. The factors are samples of
+functions that do not depend on \(n\), so that only the summation over the lattice depends on it. The
+method is that of the numerical solution of integral equations by quadrature~\cite{bornemann}: the inverse
+of a matrix of samples is approximated by the samples of the continuous inverse, and the error of this
+approximation is then corrected as many times as needed.
+\input{partes/inv_nucleo}
+\input{partes/inv_defecto}
+\input{partes/inv_entradas}

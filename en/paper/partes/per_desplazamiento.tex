@@ -1,0 +1,87 @@
+\subsection{Solving for the second-order displacement}
+
+We now solve the linearized margin equations for the displacement of the profile. Since the jump terms
+depend on the parity of the line, the displacement may take different values on the two sheets. Give the
+square two sheets as well, and let each sheet of the square and of the oblique families have half of the
+original measure. The cells on the sheet \(\sigma=k\bmod2\) of the square lie on the sheets \(D^\sigma\)
+and \(A^{1-\sigma}\), since \(l-k=2j+1\). Each axis has a single copy. Write \(\mathcal T^\#\) for the sum
+over the four lines of a cell on the corresponding sheets and \(\mathcal R^\#\) for its adjoint. On an
+axis \(\mathcal R^\#\) averages over the two sheets of the square, and on an oblique line it uses only one
+of them. Put
+\[
+ \begin{split}
+ g(t)&=\frac{p(t)(1-tp(t))}{1-4tp(t)},\qquad
+ U(t)=\diag(0,0,u_D(t),u_A(t)),\\
+ S^\#(t)&=U(t)+\mathcal R^\#(g(t)\mathcal T^\#),\qquad
+ \mathfrak m F=-\frac{F'(\beta-)-F'(\alpha+)}{24}
+ \quad\text{on }[\alpha,\beta].
+ \end{split}
+\]
+Here \(g\) is the derivative of the scalar branch with respect to \(\mathcal T z\). The correction
+\(v^\epsilon\) is defined by the equations
+\begin{equation}\label{eq:profile-displacement}
+ \begin{aligned}
+ S^\#(t)v^\epsilon&=-\mathcal E^\epsilon p(t),\\
+ \mu_R(v_R^\epsilon)-\mu_C(v_C^\epsilon)
+    &=-\mathfrak m z_R(t)+\mathfrak m z_C(t).
+ \end{aligned}
+\end{equation}
+The two axial totals of the sampled margin residual agree by double counting. Dividing their difference by
+\(h^2\) and using~\eqref{eq:fiber-midpoint} along each parity, we see that the source of the first
+equation is orthogonal to \(\omega=(1,-1,0,0)\). The second equation compensates for the error made in
+sampling the gauge condition of the continuous solution.
+
+At \(t=0\) the quadratic form of \(S^\#\) is
+\[
+ \langle p(0)|\mathcal T^\# v|^2\rangle+
+ \mu_{D,A}(u(0)|v|^2).
+\]
+It controls the oblique norms by positivity. Subtracting their lifts to the two squares, which have norm
+at most one as maps since the fiber lengths are at most one, gives control of \(v_R+v_C\). When the two
+axial means are equal, the squared norm of this sum dominates the sum of the squared axial norms.
+Self-adjointness and coercivity give a bounded inverse in \(L^2\) on \(\omega^\perp\). At \(t=0\) the
+diagonal is one and the transverse kernels have bounded sections that are continuous in \(L^1\) along each
+sheet, including the outer ends, because the square is taken to be closed. Solving for each component, we
+obtain first a bound in the supremum norm from the \(L^2\) bound, and then the continuity of the solution
+when the source is continuous. By perturbation, the inverse exists also for \(t\) in a smaller disc, on
+the continuous functions in \(\omega^\perp\), since \(\omega\) remains in the kernel and the axial totals
+still agree. Adding the multiple of \(\omega\) specified in \eqref{eq:profile-displacement} gives the
+unique holomorphic solution.
+
+Put \(w^\epsilon=g\mathcal T^\#v^\epsilon\). Its samples are always taken on the sheet to which the cell
+belongs. Uniformly on a smaller disc,
+\begin{equation}\label{eq:motion-expansion}
+ \begin{aligned}
+ z_n(t)&=\widehat z(t)+h^2\widehat v^\epsilon(t)+o(h^2),\\
+ p_n(t)&=\widehat p(t)+h^2\widehat w^\epsilon(t)+o(h^2),\\
+ u_n(t)&=\widehat u(t)+h^2\widehat{u(t)v^\epsilon_{D,A}(t)}+o(h^2).
+ \end{aligned}
+\end{equation}
+To prove this, substitute the first two terms of the expansion of \(z_n\) into the discrete margin
+residual and divide by \(h^2\). The result is the sample of \(\mathcal E^\epsilon p+S^\#v^\epsilon\),
+which is zero, plus \(o(1)\). For the linear term one needs only the convergence of Riemann sums,
+uniformly for a compact family of continuous functions. Along an axis, consecutive centers lie on opposite
+sheets and can be paired, with at most one left over; along an oblique line the sheet is fixed. The
+quadratic error before division is \(O(h^4)\). The gauge condition of the discrete problem is then
+restored by a correction of order \(o(h^2)\) along \(\omega\), which does not change the residual. The
+discrete contraction in the proof of~\cite[Lemma~E.1]{c2} has Lipschitz constant at most \(1/2\) in the
+gauge. The distance from a point to the fixed point is at most twice the displacement of that point in one
+iteration, and here it is \(o(h^2)\) by the uniform bound for the inverse. Differentiating the scalar
+branch and the vacancy exponential gives the other two expansions. Cauchy's formula gives the same errors
+for each fixed Taylor coefficient.
+
+Write \(p=p(0)\), \(p_1=[t]p(t)\), \(A_1=3\mathcal R(p^2)\), and \(w^\epsilon_i=[t^i]w^\epsilon(t)\). In
+particular
+\begin{equation}\label{eq:motion-A}
+ A_{1,n}=3\mathcal R_n(p_n(0)^2)
+ =\widehat A_1+h^2\widehat b^\epsilon+o(h^2),\qquad
+ b^\epsilon=3\mathcal E^\epsilon(p^2)+6\mathcal R^\#(p w^\epsilon_0).
+\end{equation}
+The displacement depends on the parity \(\epsilon\) of \(n\), but its average over the two sheets does
+not. To see this, exchange the two sheets of the square and, at the same time, the two sheets of each
+oblique family. This operation commutes with \(S^\#\). The average of \(\mathcal E^\epsilon p(t)\) over
+the two sheets has the same axial entries as before, and it assigns \(-J_v/16\) to the cut of each oblique
+line, for either parity of \(n\). The gauge condition does not depend on the parity either. By uniqueness,
+the averages over the sheets \(\bar w_0,\bar w_1,\bar b\) in
+\eqref{eq:motion-expansion}--\eqref{eq:motion-A} are independent of \(\epsilon\). On the axes, which have
+a single copy, the average is the function itself.

@@ -1,0 +1,66 @@
+\section{The finite quantities and the strategy of the proof}\label{sec:mapa}
+The proof has two stages. In the first we show that, for each \(K\), the error \(R_Q(n)\) equals a sum
+\[
+ \frac{u_1(n)}n+\frac{u_2(n)}{n^2}+\cdots+\frac{u_K(n)}{n^K}
+\]
+up to \(O(n^{-K-1})\), where each \(u_j(n)\) is an explicit sum over the cells and lines of the finite
+board (Appendix~\ref{sec:transfer}). This is the argument of~\cite{c2}, in which the precision is now
+increased with \(K\). In the second stage we expand each \(u_j(n)\) in powers of \(1/n\), with
+coefficients that are periodic functions of \(n\) (Appendices~\ref{sec:inverse} and~\ref{sec:mesh}).
+
+Two indices keep track of the orders. The \emph{cost} \(j\) is the power of \(1/n\) that multiplies
+\(u_j(n)\), and the \emph{mesh degree} \(a\) is the power of \(1/n\) in the expansion of \(u_j(n)\)
+itself. A term with indices \((j,a)\) therefore contributes to the coefficient of \(n^{-j-a}\). At order
+three the possible pairs are \((1,2),(2,1),(3,0)\). We shall see that the term \((2,1)\) vanishes and that
+the term \((3,0)\) is constant, so that the dependence of \(c_3(n)\) on \(n\) comes entirely from the
+second mesh degree of the first cost (Appendices~\ref{sec:fibers}--\ref{sec:third}). The sign of its part
+of period two is found afterwards, with computer assistance, in
+Appendices~\ref{app:paths}--\ref{app:enclosure}. In the rest of this section we recall from~\cite{c2} the
+definitions of the finite quantities.
+
+\subsection{From a placement to a predictor}\label{sec:colocacion}
+Each cell of the board lies on four lines. Figure~\ref{fig:cell} shows them on a board of side four, which
+serves only as an illustration. A solution uses every row and every column exactly once, whereas an
+oblique line may be left unused. We say that an unused oblique line is occupied by its \emph{vacancy}, so
+that in a solution every line has exactly one occupant.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.90cm,y=.90cm]
+  \bcuadriculacero{4}
+  \draw[btinta,line width=.9pt] (0,2.5)--(4,2.5) (3.5,0)--(3.5,4);
+  \draw[btinta,dashed,line width=1pt] (2,4)--(4,2) (1,0)--(4,3);
+  \breina{4}{1}{2}\breina{4}{2}{4}\breina{4}{3}{1}\breina{4}{4}{3}
+  \draw[btinta,line width=.9pt] (3.5,2.5) circle[radius=.41];
+  \draw[btinta,->] (4.14,2.5)--(5.1,2.5);
+  \node[anchor=west,font=\small] at (5.28,3.62) {Cell \((1,3)\) uses};
+  \node[anchor=west,font=\small] at (5.28,2.91) {row \(1\) and column \(3\),};
+  \node[anchor=west,font=\small] at (5.28,2.24) {difference \(1-3=-2\),};
+  \node[anchor=west,font=\small] at (5.28,1.57) {sum \(1+3=4\).};
+  \node[anchor=west,font=\small] at (5.28,.45) {Difference \(0\) takes a vacancy.};
+\end{tikzpicture}
+\caption{The solution \((1,3,0,2)\), with indices starting at zero. The solid and dashed lines are the
+four lines that pass through the circled queen.}
+\label{fig:cell}
+\end{figure}
+
+This description gives an exact formula for the count. Give each line a formal variable \(y_f\), write
+\(y^{v_e}\) for the product of the variables of the four lines of a cell \(e\), and let \(\mathcal O\) be
+the set of oblique lines. If brackets denote the extraction of the coefficient of a monomial, then
+\[
+ Q(n)=\left[\prod_{\text{all lines }f}y_f\right]
+ \exp\left(\sum_{\text{cells }e} y^{v_e}
+                      +\sum_{f\in\mathcal O}y_f\right).
+\]
+Indeed, two queens on the same line would give its variable an exponent of at least two, and the vacancies
+are determined by the oblique lines that the queens leave unused. Every solution contributes exactly one
+to the coefficient.
+
+The predictor is obtained by requiring the same balance with fractional masses. The mass of each cell
+counts for its row, its column, and its two oblique lines, and the mass that is missing from an oblique
+line is its vacancy. Among all the arrays of masses that satisfy these conditions, one maximizes the
+entropy defined in the next subsection. The predictor combines this maximum with a local correction at
+each cell and with a determinant that depends on how the lines cross. It is therefore computed from the
+board alone, without counting placements. What we want to know is how much the logarithm changes when the
+balance is required to hold exactly, as in the formula above. From now on we assume that \(n\) is
+sufficiently large.

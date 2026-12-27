@@ -1,0 +1,73 @@
+\subsection{The contractions of cost one}
+
+The labels of a cell \(X=(r,c)\) and the sets \(\mathcal I,\mathcal O\) are those of
+Appendix~\ref{app:paths}. Write \(\int_X\) for the integral over the unit square, \(\int_c\) for the
+integral over \([0,1]\), and \(\int^{(i)}_s\) for the integral over the labels of the family \(i\) with
+measure \(ds\). These labels run over \([0,1]\) on the axes and over \([-1,1]\) on the oblique families.
+For two fields on the lines put \((b,v)_L=\sum_i\int^{(i)}_s b_i(s)v_i(s)\), without conjugation. The
+operator \(\mathcal R_i\) integrates over the cells of a line of the family \(i\), with measure \(dc\) for
+\(R\) and \(dr\) for the other three families, and \(\mathcal T v(X)=\sum_i v_i(X_i)\).
+
+In the finite sums these integrals stand for the corresponding sums, with weight \(h\) for each line and
+\(h^2\) for each cell. We use the frozen matrix \(d_z\) of Appendix~\ref{sec:third} and put
+\[
+ u^n_{ij}(s,t)=h^{-1}(d_z)_{(i,s),(j,t)},\qquad
+ u^n_{ij}(X)=u^n_{ij}(X_i,X_j),\qquad
+ k_i^n(s)=u^n_{ii}(s,s).
+\]
+The index \(n\) is omitted in the next three displays.
+
+\paragraph{Sources.} Several contractions of cost one consist of two parts that are joined by a single
+pair. We call such a part a \emph{source}. It is described by a field on the lines, because the rest of
+the contraction only depends on the line of the port by which it is joined, which we call its
+\emph{outgoing port}. With \(f_i=\mathbf1_{\{i=R,C\}}/2\), define
+\begin{equation}\label{eq:ot-fields}
+ \begin{aligned}
+ q_i&=\mathcal R_i(p^2),&
+ a_i&=\mathcal R_i\left(p\!\!\sum_{\substack{j<l\\ j,l\ne i}}
+                           u_{jl}-p^2\right),\\
+ b_i&=k_i+2q_i,& \Delta&=a-b .
+ \end{aligned}
+\end{equation}
+The field \(a\) collects the sources whose outgoing port belongs to a site, and \(b\) those whose outgoing
+port belongs to a knot. The field \(f\) is that of a mark.
+
+\paragraph{The list.} The following names denote individual summands of the normalized contraction sum of
+cost one. In particular, \(\mathrm{T2}\) is one summand of \(\bar T_2\). We call a field edge that joins
+two ports of the same vertex a \emph{loop}.
+\begin{itemize}
+\item \(\mathrm{F1}\) is a site whose four ports are joined by two field edges.
+\item \(\mathrm{F2}\) is a knot with four ports and two loops.
+\item \(\mathrm{B1}\) consists of two sites at the same cell with two outgoing ports, which are joined by
+a field edge.
+\item \(Q_f\) consists of two sources joined by one pair, and \(\mathrm{FP}\) of a source joined to a
+mark.
+\item \(\mathrm{T1},\mathrm{T2},\mathrm{T3}\) consist of two vertices with three ports each, joined by
+three pairs. They are two sites, a site and a knot, and two knots, respectively.
+\end{itemize}
+The first five are
+\begin{equation}\label{eq:ot-list}
+ \begin{aligned}
+ \mathrm{F1}&=\int_X p\,(u_{RC}u_{DA}+u_{RD}u_{CA}+u_{RA}u_{CD}),\\
+ \mathrm{F2}&=-\tfrac34(k,k)_L,\\
+ \mathrm{B1}&=-6\int_X p^2\sum_{i<j}u_{ij}-\tfrac72(q,k)_L,\\
+ Q_f&=-\tfrac12(a,a)_L+(a,b)_L+\tfrac12(\Delta,d_z\Delta)_L,\\
+ \mathrm{FP}&=-(f,(I-d_z)\Delta)_L .
+ \end{aligned}
+\end{equation}
+Here \(d_z\) acts by matrix multiplication or, equivalently, by its kernel \(u^n\) with the line measure
+\(h\). The contraction \(\mathrm{T1}\) is~\eqref{eq:pa-start}. For the other two put
+\(\delta_{\alpha i}(s,X)=h^{-1}\mathbf1_{\{\alpha=i,\ s=X_i\}}\). Then
+\begin{equation}\label{eq:ot-cubic}
+ \begin{aligned}
+ \mathrm{T2}
+ &=2\int_X p\sum_{\substack{J\subset\mathcal I\\ |J|=3}}
+   \sum_{\alpha\in\mathcal I}\int^{(\alpha)}_s
+   \prod_{i\in J}\big(\delta_{\alpha i}(s,X)-u_{\alpha i}(s,X_i)\big),\\
+ \mathrm{T3}
+ &=\tfrac13\sum_{\alpha,\beta\in\mathcal I}
+   \int^{(\alpha)}_s\int^{(\beta)}_t u_{\alpha\beta}(s,t)^3 .
+ \end{aligned}
+\end{equation}
+The cube is taken at each pair of labels. The three families of \(J\) are different, so at most one of the
+three pairs of \(\mathrm{T2}\) is an identity.

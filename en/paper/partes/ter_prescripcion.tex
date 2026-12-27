@@ -1,0 +1,98 @@
+\subsection{A finite prescription for the constants}\label{sec:finite-third}
+
+We replace the inverse at \(z=1\) by a product with a bounded number of factors, as
+in~\eqref{eq:inverse-product}. With the frozen arrays, let
+\[
+ \begin{aligned}
+ X&=h\mathsf S_n J,\qquad Y=h\mathsf S_n H,\qquad D_*=I+X,\\
+ T&=I-(I+Y)D_*=-X-Y-YX,\qquad L^\sharp=D_*(I+T+T^2).
+ \end{aligned}
+\]
+By Lemma~\ref{lem:inverse-defect}, \(|T|_{\max}=O(h^2)\) and \(\|T\|_\infty=O(h)\). Since
+\(L_1-L^\sharp=L_1T^3\), the entries of \(L^\sharp\) have error \(O(h^4)\). In the field, which is divided
+by \(h\), the error becomes \(O(h^3)\). In the trace there are \(O(h^{-2})\) terms and the entries of
+\(\mathcal K_1\) are \(O(h)\), so the error is \(O(h^{-2})O(h^4)O(h)=O(h^3)\). Each use of the inverse
+therefore involves only products of at most five sampled kernels, and the kernel \(J\) is the same for all
+the residue classes.
+
+Let \(e_r\) be the coefficient of \(h^2\) on the class \(r\) when \(L_1\) is replaced by \(L^\sharp\) in
+both terms of \(F_n(1)\). It is computed according to the following rules.
+\begin{enumerate}
+\item In \(I+E_n-L^\sharp\) the identity is canceled before dividing by \(h\). In the trace, the identity
+contained in \(L^\sharp\) is kept.
+\item The coordinates are summed one after another by Lemma~\ref{lem:rational-sum}, on open intervals and
+at isolated points. If \((v_0,v_1,v_2)\) are the coefficients of \(1,h,h^2\) before the sum over a
+coordinate, and \(P_0,P_1,P_2\) are the operators of the lemma, the coefficients after the sum are
+\[
+ (P_0v_0,\quad P_0v_1+P_1v_0,\quad P_0v_2+P_1v_1+P_2v_0).
+\]
+An isolated point carries a factor \(h\), so it enters through \(P_1\). The term \(P_1v_1\) contains the
+contributions in which two coordinates are simultaneously at an end of an interval or at an isolated
+point.
+\item The sums are added with the signs and the factors of~\eqref{eq:marked} before the residue classes
+are compared. The local term~\eqref{eq:frozen-local} is included once in \(e_r\). The
+displacement~\eqref{eq:movement} is not part of \(e_r\), and it is added at the end.
+\end{enumerate}
+The error estimate gives \(e_r=a_{2,r}(1)\). Consequently
+\begin{equation}\label{eq:average}
+ \begin{aligned}
+ B_2&=(e_0-e_3)/2=M^{-1}\sum_{r\bmod M}(-1)^r e_r,\\
+ B_0&=\lambda_{\rm mov}+M^{-1}\sum_{r\bmod M} e_r,\\
+ b_3&=e_0-e_2=e_3-e_1,\qquad K_3=d_2+\bar\tau_4+B_0 .
+ \end{aligned}
+\end{equation}
+The direct pairings of Proposition~\ref{prop:direct} are a finite number of fixed words,
+so~\eqref{eq:collapse} applies to them at \(z=1\) without any continuation. Let \(B_{2,\rm ind}\) be the
+coefficient of \((-1)^r\) in what is left of \(e_r\) after their contribution has been subtracted. Then
+\begin{equation}\label{eq:parity-split}
+ B_2=B_{2,\mathcal D}+B_{2,\rm ind},\qquad
+ B_{2,\mathcal D}=\tfrac12J_{\rm ax}+J_{\rm ob}>0 .
+\end{equation}
+The formula \(B_2=(e_0-e_3)/2\) gives the complete coefficient, which already includes the direct part.
+Appendices~\ref{app:paths} and~\ref{app:other} write it as a finite sum of integrals of piecewise smooth
+kernels.
+
+\begin{proof}[Proof of Theorem~\ref{thm:third}]
+By Proposition~\ref{prop:movement}, \(n^2\{u_1(n)-u_1^{\rm fr}(n)\}\) tends to \(\lambda_{\rm mov}\) along
+every residue class, and thus \(\mathcal A_{1,2}(r)=\lambda_{\rm mov}+e_r\). We have shown that
+\(e_r-b_3\chi_3(r)\) is the sum of a constant and a multiple of \((-1)^r\), and~\eqref{eq:average} gives
+the two coefficients. Substituting in~\eqref{eq:third-start} we obtain~\eqref{eq:third}. Finally,
+\(b_3>0\) because the profile is positive and so are the two integrals in~\eqref{eq:JR-JD}.
+\end{proof}
+
+\subsection{Integral formulas for the common term}
+
+The constant \(K_3=d_2+\bar\tau_4+B_0\) also contains the numbers \(d_2\) and \(\bar\tau_4\), which
+together form the term \(\mathcal A_{3,0}\) of cost three. We finish by writing them as integrals. Let a
+superscript \(c\) denote the continuous versions of the functions in~\eqref{eq:comp}, and put
+\(P_i^*=\mathcal L K_i^c\), where \(K_i^c\) is the continuous version of the matrix \(K_i\)
+in~\eqref{eq:mesh-traces}, with its crossings and its projector. For a single kernel,
+\(\operatorname{Tr}_*\) denotes the integral of the diagonal with the values that have been assigned to
+it, including those on the axes. For a product, the identities are resolved first, and
+\(\operatorname{Tr}_*\) denotes the integral of the remaining cyclic product. With this definition the
+operators need not be of trace class, a notion for which we refer to~\cite{simon}. Then
+\[
+ \begin{split}
+ d_2={}&-[t^4]J^c(t)-[t^5]l^c(t)\\
+ &+\tfrac12\operatorname{Tr}_*\left(P_3^*
+       -\tfrac12(P_1^*P_2^*+P_2^*P_1^*)+\tfrac13(P_1^*)^3\right).
+ \end{split}
+\]
+Here \(J^c(t)\) is the scalar function in~\eqref{eq:comp}, which must not be confused with the kernel
+\(J(x,y)\).
+
+The number \(\bar\tau_4\) is the limit of the contraction sum of cost three. For each of the terms
+\(\Gamma\) of this cost in~\eqref{eq:marked}, let \(a_\Gamma\) be the product of its sign and its
+multiplicity, \(d_\Gamma\) the number of its free coordinates, and \(\Lambda_\Gamma\) its integer lattice.
+In the normalized weight of \(\Gamma\), replace \(d_n/h\) by \(E-J\) and the cell masses divided by \(h\)
+by the profile \(p\). Let \(W_\Gamma^{(\eta)}\) be the weight obtained in this way on a class \(\eta\) of
+\(\Lambda_\Gamma/2\Lambda_\Gamma\), where the indices that coincide are given the same class, and let
+\(\mathcal D_\Gamma\) be the domain that the board determines. With the measure of covolume one on the
+lattice, \cite[Cor.~D.3]{c2} gives
+\[
+ \bar\tau_4=\sum_\Gamma a_\Gamma 2^{-d_\Gamma}
+ \sum_{\eta\in\Lambda_\Gamma/2\Lambda_\Gamma}
+        \int_{\mathcal D_\Gamma}W_\Gamma^{(\eta)}\,dx_{\Lambda_\Gamma}.
+\]
+Together with the mean in~\eqref{eq:average}, these formulas determine \(K_3\) without computing any
+difference between values on finite boards.

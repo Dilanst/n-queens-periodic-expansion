@@ -1,0 +1,86 @@
+\subsection{The list is complete}
+
+We verify that every contraction of cost one is one of the summands above or has \emph{zero parity}, that
+is, contributes nothing to the coefficient of \((-1)^n\). In this appendix the letters \(q\), \(f\) and
+\(k\) denote fields. For the numbers with these names in Section~\ref{sec:contracciones} we therefore
+write, in this subsection only, \(m\) for the number of sites, \(f_0\) for that of free knots, and \(k_0\)
+for that of field edges, and we put \(x_*=x_b+x_d\). By the formula for the cost in
+Section~\ref{sec:contracciones}, by~\eqref{eq:marked}, which allows at most one mark, and by the bound on
+the number of vertices recalled in Section~\ref{sec:importados},
+\[
+ 1=\mathfrak r-m-f_0+k_0+x_b,\qquad
+ m+2f_0+2x_*\le4,\qquad x_*\le1 .
+\]
+The contraction has a single connected component. A knot that receives only one port of a site by an
+identity needs at least two more ports. When an end of a field edge, or \emph{field end}, is replaced by
+such a knot, the number of field ends increases by at least one, unless a mark supplies an identity. A
+free knot has at least three ends, counting a possible identity with a mark, and a loop has two.
+
+\paragraph{The bound for the rank.} In the proof of Proposition~\ref{prop:contents} we used the function
+\(\mu\) from~\cite[App.~A]{c2} to bound the rank of the identities between different roots. The bound has
+a short proof. Let the root \(i\) be joined to other roots by identities in \(\nu_i\) directions, and
+choose one neighbor in each of them. These neighbors are different, because two roots that are joined in
+two directions coincide. Now place the roots one after another, in some order. When the root \(i\) is
+placed, the dimension of the space of solutions increases by at most \((2-c)_+\), where \(c\) is the
+number of its chosen neighbors that have already been placed, since two different directions give
+independent equations. In the average over all the orders, each of the values \(c=0,\ldots,\nu_i\) occurs
+equally often. The mean of the upper bound \((2-c)_+\) is therefore \(2\) if \(\nu_i=0\), and
+\(3/(\nu_i+1)\) if \(\nu_i\ge1\). The total dimension does not depend on the order. It is thus at most the
+sum of these means, and the rank is at least \(\sum_i\mu(\nu_i)\) with
+\[
+ \mu(0)=0,\qquad \mu(\nu)=2-\frac3{\nu+1}\quad(\nu\ge1),
+\]
+that is, \(\mu(1)=1/2\), \(\mu(2)=1\) and \(\mu(3)=5/4\).
+
+\paragraph{The cases.} We distinguish the contractions by the number of roots.
+\begin{enumerate}
+\item \emph{No root.} Then \(k_0=1+f_0-x_b\). Without a mark there is either a knot with four ports and
+two loops (\(\mathrm{F2}\)), or two cubic knots, which are joined by three field edges (\(\mathrm{T3}\))
+or by one, with a loop at each of them (\(Q_f\)). With a mark there is a cubic knot with a loop
+(\(\mathrm{FP}\)).
+
+\item \emph{One root.} Then \(\mathfrak r=2(m-1)\) and \(k_0=3-m+f_0-x_b\). Suppose first that \(m=1\).
+Without a free knot or a mark there are four field ends. They belong to a site with four ports
+(\(\mathrm{F1}\)), or to a cubic site and a cubic knot joined by one identity. In the second case the
+remaining ends are joined by two field edges (\(\mathrm{T2}\)) or form a loop at each vertex (\(Q_f\)).
+With a free knot there are six field ends, three at a cubic site and three at a cubic knot, which gives
+\(\mathrm{T2}\) or \(Q_f\). With a mark the site is cubic and has a loop (\(\mathrm{FP}\)).
+
+Suppose now that \(m=2\). Without a free knot or a mark there are two field ends. They belong to the pair
+of sites, which gives \(\mathrm{B1}\) or the part of \(\mathrm{T1}\) with two identities, or they form a
+loop at a knot that is held by one identity (\(Q_f\)). With a free knot or a mark the pair has one
+outgoing port, in \(Q_f\) or \(\mathrm{FP}\). For \(m=3\) only identities remain, and the weight is local.
+Larger values of \(m\) are impossible.
+
+\item \emph{Two roots.} Then \(f_0=x_*=0\) and \(k_0=5-m-\epsilon\), where \(\epsilon=1\) if the roots
+share a direction and \(\epsilon=0\) otherwise. A root with a single site needs at least \(3-\epsilon\)
+field ends. If both roots are single sites, they use all the ends that are available. They are cubic, and
+they are joined by three pairs (\(\mathrm{T1}\)) or by one, with a loop at each site (\(Q_f\)). If one
+root is a pair of sites and the other is a single site, there is one connection between them and a loop at
+the single site (\(Q_f\)). Two pairs of sites without a common direction are joined by one field edge
+(\(Q_f\)). Two pairs with a common direction have no field edge. One port of each pair, or two ports of
+one of them together with a knot and one port of the other, give the part of \(Q_f\) with an identity. If
+two ports of each pair are used, they are joined by a knot with four ports or by two crossed identities,
+and the result is a sum over pairs of cells on a line. A root with three sites and a single site cannot be
+connected with the ends that are available.
+
+\item \emph{More roots.} Three roots are excluded by Proposition~\ref{prop:contents}. Four roots are
+single sites without field edges, and they form one of the two parallelograms described in its proof.
+\end{enumerate}
+
+\paragraph{The terms without a field edge.} The contractions that are not in the list have no field edge.
+They add up to
+\[
+ 8\int_X p^3-2(q,q)_L
+   +\tfrac12h^3\sum_{\square}\prod_{X\in\square}p(X) ,
+\]
+where \(\square\) stands for the four cells at the vertices of a square with axial sides or with oblique
+sides. It is given by one of these cells and an integer step, which takes both signs and the value zero,
+so that each square of nonzero side is counted twice. The summands \(\mathrm{FP}\) and \(Q_f\) themselves
+contain the terms \(3\int_Xp^2\) and \(-\tfrac52(q,q)_L\) without a field edge. All these terms have zero
+parity. In an integral of a power of \(p\) there is a single cell, and hence no two different rows. In
+\((q,q)_L\) the two cells lie on one line, and their rows and their columns differ by zero or by a
+primitive step. In a square with axial sides the step is also primitive. In a square with oblique sides,
+with vertices \((r\pm s,c)\) and \((r,c\pm s)\), two rows differ by \(2s\). When they reach opposite sides
+of the board, the columns, which also span \(2|s|\), cannot be translated any more, and the face has
+measure zero. In all these sums the accidental coincidences are included, and in particular the step zero.

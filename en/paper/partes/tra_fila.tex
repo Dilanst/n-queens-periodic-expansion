@@ -1,0 +1,23 @@
+\paragraph{One row and a stopped sequence.} We place the queens one row at a time, in a uniformly random
+order of the rows, as in the entropy method~\cite{rad,ll}. Let \(Q(B)\) be the number of completions of a
+residual board \(B\), and let \(B_e\) be the board left by a queen at \(e\) in a chosen row. For any
+finite function \(P\) of the boards, proposed as an approximation to \(\log Q\), put
+\[
+ Y_P(B)=Q(B)e^{-P(B)},\qquad a_e(B)=e^{P(B_e)-P(B)} .
+\]
+Splitting the completions according to the queen of that row gives the exact identity
+\[
+ Y_P(B)=\sum_e a_e(B)Y_P(B_e)
+       =\mathbb E_{e\mid B,\text{row}}
+          \left[\frac{a_e(B)}{p_e(B)}Y_P(B_e)\right],
+\]
+where \(p_e(B)\) is the mass of \(e\) in the Bethe maximizer on \(B\) and the cell is drawn with these
+probabilities. We use the second expression only on the boards of the process before it stops, where every
+available cell has positive mass. No logarithm of zero appears, since a child without completions simply
+has \(Y_P=0\). When the identity is iterated along a stopped sequence of choices, the product of the
+\(a_e\) telescopes. Conditional on the order of the rows, the product of the \(p_e\) is the probability of
+the sequence. If \(P\) were equal to \(\log Q\), the factors \(a_e\) of a row would add up to one. The
+logarithm of their sum is called the \emph{row defect} of \(P\). With \(P=P_J\) we obtain the two factors
+\(W\) and \(Y\) defined below. The factor \(W\) collects the errors made in the rows that have been
+filled, and \(Y\) measures the error on the board that remains at the stop. Both have to be estimated,
+since an error in an overall multiplicative constant cannot be detected row by row.

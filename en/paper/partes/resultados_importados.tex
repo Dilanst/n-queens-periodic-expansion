@@ -1,0 +1,69 @@
+\subsection{Results used from earlier papers}\label{sec:importados}
+The main source is the companion paper~\cite{c2}. Its estimates hold for every fixed order of the
+potential, and we use them with the constants chosen in the order indicated below. Through it we also rely
+on the results on the profile~\cite{pv,ef}, on the canonical maximizer~\cite{pc} and on the stopping
+argument~\cite{tc} that are listed in~\cite[\S4.2]{c2}. In Appendix~\ref{sec:transfer} the rows of the
+board are filled one at a time, and each queen is placed with the probabilities given by the Bethe
+maximizer of the current board. The law of this process is called the Bethe law. A \emph{residual board}
+is the board that remains after some of them have been filled, and \(s\) denotes its size. The process
+stops at the latest when the size is \(m=\lceil bn\rceil\), for a fixed fraction \(b\), and the board of
+this size is called the \emph{arrival board}.
+
+\paragraph{Contractions at a fixed cost~\cite[Lemma~A.1]{c2}.} At cost \(j\ge1\) we have
+\(q+2f+2(x_b+x_d)\le4j\) and \(k+x_b+x_d\le5j\), so the list of forms is finite. On a board of size
+\(s\asymp_bn\) with masses and field entries of size \(O_b(1/s)\), \(\mathcal B_j=O_{b,j}(s^{-j})\). The
+proof of this lemma also gives a lower bound for the cost in terms of the numbers of sites that share a
+position. We use that bound in Appendix~\ref{sec:incidences}.
+
+\paragraph{Local estimates~\cite[Thm.~A.2]{c2}.} On the arrival board we first impose the diagonal
+constraints only on some rows, which we call \emph{active}, and in the other rows we place rooks. The
+theorem provides a fraction \(\eta>0\), a bound on the oblique load and exponents \(\lambda,\alpha_{\rm
+face},\alpha_{\rm ext}>0\), which are fixed before the auxiliary order \(J\). For each fixed \(J\), the
+row defect of \(P_J\), defined in Appendix~\ref{sec:transfer}, is \(O(s^{-\alpha(J+1)})\), where
+\(\alpha=\alpha_{\rm ext}\) before arrival and \(\alpha=\alpha_{\rm face}\) on an arrival board with at
+most \(\eta m\) active rows. Once only rooks remain to be placed, the error of \(P_J\) is
+\(O(s^{-\lambda(J+1)})\).
+
+\paragraph{Stopping and exit~\cite[App.~C.1]{c2}.} One can fix \(0<b<1\) so that, except on an event of
+probability \(O_b(e^{-c_bn})\), the process reaches size \(m\), its boards satisfy the diffusion, vacancy
+and gap bounds, and the oblique lines of the arrival board are as short as the local and activation
+estimates require. The three bounds say that the cell masses are \(O(1/s)\), that the vacancies are
+bounded below by a positive constant, and that the second singular value of the matrix of cell masses
+stays away from one. On the exceptional event, the board \(B_\tau\) of first exit satisfies \(0\le
+Q(B_\tau)e^{-P_J(B_\tau)}\le\exp\{C_{b,J}(1+n^{2/3})\}\) for \(J\ge2\).
+
+\paragraph{Scalar continuation~\cite[Lemma~C.2]{c2}.} Let \(E(Y)\) be the error of the potential when only
+the rows of \(Y\) are active at arrival, and let \(D_m\) be the maximum of \(|E(Y)|\) over \(|Y|\le\eta
+m\). With \(R=2/\sqrt3\), \(\mathcal L_*=4e/\eta\) and \(c_*=\log2-1/2\), for every integer \(d\ge1\),
+\[
+ |E([m])|\le\mathcal L_*^d\bigl(D_m+C_{b,J}m^2e^{-c_*\eta m}\bigr)+C_{b,J}m^2R^{-d}.
+\]
+
+\paragraph{Change of weights~\cite[Lemma~C.3]{c2}.} Let \(W\) be the weight of a stopped history and
+\(Y=Q(B_\tau)e^{-P_J(B_\tau)}\), as in Appendix~\ref{sec:transfer}. Then \(Q(n)e^{-P_J(B_{\rm
+init})}=\mathbb E_{\rm B}(WY)\) under the Bethe law. The weight \(W\) is bounded above and below by
+positive constants, and \(|\log\mathbb E_{\rm B}W|\le C_{b,J}\sum_{s=m+1}^ns^{-\alpha_{\rm ext}(J+1)}\) if
+\(\alpha_{\rm ext}(J+1)>1\).
+
+\paragraph{Rook background~\cite[Lemma~F.1]{c2}.} On the uniform rook board \(T_n\) the cost zero
+vanishes, and \(\mathcal B_j(T_n)\) is the term of degree \(n^{-j}\) in Stirling's series for \(\log n!\).
+
+\paragraph{Profile on a common disc~\cite[Lemma~E.1]{c2}.} The solutions of the profile equations of
+Section~\ref{sec:canonical} that continue the positive equilibria at zero are holomorphic and uniformly
+bounded on a common disc \(|t|\le r_0\), in the continuum and for all sufficiently large \(n\). The moduli
+of \(p,u,1-tp,1-4tp\) are bounded below there. The discrete solution differs from the samples of the
+continuum one by \(O(n^{-2})\). The continuum potentials are continuous and piecewise \(C^{1,1}\), with
+cuts only at \(D=0\) and \(A=1\).
+
+\paragraph{Crossing operators~\cite[(42), (43) and App.~D.3]{c2}.} The spectra of the discrete and
+continuum operators \(I+\mathcal H_n\) and \(I+\mathcal H\) lie in a fixed interval \([c_0,C_0]\) with
+\(0<c_0<1<C_0\). The sections of the crossing kernel are Lipschitz in \(L^1\) along each line interval or
+sheet.
+
+\paragraph{Limits at a fixed cost~\cite[Cor.~D.3 and Prop.~E.2]{c2}.} For each fixed \(j\ge1\), \(\bar
+T_{j+1}(n)=\bar\tau_{j+1}+o_j(n^{-1})\) and \(d_{j-1}(n)=d_{j-1}+o_j(n^{-1})\). The stationary comparison
+at the initial board equals \(\sum_{j=1}^kd_{j-1}(n)n^{-j}+O_k(n^{-k-1})\) for every fixed \(k\).
+
+\paragraph{The first correction~\cite[Thm.~2.1]{c1}.} The limit \(\cerr=\lim_{n\to\infty}nR_Q(n)\) exists
+and has an explicit formula. Two steps of its proof are computer-assisted. In this paper only the equality
+\(c_1=\cerr\) uses this result, through~\cite[Cor.~2.2]{c2}.

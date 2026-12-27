@@ -1,0 +1,81 @@
+\subsection{A cubic site and a cubic knot}
+
+If one pair of \(\mathrm{T2}\) is an identity, on the family \(i\), both remaining paths start at the line
+\(i\) of the site. A given path \(u_{ij}\) occurs with the identity on \(i\) and also with the identity on
+\(j\). Put \(A_{ij}(X)=\sum_{s\ne i,j}(u_{is}(X)+u_{js}(X))\). Two contacts on different paths require the
+identity on \(C\) and the other two ports on \(D\) and \(A\). A direct crossing at \(C\) repeats the row
+of the root, so only the terms with \(G\) remain for these contacts. The two orders in the sum over
+\(i\ne j\) cancel the factor two of~\eqref{eq:ot-cubic}. We obtain
+\begin{equation}\label{eq:ot-identity}
+ \begin{split}
+ \mathfrak B_z(\mathrm{T2}_{\rm id})={}&
+ 2\mathcal P_z\big((pA_{ij})_{i<j}\big)\\
+ &-z^2\int_X p(X)w(c)^2
+ \sum_{\substack{i,j\in\mathcal O\\i\ne j}}G_i^0(X_i,c)G_j^1(X_j,c).
+ \end{split}
+\end{equation}
+
+If the three pairs are field edges, the factor in~\eqref{eq:ot-cubic} is \(-2\). Abbreviate
+\(U_{\alpha j}(x,X_j)\) by \(U_{\alpha j}(x,X)\), and similarly for \(V\). Write \(\int_x=\int_{-1}^1 dx\)
+and put
+\[
+ \begin{aligned}
+ H_C(t,X)&=U_{CR}(t,X)+U_{CC}(t,X),\\
+ H_D(x,X)&=U_{DR}(x,X)+U_{DC}(x,X),\\
+ N(x,P)&=(V_{DD}(x,P)+V_{DA}(x,P))U_{DR}(x,P)\\
+ &\quad+V_{DD}(x,P)U_{DA}(x,P)+V_{DA}(x,P)U_{DD}(x,P).
+ \end{aligned}
+\]
+Then the terms with a free knot contribute
+\begin{equation}\label{eq:ot-free}
+ \begin{aligned}
+ \mathfrak B_z(\mathrm{T2}_{\rm free})={}&
+   2z^2\int_X p(X)L_{DA}[H_C(\cdot,X)](X_D,X_A)\\
+ &+4z\int_c w(c)^2\int_x F_D^1(x,c)N(x,P)\\
+ &-4z^2\int_X p(X)\sum_{i\in\mathcal O}\int_x
+       L_{Di}(x,X_i)V_{D\bar i}(x,X)H_D(x,X).
+ \end{aligned}
+\end{equation}
+
+In the first line the knot lies on a column. The paths to the lines \(D\) and \(A\) of the site carry the
+two contacts, and the third path goes to \(R\) or \(C\). Its value is taken at the column of the contacts,
+also when the deltas in~\eqref{eq:ot-deltas} are resolved. Any further axis would break the oblique
+connection.
+
+In the other two lines the knot lies on an oblique line. We take it on \(D\) and double by reflection of
+the columns. In the second line, a contact at the column of the root is paired with the row of the root.
+Another path then has to carry the sign back from the knot, which gives \(V_{DD}\) or \(V_{DA}\), and the
+last path enters through its mean. If both of these paths end on oblique lines, the two choices give
+\(VU+UV\). This yields the function \(N\). The direct crossing toward the free line \(D\) can differ from
+the row of the root, so it remains in \(F_D^1\). In the third line, both contacts are at an intermediate
+column of the path from \(D\) to \(i\). The sign must return through \(\bar i\), and the last path goes to
+\(R\) or \(C\). Before the reflection the factor is \((-2)(-1)(-z^2)\), which comes from the original
+term, from the face, and from the two contacts on one path. In the double delta for \(i=D\) one has
+\(x=X_D-1\) and \(t=1-X_D\).
+
+\subsection{Two cubic knots}
+
+If both knots lie on oblique lines, the two contacts are at one intermediate column. There are three
+choices for the path that contains it, and two choices for the path that carries the sign among the other
+two. If one knot lies on a column and the other on an oblique line, two different paths must have their
+contacts at that column. There are three pairs of paths and two orders of the knots. If both knots lie on
+axes, the condition on the parity cannot be satisfied. With the factor \(1/3\) of~\eqref{eq:ot-cubic} this
+gives
+\begin{equation}\label{eq:ot-knots}
+ \begin{aligned}
+ \mathfrak B_z(\mathrm{T3})={}&
+ 2z^2\!\sum_{i,j\in\mathcal O}\int_{-1}^1\!\int_{-1}^1
+ U_{ij}(x,y)V_{ij}(x,y)L_{ij}(x,y)\,dx\,dy\\
+ &-2z^2\int_c w(c)^2\sum_{i\in\mathcal O}\int_x
+ F_i^0(x,c)F_i^1(x,c)U_{iC}(x,c)\\
+ &-2z^3\int_c w(c)^3 T_c .
+ \end{aligned}
+\end{equation}
+In the second line \(U\) has its full interior trace. The last line corrects a repetition. The two deltas
+in \(F_i^0F_i^1\) cannot hold together. Suppose that one of them holds and that the third path is direct.
+The two direct paths are then the same crossing, and they define a single row form. There are three words
+of this kind, one for each position of the longer path, and in each of them only one pair of different
+rows can be extreme. With the two orders of the knots and the factor \(1/3\), together they contribute
+\(2z^3\int_c w(c)^3T_c\). In the second line this pair is counted twice, once for each copy of the direct
+crossing. Indeed, the two evaluations of \(\delta_0G_i^1+G_i^0\delta_1\), added over \(i\), give \(2T_c\),
+and the total is \(4z^3\int_c w(c)^3T_c\). The last line is the difference.

@@ -1,0 +1,46 @@
+\begin{abstract}\phantomsection\label{sec:resumen}
+\noindent Let \(Q(n)\) be the number of ways to place \(n\) mutually nonattacking queens on an
+\(n\times n\) board. In earlier works we introduced the canonical predictor \(Q_{\rm pred}(n)\), a finite
+formula built from the maximizer of an entropy on the board, and determined its first two corrections, of
+orders \(1/n\) and \(1/n^2\). Here we prove that they are the beginning of an expansion with any number of
+terms. For every fixed integer \(K\ge3\),
+\[
+ \log\frac{Q(n)}{Q_{\rm pred}(n)}
+ =\frac{c_1}{n}+\frac{c_2}{n^2}+\frac{c_3(n)}{n^3}+\cdots+\frac{c_K(n)}{n^K}+O_K(n^{-K-1}).
+\]
+The first two coefficients, \(c_1\) and \(c_2\), are the constants found in the earlier works. From the
+third on, the coefficients are periodic functions of \(n\), each with an integer period. The third is the
+first one that depends on \(n\), and it is given by
+\[
+ c_3(n)=K_3+B_2(-1)^n+
+ b_3\left(\mathbf1_{3\mid n}-\tfrac13\right),\qquad b_3>0 ,
+\]
+where \(K_3\), \(B_2\), and \(b_3\) are constants. We also prove, with computer assistance, that
+\({-1.28<B_2<-1.01}\) and that \({2.0030050<b_3<2.0030051}\). Hence the least period of \(c_3\) is six,
+and its values on the residue classes modulo six are ordered as
+\({c_3(2)=c_3(4)<c_3(0)}<{c_3(1)=c_3(5)<c_3(3)}\).
+
+\smallskip\noindent The dependence on the residue class of \(n\) has a geometric origin. The
+coefficients come from sums over the squares of the board, regarded as points of a lattice of step
+\(1/n\). Where a region of summation tapers to zero width, the sum keeps a trace of the position of the
+tip relative to the lattice, and this position changes with \(n\). In \(c_3\), twelve configurations of
+four squares produce the term of period three, all with the same sign, and this gives \(b_3>0\). The
+contributions to \(B_2\) have both signs: twelve other configurations give an explicit positive part,
+which the remaining ones outweigh. To find the sign of the total, we write \(B_2\) as a finite sum of
+integrals of piecewise smooth kernels and enclose this sum by interval arithmetic.
+
+\smallskip\noindent The proof has two stages. First, we reduce the count to finitely many sums on the finite
+board, with an error of order \(n^{-K-1}\). As in our work on the second correction, we place the queens
+one row at a time and stop when a fixed fraction of the rows is still empty. Then we expand these sums in
+powers of \(1/n\). They contain the inverse of a matrix whose size grows with \(n\), and we replace it by
+finite products of samples of a piecewise smooth kernel that does not depend on \(n\). The proof uses
+results from our earlier works, and the computer-assisted steps of one of them are needed only to identify
+\(c_1\) with the explicit formula found there. The bounds for \(B_2\) and \(b_3\) are the only
+computer-assisted steps of this paper. The expansion and the formula for \(c_3\) do not depend on them.
+Both have been formally verified in Lean~4, with \(K_3\) and \(B_2\) given by limits of finite sums.
+
+\medskip\noindent \textbf{Keywords:} \(n\)-queens problem; asymptotic enumeration; periodic coefficients;
+lattice sums; Euler--Maclaurin formula; interval arithmetic; formal verification; Lean~4.
+
+\noindent \textbf{MSC 2020:} 05A16; 52B20; 65D32; 65G20; 68V20.
+\end{abstract}

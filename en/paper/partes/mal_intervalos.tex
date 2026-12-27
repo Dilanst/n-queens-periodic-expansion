@@ -1,0 +1,77 @@
+\subsection{Summing on intervals and their faces}
+
+The values of a summand on faces of lower dimension do not affect its integral, but they can affect the
+coefficients of the sum. For example, on the grid \(v=k/n\), \(k\in\mathbb Z\), take the function that
+equals one at \(v=1/2\) and zero elsewhere. Its integral is zero, whereas its normalized sum is
+\(h\mathbf1_{2\mid n}\). The product of two such functions in two independent coordinates has normalized
+sum \(h^2\mathbf1_{2\mid n}\). Thus even a set of zero area can contribute to the coefficient of \(h^2\),
+with a factor that depends on the residue class of \(n\). In the next lemma each open interval is
+therefore summed with the limits of the function from inside, and each isolated point is counted exactly
+once, with its own value.
+
+\begin{lema}[Sums on rational polyhedra]\label{lem:rational-sum}
+Let the \(d\) indices range over a bounded region in coordinates \(h(i+\delta)\), with fixed rational
+shifts, a finite rational polyhedral partition and prescribed residue conditions on the indices and \(n\).
+Give all relatively open cells their own weights as in Appendix~\ref{sec:inverse}, of sufficiently high
+finite regularity. Then the sum with multiplier \(h^d\) has an expansion through degree \(p\) with an
+\(O(h^{p+1})\) remainder and coefficients depending on \(n\) modulo a finite integer. For weights
+holomorphic in a parameter with fixed partitions and locally uniform derivative bounds, the coefficients
+are holomorphic on the same domain, with locally uniform error and a common modulus.
+\end{lema}
+
+\begin{proof}
+We sum over one coordinate after another. To eliminate a coordinate \(v\), keep all the cuts that do not
+depend on \(v\), and order the affine endpoints as functions of the remaining coordinates, with separate
+regions for the ties. Over each resulting base cell the fiber is a disjoint list of open intervals and
+distinct points. For a fixed residue class write \(v=h(mk+\rho+\delta_v)\). On \(l<v<u\), put
+\[
+ \gamma_l=\left\{\frac{\rho+\delta_v-nl}{m}\right\}_+,\qquad
+ \gamma_u=\left\{\frac{nu-\rho-\delta_v}{m}\right\}_+ ,
+\]
+where \(\{x\}_+\) is the fractional part with value one at integers. The coefficients for the sum with
+factor \(h\) on this interval are
+\begin{equation}\label{eq:mesh-Euler}
+\begin{aligned}
+ P_0 f&=\frac1m\int_l^u f(v)\,dv,\\
+ P_a f&=\frac{m^{a-1}}{a!}
+ \left[(-1)^a {\rm B}_a(\gamma_u) f^{(a-1)}(u-)
+       -{\rm B}_a(\gamma_l) f^{(a-1)}(l+)\right],\qquad a\ge1 .
+\end{aligned}
+\end{equation}
+We use the Bernoulli polynomials with \({\rm B}_1(x)=x-1/2\). For a single point \(v\) only \(P_1\) can be
+nonzero. It is the assigned value if \(nv-\rho-\delta_v\in m\mathbb Z\), and zero otherwise. If two ends
+agree, there is no interval between them, and the point is counted only once.
+
+To verify \eqref{eq:mesh-Euler}, use the coordinate \(w=(nv-\rho-\delta_v)/m\). The distributional
+derivative of \({\rm B}_1(\{w\})\) is \(1-\sum_{k\in\mathbb Z}\delta_k\). This is the Euler--Maclaurin
+formula on an interval whose ends need not be lattice points; for rational polytopes, see~\cite{bv}.
+Integrate against the weight, taking its limits at the ends from inside the open interval. Successive
+integrations by parts with \({\rm B}_a(\{w\})/a!\) and the reflection formula \({\rm B}_a(1-x)=(-1)^a{\rm
+B}_a(x)\)~\cite[(24.4.3)]{dlmf} give the displayed formula. Including the next boundary term in the error
+gives the bound
+\[
+ \frac{m^p h^{p+1}\max_{[0,1]}|{\rm B}_{p+1}|}{(p+1)!}
+ \left(2\|f^{(p)}\|_\infty+(u-l)\|f^{(p+1)}\|_\infty\right).
+\]
+For \(p=0\) it follows from the first integration. The bound is uniform, also for intervals whose length
+tends to zero and for intervals that contain no mesh point.
+
+It remains to see that the numbers \(\gamma_l,\gamma_u\) depend only on residue classes. Express \(nl,nu\)
+as rational affine functions of the remaining integer indices and \(n\). The same applies to any dependent
+index obtained by a rational affine substitution \(x\mapsto Ax+b\), since the target index is
+\(Ai+nb+A\delta-\delta'\) for target shift \(\delta'\). If \(D_*\) clears all these denominators, refining
+the remaining indices and \(n\) modulo \(mD_*\) determines the required integrality tests, residues and
+endpoint phases. The spacing in the coordinate just summed remains \(mh\). Start with a common multiple of
+the given residue moduli, including two for the oblique sheets, and repeat the refinement for each
+successive coordinate. The number of operations is finite. The factor \(1/m\) in \(P_0\), summed over the
+admissible classes, already accounts for the density of the lattice.
+
+For an incoming expansion \(\sum_{a=0}^p h^a f_a+O(h^{p+1})\), the output at degree \(b\le p\) is
+\(\sum_{a=0}^b P_a f_{b-a}\), adding over the intervals, points and residue classes. The error is summed
+with bounded normalized mass. We differentiate only the continuous coefficients. Integrals with moving
+ends preserve the required tangential regularity by the substitution \(v=l+(u-l)w\). Boundary terms take
+the indicated one-sided traces on each piece. Allowing \(p+2\) derivatives for each successive elimination
+in addition to the desired final regularity suffices. If the weights depend holomorphically on a
+parameter, the same operations preserve holomorphy and the locally uniform bounds, because the partitions
+and the integrality conditions do not depend on the parameter.
+\end{proof}

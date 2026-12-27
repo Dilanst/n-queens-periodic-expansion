@@ -1,0 +1,72 @@
+\subsection{Reduction to finitely many sums}
+
+We first reduce \(u_j(n)=d_{j-1}(n)+\bar T_{j+1}(n)\) to normalized sums of bounded weights, up to
+\(O_{j,p}(h^{p+1})\). We use~\eqref{eq:inverse-margin} with \(L=j+2\) for the margins
+and~\eqref{eq:inverse-product} for the inverse. The number of factors and of indices in the resulting
+expressions depends only on \(j\) and \(p\). We write the normalization explicitly, because every power of
+\(h\) is needed to reach the stated precision.
+
+\paragraph{Contractions.} By~\cite[Lemma~A.1]{c2}, the number of diagrams of a fixed cost \(j\) is finite.
+This holds because the sites with only two ports have been summed into the field \(d_n\), which is also
+equal to \(I-G_n^+\) in the notation of~\cite{c2}. With the numbers \(q,\mathfrak r,f,k,x_b,x_d\) of
+Section~\ref{sec:contracciones}, the number of independent indices of the sum is
+\[
+ d_*=2q-\mathfrak r+f+x_d=q+k+x_b+x_d-j .
+\]
+Indeed, a mark on a field edge has a label of its own, whereas a mark joined to a free knot by an identity
+shares the label of the knot. If we take one factor \(h\) from each site, each field edge and each mark,
+the factor that remains in \(n^j\mathcal B_j(G_n)\) is \(h^{d_*}\). The normalized number of terms is
+bounded by a constant, as one sees by projecting onto the independent coordinates. The terms in which
+several labels coincide are included, also when the labels belong to different marked components.
+By~\eqref{eq:inverse-entry}, replacing each entry \(h^{-1}d_n\) by its approximation changes this
+normalized sum by \(O(h^{p+1})\), even if the two labels of the entry coincide. Each new internal variable
+carries its own factor \(h\).
+
+\paragraph{Stationary terms.} Recall from~\cite[(55)]{c2} that
+\[
+ d_{j-1}(n)=-[t^{j+1}]J_n(t)-[t^{j+2}]l_n(t)+[t^j]b_n(t).
+\]
+Here \(J_n(t)\) is the function defined in~\eqref{eq:comp}, and not the kernel \(J(x,y)\). With
+\(\langle\cdot\rangle_n\) the normalized cell sum, \(\mu_{L,n}\) the line sum with weight \(h\), and
+\(P(t)=p_n(t)\) the rescaled density, the local terms use
+\[
+\begin{aligned}
+ J_n(t)&=h_n(t)-\tfrac12\mu_{L,n}(\log D_{\ell\ell}(t)),\\
+ h_n'(t)&=3\left\langle\sum_{q\ge2}t^{q-2}P(t)^q/q\right\rangle_n,\\
+ l_n(t)&=-\tfrac12\langle\log(1-4tP(t))-4\log(1-tP(t))\rangle_n,\\
+ D(t)&=I+3t\diag\mathcal R_n\bigl(P(t)^2/(1-4tP(t))\bigr).
+\end{aligned}
+\]
+Only finitely many terms enter these coefficients. The arguments of all the logarithms and reciprocals are
+equal to one at \(t=0\), so the coefficients of positive degree are obtained from the approximated
+coefficients by sums and products.
+
+For the trace write
+\[
+\begin{aligned}
+ g_n(t)&=P(t)(1-tP(t))/(1-4tP(t)),\\
+ S(t)&=\diag(0,0,u_{D,n}(t),u_{A,n}(t))+
+                    \mathcal R_n(g_n(t)\mathcal T),\\
+ K_i&=[t^i]\{D(t)^{-1}(S(t)-D(t)+E_n)\},\qquad
+ L_n=(G_n+E_n)^{-1}.
+\end{aligned}
+\]
+The diagonal of \(S(t)-D(t)\) cancels algebraically. By the preceding formula for \(D(t)\), every \(K_i\)
+then carries a factor \(h\), also on the axial diagonal that comes from \(E_n\). The logarithm of the
+determinant gives a sum over ordered compositions,
+\begin{equation}\label{eq:mesh-traces}
+ [t^j]b_n(t)=\frac12\sum_{v=1}^j\frac{(-1)^{v+1}}v
+   \sum_{\substack{i_1+\cdots+i_v=j\\i_1,\ldots,i_v\ge1}}
+   \tr(L_nK_{i_1}\cdots L_nK_{i_v}).
+\end{equation}
+Write each \(L_n\) as the identity plus a matrix with a factor \(h\). After the identities have been
+resolved, a cycle of \(l\) such matrices has \(l\) indices and a factor \(h^l\). For example, the trace of
+a single factor is \(\tr K_j=\frac12\mu_{R,C,n}([t^j](D^{-1})_{\ell\ell})\). Thus in every trace the
+normalized counting mass is bounded, and \eqref{eq:inverse-entry} again gives error \(O_{j,p}(h^{p+1})\).
+
+We have reduced \(u_j(n)\) to a finite list of sums. Each of them is multiplied by \(h^d\), where \(d\) is
+the number of its independent indices before the domain is divided into pieces. The sum over a line that
+appears in a margin adds one index and one factor \(h\). The integrands use samples of the continuous
+factors at zero, the kernels \(H,J\), incidence conditions and constants. By Lemma~\ref{lem:mesh-smooth},
+these integrands are piecewise smooth, with any prescribed finite regularity, on finite partitions into
+rational polyhedra. It remains to sum over the lattice points of such partitions.

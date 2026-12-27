@@ -1,0 +1,94 @@
+\subsection{The contraction and the measure on a face}
+
+Put \(h=1/n\), take the frozen profile \(p=p(0)\), and use the field \(d_z=I+E_n-(I+z\mathcal H_n)^{-1}\)
+of Appendix~\ref{sec:third}. For a summand \(\Sigma\) of the function \(F_n(z)\) defined there, such as a
+normalized contraction of cost one or the term with the trace, let \(\mathfrak B_z(\Sigma)\) be the
+coefficient of \((-1)^n\) in its second mesh coefficient, which is obtained by the average over the
+residue classes in~\eqref{eq:average}. Write \(\mathcal I=\{R,C,D,A\}\) for the four families and, from
+now on, \(\mathcal O=\{D,A\}\) for the two oblique ones. A bar interchanges the two members of
+\(\mathcal O\). The labels of a cell \(X=(r,c)\) are
+\[
+ (X_R,X_C,X_D,X_A)=(r,c,r-c,r+c-1).
+\]
+Thus in Appendices~\ref{app:paths}--\ref{app:enclosure} the label of a sum diagonal is smaller by one than
+in Section~\ref{sec:canonical}, so that both oblique families are indexed by \([-1,1]\). The second cell
+is \(Y=(s,d)\). For \(e=0,1\) let \(P_e(t)=(e,t)\) be the point of the boundary row \(e\) in the column
+\(t\), and put \(w(t)=p(P_0(t))=p(P_1(t))\), where the two values agree by reflection. These points must
+not be confused with the masses \(P_e\) of Section~\ref{sec:canonical}.
+
+The two sites have their ports on two subsets \(S,T\) of \(\mathcal I\) with three elements each. The
+contraction is the sum over all such pairs of subsets and over all the bijections \(\pi\) from \(S\) to
+\(T\), which say how the ports are paired. In the finite formula a subscript denotes a family together
+with the index of a line. With \(X,Y\) running over the centers of the cells, the contraction is
+\begin{equation}\label{eq:pa-start}
+ \mathrm{T1}=\frac n2\sum_{X,Y}h^2p(X)p(Y)
+ \sum_{S,T,\pi}
+ \left[\prod_{i\in S}(-I+d_z)_{X_i,Y_{\pi(i)}}\right]_* .
+\end{equation}
+The star means that the product of three identities is omitted, because it has cost zero. Each bijection
+occurs once, and the divisor two is the factorial for the two sites. The result of this appendix is the
+following formula.
+
+\begin{proposicion}[Two cubic sites]\label{prop:two-sites}
+For every \(z\) in the neighborhood \(\Omega\) of Corollary~\ref{cor:inverse-parameter},
+\begin{equation}\label{eq:pa-total}
+ \mathfrak B_z(\mathrm{T1})=
+ B_{\rm roots}+B_{\rm one}+B_{\rm sep}+B_{\rm O}+B_{\rm C},
+\end{equation}
+where the five terms are given by~\eqref{eq:pa-roots}, \eqref{eq:pa-one}, \eqref{eq:pa-separate},
+\eqref{eq:pa-oblique} and~\eqref{eq:pa-shared}.
+\end{proposicion}
+
+The five terms correspond to the possible positions of the two extreme rows. They can be the rows of the
+two sites, the row of one site and that of a crossing, or the rows of two crossings. In the last case the
+crossings lie on different field edges, or on the same one, where they are joined by oblique lines or by a
+common column. Each term includes the two axes and the two orientations. The proof takes up the rest of
+this appendix.
+
+\paragraph{Words of a fixed degree.} We first fix a Taylor degree in \(z\). A field edge is then a
+\emph{path}: either the projector \(E_n\) alone, or a product of \(k\ge1\) factors \(\mathcal H_n\) with
+the coefficient \((-1)^{k+1}z^k\). If \(j\) of the three pairs are identities, there are \(4-j\)
+independent cell coordinates and \(3-j\) field edges. Each additional step of a path adds one summation
+and one factor \(h\), so we obtain the normalization of~\eqref{eq:collapse}. One identity contributes a
+minus sign and the equality of the two labels of its family. Two identities on different families force
+\(X=Y\), with the measure \(dr\,dc\). This is also true for the pair \(D,A\), because each integer
+position of \(X\) then has exactly one extension to \(Y\).
+
+\paragraph{The measure on the face.} As in Proposition~\ref{prop:contents}, the positions of the two sites
+are called \emph{roots}, and they count as a single root if the identities make them equal. We express all
+the crossings by their cells and merge the coordinates that agree as linear forms before the extremes are
+selected. Let \(a,b\) be two different row forms whose difference has content two on the full lattice
+\(\Lambda\), and consider the orientation \(a=0,\ b=1\) in continuous units. Let \(d\mu\) be the measure
+of covolume one on the solution space, and let \(f\) be the integrand. Before it is multiplied by the
+factor of the word, the contribution of this face is
+\begin{equation}\label{eq:pa-coarea}
+ -\frac18 J_P=-\frac14\int f\,\delta(a)\delta(b-1)\,d\mu .
+\end{equation}
+Indeed, the translation common to all the coordinates can be split off as \(t=a\), and the form
+\(u=(b-a)/2\) remains primitive on the kernel of \(a\). In these coordinates \(d\mu=dt\,du\,d\lambda_P\)
+and \(b=t+2u\), which gives the factor \(1/2\) in the integral. The left-hand side comes from
+Proposition~\ref{prop:collapse}.
+
+The limits of the board are then imposed on all the other coordinates. Along the face, none of them stays
+at its limit unless it coincides with \(a\) or \(b\). Suppose that another row form vanishes on a set of
+positive measure in the affine section \(a=0,\ b=1\). It then vanishes on the whole section. Without the
+shift of the sum labels all the row forms are homogeneous, so this one is a multiple of \(a\), and the
+common translation shows that it equals \(a\). The same argument applies to \(b\). The columns have a
+translation of their own, so no column form is constant on the section. Thus extreme coordinates that
+coincide are counted once, and all the factors enter with their full interior values, also those of the
+crossings that lie on an extreme row.
+
+\paragraph{The conditions on the parity.} The parity test of Appendix~\ref{sec:incidences} selects these
+faces before any restriction to the board. Once the solutions of the identities have been parametrized by
+independent integers, the only conditions left are the congruences between the two oblique labels at a
+crossing. For row forms with integer coefficients we can therefore average the product of the character
+\((-1)^{b-a}\) and of the indicators of all these congruences over independent parity bits. The fraction
+of the assignments that satisfy the congruences is the reciprocal of the index of \(\Lambda\), and the
+conditional average over them is the average of the character on \(\Lambda\). In this way the density of
+the lattice, which is contained in \(d\mu\), is included exactly once, even when two paths impose the same
+congruence.
+
+Reflection of the row coordinate exchanges the two orientations, and transposition gives the contribution
+of the columns. When these symmetric choices are added, the factor in~\eqref{eq:pa-coarea} and the divisor
+in~\eqref{eq:pa-start} combine to \(-1/2\) for each unordered pair of row forms, taken in one orientation.
+We call this number the \emph{outer factor}.

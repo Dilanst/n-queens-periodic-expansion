@@ -1,0 +1,111 @@
+\subsection{The twelve contributions with content three}
+
+By Proposition~\ref{prop:contents}, content three occurs only for two cubic sites joined by one identity
+and by two direct crossings. We now list these pairings and compute their contribution. For the frozen
+profile \(p=p(0)\), put
+\begin{equation}\label{eq:JR-JD}
+ \begin{aligned}
+ J_R&=\int_0^{1/3}
+     p(2/3,c)\,p(2/3,c+2/3)\,p(0,c)\,p(1,c+1/3)\,dc,\\
+ J_D&=\int_0^{2/3}
+     p(r,1/3)\,p(r+1/3,2/3)\,p(r,1)\,p(r+1/3,0)\,dr .
+ \end{aligned}
+\end{equation}
+
+\begin{proposicion}[The contrast modulo three]\label{prop:thirds}
+The active faces of content three come from twelve pairings. Their joint contribution to the second mesh
+coefficient, after its mean over the three residue classes modulo three has been subtracted, is
+\begin{equation}\label{eq:thirds}
+ z^2 b_3\big(\mathbf1_{\{3\mid n\}}-\tfrac13\big),\qquad
+ b_3=\frac{8J_R+4J_D}{3}>0 .
+\end{equation}
+\end{proposicion}
+
+\begin{proof}
+Write \(XY\) for the crossing of the line of family \(X\) through the first root with the line of family
+\(Y\) through the second. A cubic site has one port on each of its three families, so the two crossings
+use different ports at each site. Once the families of the two sites have been chosen, each way of pairing
+the remaining ports occurs exactly once.
+
+For a common row take the roots to be \((r,c),(r,c+2s)\). Relative to the row of the roots, the crossings
+\(CD\) and \(AC\) lie at distance \(-2s\), the crossings \(CA\) and \(DC\) at distance \(2s\), and \(DA\)
+and \(AD\) at distances \(s\) and \(-s\), respectively. The difference \(3s\) is obtained by combining one
+of the first four with the one of the last two that lies on the opposite side, and in each case this can
+be done without repeating a port. This gives four pairings, and transposition gives four more with a
+common column. For a common difference line the second root is \((r+s,c+s)\). A difference of three steps
+between two columns is obtained from \(RA,AR\), and one between two rows from \(CA,AC\). These are two
+pairings. Reflection interchanges the two oblique families and gives the remaining two.
+
+Up to translation and symmetries of the board the four cells are
+\[
+ \begin{aligned}
+ R_s&=\{(2s,0),(2s,2s),(0,0),(3s,s)\},\\
+ D_s&=\{(0,s),(s,2s),(0,3s),(s,0)\}.
+ \end{aligned}
+\]
+Figure~\ref{fig:incidence-three} shows the two configurations. The profile is invariant under the
+symmetries of the board, because the discrete stationary point is unique and converges to the profile. In
+both cases the two integer translations and the step \(s\), with its sign, parametrize the lattice
+bijectively. For \(R_s\) the step is half the difference between the columns of the two roots, which is an
+integer because the two oblique lines meet at a cell. For \(D_s\) it is the difference between the rows of
+the roots. Thus the step takes all the integer values, and no further factor of two appears. Once the
+common translation has been removed, the difference between the two translations is the parameter along
+the face, and it also takes all the integer values.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.83cm,y=.83cm,
+ root/.style={circle,fill=btinta,draw=white,line width=.5pt,inner sep=0pt,minimum size=9pt},
+ crossing/.style={circle,fill=white,draw=btinta,line width=1pt,inner sep=0pt,minimum size=8pt}]
+ \begin{scope}
+  \bcuadriculacero{4}
+  \draw[btinta,line width=1.2pt] (.5,1.5)--(2.5,1.5);
+  \draw[btinta,dashed,line width=.8pt]
+      (.5,1.5)--(.5,3.5)--(2.5,1.5)
+      (.5,1.5)--(1.5,.5)--(2.5,1.5);
+  \node[root] at (.5,1.5) {};
+  \node[root] at (2.5,1.5) {};
+  \node[crossing] at (.5,3.5) {};
+  \node[crossing] at (1.5,.5) {};
+  \node[font=\small] at (2,-.45) {\(R_s\)};
+ \end{scope}
+ \begin{scope}[xshift=5.55cm]
+  \bcuadriculacero{4}
+  \draw[btinta,line width=1.2pt] (1.5,3.5)--(2.5,2.5);
+  \draw[btinta,dashed,line width=.8pt]
+      (1.5,3.5)--(3.5,3.5)--(2.5,2.5)
+      (1.5,3.5)--(.5,2.5)--(2.5,2.5);
+  \node[root] at (1.5,3.5) {};
+  \node[root] at (2.5,2.5) {};
+  \node[crossing] at (3.5,3.5) {};
+  \node[crossing] at (.5,2.5) {};
+  \node[font=\small] at (2,-.45) {\(D_s\)};
+ \end{scope}
+\end{tikzpicture}
+\caption{The two configurations, in units of the step \(s\). The solid segment joins the two cubic sites
+along their common line, and the dashed segments lead to the two crossings. The configuration on the left
+spans three steps in the row coordinate, and the one on the right three steps in the column coordinate.}
+\label{fig:incidence-three}
+\end{figure}
+
+In continuous units, for \(0<s<1/3\) the translations of the row coordinate and of the column coordinate
+run over intervals of lengths \(1-3s\) and \(1-2s\) in the first case, and \(1-s\) and \(1-3s\) in the
+second. At \(s=1/3\) one of the two intervals collapses. In the first case there remains the translation
+\(c\) of the columns, from \(0\) to \(1/3\), and in the second the translation \(r\) of the rows, from
+\(0\) to \(2/3\). Each of the four cells gives a factor \(p\). With the measure on the face described
+above, these are exactly the integrals in~\eqref{eq:JR-JD}. The coordinates of the centers of the cells
+contain a common shift, which cancels in the differences.
+
+The list of the two sites has the divisor \(2!\). Interchanging the roots permutes the twelve pairings and
+changes the sign of the step. We may therefore integrate only over the face with \(s>0\) and cancel this
+divisor. The step zero belongs to the word but gives no face of content three. The identity has sign
+minus. Each of the two direct crossings has sign plus and carries one power of \(z\).
+By~\eqref{eq:collapse}, each pairing therefore contributes
+\[
+ z^2\,\frac{3J}{2}\,\widetilde B_2(n/3),\qquad J=J_R\ \text{or}\ J_D .
+\]
+The two nonzero residues give the same value, and \(\widetilde B_2(0)-\widetilde B_2(1/3)=2/9\). The
+contribution of a pairing is thus larger by \(z^2J/3\) when \(3\mid n\) than when \(3\nmid n\), and adding
+the twelve pairings gives~\eqref{eq:thirds}. The profile is bounded below by a positive constant up to the
+boundary, so both integrals are strictly positive.
+\end{proof}

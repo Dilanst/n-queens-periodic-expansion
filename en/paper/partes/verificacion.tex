@@ -1,0 +1,67 @@
+\subsection{Formal verification}\label{sec:formal}
+Theorems~\ref{thm:periodic} and~\ref{thm:third} have also been verified in the proof assistant
+Lean~4~\cite{lean4}, version 4.19.0, with the library Mathlib~\cite{mathlib} at revision \texttt{c44e0c8}.
+No result of Section~\ref{sec:importados} is a hypothesis of the formal statements. According to the
+command \texttt{\#print axioms}, their proofs use only the three standard axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The declarations are the following.
+\begin{center}
+\small
+\begin{tabular}{@{}L{.38\linewidth}L{.56\linewidth}@{}}\toprule
+Declaration & Statement\\\midrule
+\texttt{Puente.finalK} & Theorem~\ref{thm:periodic}: the expansion at every fixed order, the
+periodicity and the uniqueness of its coefficients, and the fact that \(c_1\) and \(c_2\) do not
+depend on \(n\)\\\addlinespace
+\texttt{Puente.terceroFinal} & Theorem~\ref{thm:third}: the formula~\eqref{eq:third}, with
+\(b_3=(8J_R+4J_D)/3>0\)\\\addlinespace
+\texttt{ReinasTercero.formulaTercero} & The constants \(c_1=d_0+\bar\tau_2\), \(c_2=d_1+\bar\tau_3\), and
+\(K_3=d_2+\bar\tau_4+B_0\)\\\addlinespace
+\texttt{ReinasTercero.formulaLimites} & The constants \(B_0\) and \(B_2\) as limits of
+combinations of the numbers \(u_1(n)\), displayed below\\\addlinespace
+\texttt{Puente.periodosFinal}, \texttt{Elemental.periodoPar} & From Corollary~\ref{cor:classes}:
+\(c_3\) repeats with period six, every period of \(c_3\) is a multiple of three, and it is even if
+\(B_2\ne0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is verified.} The files \texttt{Elemental.lean} and \texttt{Elemental3.lean} depend only
+on Mathlib. They define the number of placements, the entropy \(H_n\), its maximizer, the number
+\(\ell_n\), the continuous profile, and the integrals \(J_R,J_D\) as in this paper, so the first two
+statements can be read without the rest of the project. In the third declaration the constants are limits
+of finite sums. The numbers \(d_0,d_1,d_2\) and \(\bar\tau_2,\bar\tau_3,\bar\tau_4\) are the limits
+introduced in Section~\ref{sec:contracciones}, approached with an error \(o(1/n)\), and \(B_0,B_2\) are
+read from the coefficient of \(h^2\) in \(u_1(n)\). By the fourth declaration,
+\[
+ B_0=\lim_{n\to\infty}\frac{n^2}6\sum_{i=0}^{5}\bigl(u_1(n+i)-c_1\bigr),\qquad
+ B_2=\lim_{n\to\infty}\frac{(-1)^nn^2}2\bigl(u_1(n)-u_1(n+3)\bigr).
+\]
+Since \(n^2/(n+i)^2=1+O(n^{-1})\) for \(0\le i\le5\), in the limit the mean removes the terms of periods
+two and three, and the difference between the sizes \(n\) and \(n+3\) keeps only the term of period two.
+These are therefore the constants of~\eqref{eq:average}. The motion of the profile enters the mean and
+cancels in the difference.
+
+\paragraph{What is not verified.} In the results of Section~\ref{sec:resultado}, three points are outside
+the formalization: the equality \(c_1=\cerr\) with the explicit formula of~\cite{c1}; the formulas that
+express \(B_0\), \(B_2\), and the six limits \(d_{j-1}\) and \(\bar\tau_{j+1}\), \(j\le3\), as integrals;
+and the enclosures of \(B_2\) and \(b_3\). The statement that the least period of \(c_3\) is six therefore
+combines a formally verified implication, that this is so if \(B_2\ne0\), with the computer-assisted
+enclosure of Appendix~\ref{app:enclosure}. Moreover, Lean checks the statements and not the proofs written
+in the appendices. For the formula of \(c_3\) the formal proof is a different one. It compares the sums on
+the boards of sides \(n\) and \(n+2\) by displacing the cells parallel to the sides of the board, and it
+does not use the analytic continuation of Appendix~\ref{sec:third}.
+
+\paragraph{Size and checks.} The declarations depend on 2230 modules of the project, or 6366 with the
+libraries. Of those of the project, 536 belong to the formalization that accompanies~\cite{ef}, and all
+were compiled from their sources, with the precompiled version of Mathlib. A separate program then sent to
+the kernel of Lean, in a single run that started from an empty environment, every constant on which these
+declarations depend, including those of the library. The kernel checked and accepted them all.
+
+\subsection{Data and code availability}\label{sec:disponibilidad}
+The programs and the data are available at
+\begin{center}\url{https://github.com/Dilanst/n-queens-periodic-expansion}\end{center}
+in five directories. The directory \texttt{certificate} contains the interval computation of
+Appendix~\ref{app:enclosure}, which is part of the proof of Theorem~\ref{thm:sign}, and
+\texttt{certificate\_checks} contains an exact verification that its cells cover the domains of
+integration. The directory \texttt{b3} contains the exact integration of Proposition~\ref{prop:b3}. The
+directory \texttt{lean} contains the project of Section~\ref{sec:formal}, and \texttt{numerics} the
+programs and the finite values that give Table~\ref{tab:cifras}, which no proof uses.

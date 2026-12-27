@@ -1,0 +1,83 @@
+\subsection{A holomorphic continuation of the residue vector}
+
+In the functional~\eqref{eq:motion-functional} we fix the three inputs at their frozen values
+\(\widehat p,\widehat p_1,\widehat A_1\), and introduce the parameter \(z\) only in the inverse. With
+\(\mathcal H_n=h\mathsf S_n H\) at these inputs, put
+\[
+ L_z=(I+z\mathcal H_n)^{-1},\qquad d_z=I+E_n-L_z .
+\]
+The inverse appears twice in~\eqref{eq:motion-functional}. We use \(d_z\) as the field in the
+contractions, and \(\tfrac12\tr(L_z\mathcal K_1)\) as the term with the trace. Everything else remains
+fixed, including the matrix \(\mathcal K_1=X_1-\diag(\widehat A_1)\mathcal H_n\) with its axial diagonal,
+the projector outside the inverse, and the local terms. Let \(F_n(z)\) be the function obtained in this
+way. Then \(F_n(1)=u_1^{\rm fr}(n)\).
+
+By Corollary~\ref{cor:inverse-parameter} there is a connected open neighborhood \(\Omega\) of \([0,1]\) on
+which the estimates for the inverse are locally uniform. The continuous weights that appear here are
+piecewise smooth in the sense of Lemma~\ref{lem:mesh-smooth}. For the density and the kernels this is the
+lemma itself, and the other two inputs are obtained from them by
+\[
+ A_1=3\mathcal R(p^2),\qquad z_1=-(I+\mathcal H)^{-1}A_1,\qquad
+ p_1=p\,\mathcal T z_1+3p^2 .
+\]
+The first formula is an integral over intervals with affine ends. The second uses the identity and the
+kernel~\eqref{eq:inverse-kernel}, whose values are defined at every point. Moreover, \(A_1\) does not
+change when the two sheets of all the oblique lines are exchanged at once, and the inverse preserves this
+symmetry.
+
+We now apply the construction of Theorem~\ref{thm:mesh} up to degree two with these weights. We keep the
+same partitions for all \(z\), including the pieces on which a weight vanishes for a particular value of
+\(z\), so that only the integrands depend on \(z\). Their derivatives in the coordinates and the
+remainders of the sums are uniformly bounded on compact subsets of \(\Omega\), and integration preserves
+holomorphy. We obtain, for a common modulus \(M\), which we take to be a multiple of six,
+\begin{equation}\label{eq:hol}
+ F_n(z)=a_{0,r}(z)+h a_{1,r}(z)+h^2 a_{2,r}(z)+O(h^3),
+ \qquad n\equiv r\pmod M ,
+\end{equation}
+where the coefficients are holomorphic in \(\Omega\) and the estimate is locally uniform. This expansion
+can be compared with those of the words. Fix a radius
+\[
+ 0<r_C<\min\left\{\operatorname{dist}(0,\partial\Omega),
+                        1/\sup_n\|\mathcal H_n\|_2\right\} ,
+\]
+where the supremum is taken over all sufficiently large \(n\). Cauchy's formula on the circle \(|z|=r_C\)
+shows that, for each fixed \(l\), the second mesh coefficient of \([z^l]F_n(z)\) is \([z^l]a_{2,r}(z)\).
+
+The coefficient \([z^l]F_n(z)\) contains only words of degree \(l\) in \(z\), in which each path of
+\(d_z=E_n+z\mathcal H_n-z^2\mathcal H_n^2+\cdots\) has a bounded number of factors. We expand the
+crossings into cells and apply Proposition~\ref{prop:collapse}. The contributions of the regular pieces
+and of the walls through the origin are the same for all the residue classes. A face \(P\) on which a
+fiber collapses contributes \(-g_P\widetilde B_2(n/g_P)J_P/2\), multiplied by the factor of its word. By
+Proposition~\ref{prop:contents} the content \(g_P\) is at most three. If \(g_P=1\), the contribution does
+not depend on \(n\). If \(g_P=2\), it depends only on the parity of \(n\). Content three occurs only in
+the twelve pairings of Proposition~\ref{prop:thirds}, which have degree two in \(z\). Therefore
+\[
+ \left([z^l]a_{2,r}(z)-\mathbf1_{\{l=2\}}b_3\chi_3(r)\right)_{r\bmod M}
+      \in\operatorname{span}\{(1)_r,((-1)^r)_r\}.
+\]
+The sign of the term with \(b_3\) agrees with the elementary example~\eqref{eq:example}. For \(g=3\), the
+coefficient of \(h^2\) in that sum is smaller by \(1/3\) when \(n\) is a multiple of three, and the
+identity between the two sites has sign minus.
+
+It remains to pass to \(z=1\). Consider first two classes \(r\) and \(r+2\), which have the same parity.
+All the Taylor coefficients at the origin of the function
+\[
+ a_{2,r}(z)-a_{2,r+2}(z)
+      -z^2b_3\bigl(\chi_3(r)-\chi_3(r+2)\bigr)
+\]
+vanish. By the identity theorem, this function is zero in the connected set \(\Omega\), and in particular
+at \(z=1\). We thus obtain the exact difference between the two classes at \(z=1\), although the part that
+they have in common has not been computed. The same argument is valid for every linear functional that
+vanishes on \((1)_r\) and \(((-1)^r)_r\), when it is evaluated on the vector
+\((a_{2,r}(z)-z^2 b_3\chi_3(r))_r\). Hence
+\[
+ \bigl(a_{2,r}(1)-b_3\chi_3(r)\bigr)_{r\bmod M}
+      \in\operatorname{span}\{(1)_r,((-1)^r)_r\}.
+\]
+For this argument the power series about the origin need not converge at \(z=1\). Nor do we have to extend
+Proposition~\ref{prop:collapse} to the kernel of the inverse, which is not continuous.
+
+The classification of the words thus determines how the coefficient can depend on the residue class, but
+it gives neither its constant part nor the coefficient of \((-1)^r\). We now show how to compute them with
+a finite number of operations on the kernels of the continuum.
+

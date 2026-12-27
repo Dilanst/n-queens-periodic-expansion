@@ -1,0 +1,72 @@
+\subsection{The canonical normalization}\label{sec:canonical}
+We recall the definitions of~\cite[\S3]{c2} in the coordinates of the unit square. The center of the cell
+\((i,j)\) has coordinates \(r=(i+1/2)h,\ c=(j+1/2)h\), with \(h=1/n\), and its two oblique lines have
+labels \(D=r-c\) and \(A=r+c\). For a nonnegative array \(\pi\) with unit row and column sums, let
+\(u_f=1-\sum_{e\in f}\pi_e\) be the vacancy of an oblique line \(f\), and impose
+\(\pi_e\le1/4,\ u_f\ge0\). At the maximum of the Bethe entropy~\cite{yfw}
+\[
+ H_n(\pi)=\sum_e\{-\pi_e\log\pi_e+3(1-\pi_e)\log(1-\pi_e)\}
+                    -\sum_f u_f\log u_f ,
+\]
+let \(v_e\) be the incidence vector of the four lines through \(e\), and put
+\begin{equation}\label{eq:canonical}
+ \begin{split}
+ S_{\rm B}&=\diag(0,0,u_D,u_A)+
+       \sum_e\frac{\pi_e(1-\pi_e)}{1-4\pi_e}v_ev_e^{\mathsf T},\\
+ \ell_n&=H_n(\pi)-\tfrac12\sum_e\{\log(1-4\pi_e)-4\log(1-\pi_e)\}\\
+ &\hspace{15mm}-\tfrac12\log\operatorname{pdet}S_{\rm B}
+                         +\tfrac12\log(4\pi n).
+ \end{split}
+\end{equation}
+In the term \(4\pi n\), as usual, \(\pi\) is the circle constant. The pseudodeterminant is the product of
+the nonzero eigenvalues. The omitted direction is the vector \(\omega=(\mathbf1_R,-\mathbf1_C,0,0)\):
+since \(v_e^{\mathsf T}\omega=0\) and the vacancies have no axial component, \(S_{\rm B}\omega=0\). There
+is no other null direction, because at an interior maximizer the vacancies and the coefficients in the sum
+are positive. This one corresponds to raising every row potential and lowering every column potential by
+the same amount, which changes nothing at any cell. The projection onto this direction is
+\(E_n=\omega\omega^{\mathsf T}/(2n)\). When we need an inverse we add \(E_n\) to the matrix, which gives
+this direction the eigenvalue one. For the Bethe approximation of permanents and its corrections, which
+are the analogues of this formula for rooks, see~\cite{vontobel,wc,np}.
+
+\paragraph{Operators on lines and cells.} We write \(\mathcal T\) for the operator that assigns to each
+cell the sum of the potentials of its four lines, and \(\mathcal R\) for its adjoint when each line has
+mass \(h\) and each cell has mass \(h^2\). The corresponding integrals over lines and over cells are
+denoted by \(\mu_L\) and \(\langle\,\cdot\,\rangle\). The same notation is used for the continuum
+versions, with Lebesgue measure, and we add a subscript \(n\) to the sums when they have to be
+distinguished from the integrals.
+
+\paragraph{Two stationary points.} The analytic profile of~\cite[Lemma~E.1]{c2} solves
+\[
+ p(1-tp)^3=\exp(\mathcal T z),\qquad
+ \mathcal R p+(0,0,e^{z_D},e^{z_A})=\mathbf1,\qquad
+ \mu_R(z_R)=\mu_C(z_C).
+\]
+On the finite board the solution is denoted by \(p_n(t)\). It joins two arrays of masses on the same
+board. At \(t=h\), where the factor \((1-hp)^3\) is that of the stationarity equation for \(H_n\), the
+masses \(\pi_e=h p_n(h;e)\) are those of the canonical maximizer. At \(t=0\) the density is simply the
+product of the factors of the four lines, and the masses \(P_e=h p_n(0;e)\) are called the balanced
+Poisson masses. The expansion of the count is simplest at \(t=0\), and the predictor is evaluated at
+\(t=h\).
+
+To compare them, put
+\[
+ S(t)=\diag(0,0,e^{z_D},e^{z_A})+
+      \mathcal R\left(\frac{p(1-tp)}{1-4tp}\mathcal T\right),\qquad
+ D(t)=\diag S(t)
+\]
+on the mesh. We use \(G_n=S(0)\), \(d_n=I+E_n-(G_n+E_n)^{-1}\), and the analytic functions
+\begin{equation}\label{eq:comp}
+ \begin{aligned}
+ J_n(t)&=\left\langle-p\log p+\frac3t(1-tp)\log(1-tp)\right\rangle
+           -\mu_{D,A}(u\log u)-\tfrac12\mu_L(\log D_{\ell\ell}(t)),\\
+ l_n(t)&=-\tfrac12\langle\log(1-4tp)-4\log(1-tp)\rangle,\\
+ b_n(t)&=\tfrac12\log\det\!\left(D(t)^{-1}(S(t)+E_n)\right),\\
+ d_{j-1}(n)&=-[t^{j+1}]J_n(t)-[t^{j+2}]l_n(t)+[t^j]b_n(t).
+ \end{aligned}
+\end{equation}
+Here \(p=p_n(t)\), \(u_f=e^{z_f(t)}\), and the singularities at zero are removed by continuity. The
+brackets denote Taylor coefficients, with the factorials included. The function \(l_n(t)\) is a local
+logarithm and must not be confused with the logarithm \(\ell_n\) of the predictor. The number
+\(d_{j-1}(n)\) is the contribution of the passage from \(t=0\) to \(t=h\) at order \(n^{-j}\). The
+contraction sums defined next are evaluated only at \(t=0\), so the displacement of the stationary point
+is counted once.

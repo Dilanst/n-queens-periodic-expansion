@@ -1,0 +1,52 @@
+\subsection{Status of each claim}\label{sec:claim-ledger}
+The label \status{D} identifies proved results, and \status{O} a result proved with computer assistance in
+this paper. We use \status{D/O} for a deduction that relies on a computer-assisted step, here or in an
+earlier work, and \status{N} for a numerical estimate. Results marked \status{D} are proved here given the
+statements imported from our earlier works (Section~\ref{sec:importados}). The word ``Lean'' in the third
+column means that the result has also been verified formally, without assuming those statements and in the
+form described in Section~\ref{sec:formal}. The ``Paper'' column gives the section (a number) or appendix
+(a letter) of this paper.
+
+{\small
+\begin{longtable}{@{}L{.08\linewidth}L{.36\linewidth}L{.37\linewidth}L{.11\linewidth}@{}}
+\toprule
+Status & Claim & Verification & Paper\\ \midrule
+\endhead
+\status{D} & Periodic expansion at every fixed order~\eqref{eq:expansion}, with unique coefficients &
+ Transfer and mesh expansion with the same precision. Lean & \ref{sec:resultado}, \ref{sec:sum}\\
+\status{D} & Transfer at an arbitrary fixed cost~\eqref{eq:costtransfer} &
+ Estimates of~\cite[Apps.~A--C]{c2} with the auxiliary order chosen from \(K\) & \ref{sec:transfer}\\
+\status{D} & Finite products for the inverse and for the discrete profile &
+ Defect of composition of the sampled continuous inverse & \ref{sec:inverse}\\
+\status{D} & Mesh expansion at a fixed cost, without a linear term &
+ Summation on rational cells and the limits of~\cite{c2} & \ref{sec:mesh}\\
+\status{D} & Motion of the profile contributes one constant &
+ Second-order displacement of the sampled margins & \ref{sec:fibers}\\
+\status{D} & Contents at most three and \(b_3>0\) &
+ Rank bounds, integer lattices and twelve faces & \ref{sec:incidences}\\
+\status{D} & Direct part \(B_{2,\mathcal D}>0\) of the parity coefficient &
+ Enumeration of the 36 direct pairings & \ref{sec:incidences}\\
+\status{D} & Formula for \(c_3\) on the six residue classes &
+ Holomorphic continuation from fixed words to the full inverse. Lean & \ref{sec:third}\\
+\status{D} & Coefficient \(B_2\) as a finite sum of integrals of piecewise smooth kernels &
+ Classification of the extreme cells, inverses of two integral operators and a common adjoint &
+ \ref{app:paths}--\ref{app:adjoint}\\
+\status{O} & Enclosure \(-1.28<B_2<-1.01\) &
+ Interval integration of the finite sum with the supplied certificate & \ref{app:enclosure}\\
+\status{O} & Enclosure \(2.0030050<b_3<2.0030051\) &
+ Exact integration of the interpolated profile and the bounds for its error & \ref{app:enclosure}\\
+\status{D/O} & Least period six for \(c_3\), and order of its values on the six classes &
+ Corollaries~\ref{cor:classes} and~\ref{cor:order} and the enclosures of \(B_2\) and \(b_3\) &
+ \ref{sec:resultado}\\
+\status{D/O} & Equality \(c_1=\cerr\) &
+ Theorem~\ref{thm:periodic} and the first correction of~\cite{c1} & \ref{sec:resultado}\\
+\status{N} & Values of \(c_3(n)-\bar\tau_4\) &
+ Finite evaluations without certified bounds & \ref{sec:cifras}\\
+Open & Enclosures of \(c_2\) and \(K_3\), and least periods of \(c_s\) for \(s\ge4\) &
+ Listed with the other open questions & \ref{sec:open}\\
+\bottomrule
+\end{longtable}
+\addtocounter{table}{-1}
+} The proof of the expansion refers to the complete list of contractions defined in
+Section~\ref{sec:contracciones}. It does not depend on whether a program used for the numerical estimates
+generates that list without omissions.

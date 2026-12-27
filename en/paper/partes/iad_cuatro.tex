@@ -1,0 +1,56 @@
+\subsection{The four integrals}
+
+In the pairing~\eqref{eq:ad-pairing} the adjoint of the even system has the weights \(2,4\). On this
+system \(E\) vanishes. By~\eqref{eq:ad-inverse}, the regular parts of the transformed measure are
+\begin{equation}\label{eq:ad-adjoint}
+\begin{aligned}
+ y_{\rm a}&=b_0-B_+\beta_{\rm a}-2J_+^*\beta_{\rm d},\\
+ y_{\rm d}&=\beta_{\rm d}-J_+\beta_{\rm a}-F_+\beta_{\rm d}.
+\end{aligned}
+\end{equation}
+A kernel applied to \(\beta_{\rm a}\) is integrated against the whole measure, with its point masses. The
+identity in the upper left block of~\eqref{eq:ad-inverse} also preserves the three original point masses.
+These equations follow by integrating bounded kernels against a finite measure and applying Fubini's
+theorem, so the inverse in \(L^2\) is never applied to a delta function.
+
+The direct terms of \(J_+=W_++I_+\) can be evaluated in the coordinates of the square. For \(0<x<1\), and
+up to the choice of a one-sided value at \(x=1/2\), they are
+\begin{equation}\label{eq:ad-direct}
+\begin{aligned}
+ (W_+^*\beta_{\rm d})(r)
+ &=\int_0^1 p(r,c)\beta_{\rm d}(|r-c|)\,dc,\\
+ (W_+\beta_{\rm a})(x)
+ &=2\int_x^1 p(r,r-x)b_0(r)\,dr+2\lambda_0w(x)\\
+ &\quad+2\lambda_m\mathbf1_{\{x<1/2\}}p(1/2,1/2-x).
+\end{aligned}
+\end{equation}
+For the first line, divide the integral over the column at \(c=r\). For the second, the symmetry of the
+measure gives two copies of \(S\), and for \(x>0\) the point masses at the ends contribute through
+\(p(1,1-x)\). The integrals of \(p^2\) along the lines are
+\[
+ q_{\rm a}(r)=\int_0^1 p(r,c)^2\,dc,\qquad
+ q_{\rm d}(x)=\int_x^1 p(r,r-x)^2\,dr .
+\]
+
+\begin{proposicion}[The part that contains \(Y\) and \(Z\)]\label{prop:adjoint}
+With \(v_*=k/2+3q\), the number \(\mathcal S\) of~\eqref{eq:ad-remove} is
+\begin{equation}\label{eq:ad-four}
+\begin{aligned}
+ \mathcal S={}&\int_0^1
+       \big(v_{*,{\rm a}}(t)e(t)-4v_{*,{\rm d}}(t)\ell(t)\big)\,dt\\
+ &-2\int_{[0,1]^2}\psi(r,c)
+      \big(y_{\rm a}(r)+y_{\rm d}(|r-c|)\big)\,dr\,dc\\
+ &-4\lambda_0\int_0^1\psi(0,c)\,dc
+  -2\lambda_m\int_0^1\psi(1/2,c)\,dc .
+\end{aligned}
+\end{equation}
+\end{proposicion}
+
+\begin{proof}
+The first line is \(-\mathcal K_1(v_*)\). The other terms are \(-\mathcal D_1(p\,\mathcal T Y)\) with
+\(Y=R_1\mathcal R\psi\). By~\eqref{eq:ad-pairing} and~\eqref{eq:ad-adjoint} they are the integral of
+\(\mathcal R\psi\) against the transformed measure, with a minus sign. In the second line the two axes
+give the same integral, and reflection of the columns shows that the two oblique families do so as well.
+The point masses at the ends occur on both axes and at both ends, whereas the central one occurs once on
+each axis.
+\end{proof}

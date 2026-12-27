@@ -1,0 +1,77 @@
+\subsection{Blocks of the inverses and residual equations}
+
+Set \(B_-=I-(I+\mathsf J-\mathsf P)^{-1}\). For each of the two systems~\eqref{eq:ad-system} define
+\begin{equation}\label{eq:ad-schur}
+\begin{aligned}
+ T_\nu&=(I-\mathsf A_\nu)W_\nu,\\
+ I-B_\nu&=(I+\mathsf P_\nu-h_\nu W_\nu^*T_\nu)^{-1},\\
+ J_\nu&=T_\nu(I-B_\nu)=W_\nu+I_\nu,\qquad
+ C_\nu=J_\nu T_\nu^*,\\
+ F_\nu&=\mathsf A_\nu-h_\nu C_\nu .
+\end{aligned}
+\end{equation}
+Here \(I_\nu\) denotes the indirect part of \(J_\nu\), and \(I\) without a subscript is the identity. The
+operator that is inverted in the second line is the Schur complement~\cite{hj} of the second diagonal
+block, and it is invertible because \(\mathsf G_\nu\) and \(I+\mathsf K_\nu\) are. Eliminating the second
+component and substituting back, we find
+\begin{equation}\label{eq:ad-inverse}
+ \mathsf G_\nu^{-1}=
+ \begin{pmatrix}
+ I-B_\nu & -h_\nu J_\nu^*\\
+ -J_\nu & I-F_\nu
+ \end{pmatrix}.
+\end{equation}
+
+An approximate inverse of this form can be checked with the direct part \(W_\nu\) kept exact. Omit the
+index \(\nu\), and use tildes for three proposed kernels \(\widetilde B,\widetilde I,\widetilde C\). Write
+\(\widetilde J=W+\widetilde I\) and \(\widetilde F=\mathsf A-h\widetilde C\), with the exact
+\(\mathsf A=I-(I+\mathsf K_\nu)^{-1}\). If \(\widetilde L\) is the right-hand side
+of~\eqref{eq:ad-inverse} formed with these kernels, the blocks of \(\mathsf G_\nu\widetilde L-I\) are
+\begin{equation}\label{eq:ad-residual}
+\begin{aligned}
+ R_{00}&=-\widetilde B+\mathsf P_\nu(I-\widetilde B)
+                       -hW^*\widetilde J,\\
+ R_{01}/h&=-\widetilde I^*-\mathsf P_\nu\widetilde J^*
+                       -W^*\widetilde F,\\
+ R_{10}&=-\widetilde I-W\widetilde B-\mathsf K_\nu\widetilde J,\\
+ R_{11}/h&=\widetilde C-W\widetilde J^*+\mathsf K_\nu\widetilde C .
+\end{aligned}
+\end{equation}
+In these formulas \(h\) is the multiplicity \(h_\nu\). The last line uses
+\((I+\mathsf K_\nu)(I-\mathsf A)=I\). Wherever the exact kernel \(\mathsf A\) occurs, an enclosure of it
+can be used.
+
+We now return to the original coordinates, in which \(U=I+E-(I+H_0)^{-1}\). On the axes,
+\begin{equation}\label{eq:ad-axes}
+\begin{aligned}
+ U_{RR}=U_{CC}&=(B_++B_-+\mathsf J)/2+B_{\rm o},\\
+ U_{RC}=U_{CR}&=(B_+-B_--\mathsf J)/2 .
+\end{aligned}
+\end{equation}
+The two terms with \(\mathsf J\) come from the projector outside the inverse. For \(i,j\in\{D,A\}\) and
+\(\alpha\in\{R,C\}\), put \(\epsilon_{D C}=-1\) and \(\epsilon_{i\alpha}=1\) for the other three pairs.
+With \(a=|x|,\ b=|y|\), the remaining blocks are
+\begin{equation}\label{eq:ad-blocks}
+\begin{aligned}
+ U_{i\alpha}(x,t)
+ &=\tfrac12\big[J_+(a,t)+\epsilon_{i\alpha}
+                    \operatorname{sgn}(x)J_{\rm o}(a,t)\big],\\
+ U_{ij}(x,y)
+ &= V_{ij}(x,y)-\tfrac12 C_+(a,b)\\
+ &\hspace{9mm}
+ -\tfrac12\mathbf1_{\{i=j\}}\operatorname{sgn}(x)
+                \operatorname{sgn}(y)C_{\rm o}(a,b),
+\end{aligned}
+\end{equation}
+and the reversed blocks are their transposes. These formulas follow by resolving each input into the lifts
+used in~\eqref{eq:ad-system}. In the oblique block the even correction acts on the sum of the two
+families, and the odd corrections of the two lifts cancel between different families. At a direct crossing
+one first combines the terms with \(W_+\) and \(W_{\rm o}\), and evaluates the resulting crossing on its
+closed support. The indirect kernels have the values given by their sections, as in~\eqref{eq:pa-kernels}.
+In particular, with the subscript \({\rm a}\) for either axis and \({\rm d}\) for either folded oblique
+family, the returns \(k_i=u_{ii}\) are
+\[
+ k_{\rm a}(t)=U_{RR}(t,t),\qquad
+ k_{\rm d}(x)=2V_{\rm d}(x,x)
+              -\tfrac12(C_++C_{\rm o})(x,x).
+\]

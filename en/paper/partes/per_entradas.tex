@@ -1,0 +1,50 @@
+\subsection{Freezing the three inputs}
+
+The quantity \(u_1(n)\) depends on the profile through three arrays: the density \(p\), its first
+derivative \(p_1\) in \(t\), and the array \(A_1\) on the lines. They are related by the margin equations,
+but we now regard them as three independent inputs of one functional. For the moment the same letters
+denote arbitrary inputs. Write \(M_n\) for the off-diagonal crossing matrix with weight \(hp\) at the
+crossing cell and \(X_1\) for the one with weight \(h(p_1+3p^2)\). Keep the diagonal of \(G_n=I+M_n\)
+equal to one. Set
+\begin{equation}\label{eq:frozen-inverse}
+ \begin{aligned}
+ \mathcal H_n&=M_n+E_n,&\qquad L_n&=(I+\mathcal H_n)^{-1},\\
+ d_n&=I+E_n-L_n,&\qquad \mathcal K_1&=X_1-\diag(A_1)\mathcal H_n .
+ \end{aligned}
+\end{equation}
+The projector \(E_n\) does not depend on the inputs. With cell and line measures \(h^2\) and \(h\),
+respectively, the functional is
+\begin{equation}\label{eq:motion-functional}
+ \begin{split}
+ \mathcal U_n(p,p_1,A_1)
+ &=\left\langle\tfrac92pp_1+\tfrac{27}2p^3\right\rangle_n
+     -\tfrac14\mu_{L,n}(A_1^2)\\
+ &\quad +\tfrac12\tr(L_n\mathcal K_1)
+     +\bar T_2(n\,;\,p,d_n).
+ \end{split}
+\end{equation}
+Here the last term is the complete contraction sum of cost one, with cell masses \(hp\) and field entries
+\(d_n\), including the terms in which labels coincide and the products of marked components. The first
+three terms are the formula for \(d_0\) in~\cite[(62)]{c2}. The matrix \(\mathcal K_1\) has the axial
+diagonal \(-h A_1/2\), which must be kept. For the actual profile the trace can be simplified by
+differentiating the margin equations, but this simplification is not available here, since the three
+inputs are independent.
+
+Return now to the actual profiles. The values of \(\mathcal U_n\) on \(p_n(0),[t]p_n(t),A_{1,n}\) and on
+\(\widehat p,\widehat p_1, \widehat A_1\) are \(u_1(n)\) and \(u_1^{\rm fr}(n)\), respectively. Let
+\(\mathcal U\) be the corresponding functional in the continuum, defined for inputs that take the same
+values on the two sheets. It is obtained from~\eqref{eq:motion-functional} by replacing the local sums by
+integrals and each normalized product by its integral over the joint classes of the lattice, with the
+kernel of the inverse defined at every point as in Appendix~\ref{sec:inverse}. In the cyclic traces the
+identities are resolved first. In particular the term \(\tr\mathcal K_1/2\) uses \(-\mu_{R,C}(A_1)/4\).
+
+\begin{proposicion}[Motion of the profile]\label{prop:movement}
+The displacement of the profile contributes the same constant for all residue classes of \(n\),
+\begin{equation}\label{eq:movement}
+ \lim_{n\to\infty}n^2\{u_1(n)-u_1^{\rm fr}(n)\}
+ =\lambda_{\rm mov}
+ =D\mathcal U(p,p_1,A_1)[\bar w_0,\bar w_1,\bar b].
+\end{equation}
+In the derivative of the discrete functional, \(\dot L_n=-L_n\dot{\mathcal H}_nL_n\) and \(\dot d_n=-\dot
+L_n\), and the inverse is differentiated by the same rule in the continuum.
+\end{proposicion}

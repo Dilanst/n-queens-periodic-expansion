@@ -1,0 +1,26 @@
+\subsection{Two root rows}
+
+Suppose first that the extreme rows are those of the two roots. Without an identity the displacement
+\((1,1)\) is admissible, even if a path transmits the parity. A single oblique identity also allows a unit
+diagonal step, and a row identity makes the two rows equal. A column identity together with the
+transmission of the parity is therefore necessary. Put \(X=P_0(c)\) and \(Y=P_1(c)\). The character of the
+two rows is \(\chi_X\chi_Y\), and in the product of the two remaining paths its projection gives
+\(UV+VU\). Let \(\alpha,\beta\) be the families at the two ends of the path that carries \(V\). This
+choice enumerates both terms without ordering the two paths again. The column identity changes the sign of
+the outer factor, and we obtain
+\begin{equation}\label{eq:pa-roots}
+ \begin{aligned}
+ B_{\rm roots}
+ &=\tfrac12\int_0^1 w(c)^2
+        \sum_{\alpha,\beta\in\mathcal O}V_{\alpha\beta}(X,Y)
+                   H_{\alpha\beta}^*(X,Y)\,dc,\\
+ H_{\alpha\beta}^*(X,Y)&=
+   \sum_{\substack{i\in\mathcal I\setminus\{C,\alpha\}\\
+                   j\in\mathcal I\setminus\{C,\beta\}}}
+                    U_{ij}(X,Y).
+ \end{aligned}
+\end{equation}
+The path with the kernel \(U\) still includes its terms that consist only of oblique crossings. In
+particular, two such paths share a single condition on the parity, and the two cross terms account for
+this. The products inside \(U\) are integrated on each side of their jumps with the one-sided values of
+both factors, so a jump that is common to two factors adds nothing to~\eqref{eq:pa-roots}.

@@ -1,0 +1,52 @@
+\subsection{The value at \texorpdfstring{\(z=1\)}{z=1} and the sum}
+
+So far we have identified the Taylor coefficients at \(z=0\) of the two sides
+of~\eqref{eq:ot-local-faces}, \eqref{eq:ot-sources}, \eqref{eq:ot-identity}, \eqref{eq:ot-free},
+\eqref{eq:ot-knots} and~\eqref{eq:ot-trace}. As we saw at the end of Appendix~\ref{app:paths}, the
+inverses in~\eqref{eq:pa-kernels} are holomorphic in \(\Omega\). The indirect terms of the kernels are
+bilinear expressions in sections with bounded \(L^2\) norms, which gives locally uniform bounds, also at
+the labels that are fixed by the deltas. After the deltas in~\eqref{eq:ot-deltas} have been resolved, all
+the integrals have fixed domains and bounded integrands. The right-hand sides are therefore holomorphic.
+On the other side, each of the contractions and the trace has an expansion of the form~\eqref{eq:hol},
+with all the supports kept fixed. Indeed, although Theorem~\ref{thm:mesh} is stated for the complete sums
+\(u_j(n)\), its proof treats each sum separately before a common modulus is taken. By Cauchy's formula the
+Taylor coefficients of the two sides agree, and by the identity theorem the formulas hold at \(z=1\).
+
+From now on all the kernels are evaluated at \(z=1\). The operator \(R_1=(I+H_0)^{-1}-E\) satisfies
+\(\xi=3R_1q\), since \(Eq=0\). Set
+\begin{equation}\label{eq:ot-Y}
+ \begin{aligned}
+ Y&=R_1(\Delta+f-3q),\qquad Z=Y-k/2-3q,\\
+ W_{ij}(X)&=u_{\ell m}(X)+2A_{ij}(X)-12p(X)
+                 -Y_\ell(X_\ell)-Y_m(X_m).
+ \end{aligned}
+\end{equation}
+
+\begin{proposicion}[The parity coefficient as a finite sum]\label{prop:rest}
+The parity coefficient is \(B_2=\mathfrak B_1(\mathrm{T1})+B_{2,\rm rest}\), where
+\begin{equation}\label{eq:ot-rest}
+ \begin{aligned}
+ B_{2,\rm rest}={}&
+   \mathcal P_1\big((pW_{ij})_{i<j}\big)+\mathcal K_1(Z)
+   +\tfrac12\int_0^1 J_0(r)J_1(r)\,dr\\
+ &-\int_X p(X)w(c)^2
+       \sum_{\substack{i,j\in\mathcal O\\i\ne j}}
+                G_i^0(X_i,c)G_j^1(X_j,c)\\
+ &+\mathfrak B_1(\mathrm{T2}_{\rm free})+\mathfrak B_1(\mathrm{T3}).
+ \end{aligned}
+\end{equation}
+The terms in the last line are given by~\eqref{eq:ot-free} and~\eqref{eq:ot-knots} at \(z=1\).
+\end{proposicion}
+
+\begin{proof}
+By~\eqref{eq:average}, \(B_2\) is the sum of the parity projections of all the contractions and of the
+trace. The sum of the arguments of \(\mathcal A_1\) in~\eqref{eq:ot-sources} is \(-R_1(\Delta+f)\), and
+that of the arguments of \(\mathcal K_1\) is \(b+R_1(\Delta+f)\). In~\eqref{eq:ot-trace} we apply
+Lemma~\ref{lem:reduction} to the field \(\xi\). Together with \(\mathrm{B1}\) and \(\mathrm{F2}\) this
+gives the common weight \(-12p^2\) for each pair of families, the field \(-Y\) in \(\mathcal A_1\), and
+the field \(b+Y-5q-3k/2=Z\) in \(\mathcal K_1\). Adding \(\mathrm{F1}\) and~\eqref{eq:ot-identity} we
+obtain~\eqref{eq:ot-rest}.
+\end{proof}
+
+The direct pairings of Appendix~\ref{sec:direct} belong to \(\mathrm{T1}\), so they enter the total
+exactly once.

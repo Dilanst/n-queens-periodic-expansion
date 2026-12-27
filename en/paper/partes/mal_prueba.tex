@@ -1,0 +1,27 @@
+\begin{proof}[Proof of Theorem~\ref{thm:mesh}]
+Solve the equations given by the identities by rational pivots. Some of the original coordinates are kept
+as independent variables, and for each of the others one imposes the condition that it belongs to its
+lattice. On a face of codimension \(r\) of one of the partitions, the original factor \(h^d=h^r h^{d-r}\)
+is kept, and the terms for single points in the rule of Lemma~\ref{lem:rational-sum} collect the powers
+\(h^r\). The equations counted in the rank \(\mathfrak r\) have already reduced the dimension \(d\) and
+bring no further powers. Whenever a substitution falls entirely on a face, the value assigned to that face
+is used.
+
+The largest number \(d_{\max}\) of independent discrete variables is fixed by the finite iterations and
+products before we expand \eqref{eq:inverse-powers}. We may therefore take \(s=(p+2)d_{\max}+p+2\) in
+Lemma~\ref{lem:mesh-smooth}. Increasing \(a\) in~\eqref{eq:inverse-powers} adds only integrations, and no
+discrete variables. Lemma~\ref{lem:rational-sum} now applies to each sum. Taking a common multiple of
+their moduli proves \eqref{eq:mesh-expansion}.
+
+If the degree or the partition is chosen in two different ways, restrict both expansions to the residue
+classes of a common multiple of their moduli. Taking limits, subtracting the common term and dividing by
+\(h\), one finds successively that all the coefficients that appear in both expansions agree. Finally,
+by~\cite[Cor.~D.3 and Prop.~E.2]{c2},
+\[
+ \bar T_{j+1}(n)=\bar\tau_{j+1}+o_j(h),\qquad
+ d_{j-1}(n)=d_{j-1}+o_j(h).
+\]
+By uniqueness on each residue class, these limits identify the coefficients of degree zero and show that
+those of degree one vanish. This proves~\eqref{eq:mesh-first}. In particular,
+\(u_j(n)=d_{j-1}+\bar\tau_{j+1}+O_j(h^2)\).
+\end{proof}

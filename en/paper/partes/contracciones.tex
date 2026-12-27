@@ -1,0 +1,97 @@
+\subsection{The contractions}\label{sec:contracciones}
+The corrections to the one-loop value at \(t=0\) are finite sums of products, which we call
+\emph{contractions}. They are derived in~\cite[App.~A]{c2}, where their size is also estimated, and they
+are analogous to the loop corrections to the Bethe approximation~\cite{mr,cc}. We recall their definition
+in detail, since the third coefficient depends on it.
+
+\paragraph{Origin of the terms.} The contractions come from expanding the factors of the four lines of a
+cell about one. The linear part of the expansion is fixed by the margins, and the quadratic part is
+contained in the matrix \(G_n\). Two kinds of terms remain. One kind consists of products that choose
+three or four different lines of the same cell. The other comes from the logarithm of the factor of a
+single line, whose terms of degree at least three are
+\[
+ \log(1+t)-t+t^2/2=\sum_{l\ge3}(-1)^{l-1}t^l/l .
+\]
+
+\paragraph{Vertices and pairings.} Each term is represented by a diagram. Its vertices have \emph{ports},
+which are places for a line index, and all the ports are paired as in the formula of Isserlis for Gaussian
+moments~\cite{isserlis}. Each pair supplies one matrix entry, and the line indices are then summed. There
+are three kinds of vertices.
+\begin{itemize}
+\item A \emph{site} is a cell \(e\) with three or four ports, on different lines of the cell. Its weight
+is the mass \(P_e\).
+\item A \emph{knot} lies on a single line. It has \(l\ge3\) ports and weight \((-1)^{l-1}/l\).
+\item A \emph{mark} has one port, on an axial line, and weight \(1/(2n)\). It comes from the normalization
+of the axial lines in the insertion formula.
+\end{itemize}
+The ports of a knot are numbered, those of a site are distinguished by their families, and two ports of
+the same vertex may be paired with each other. The sites and the knots form two ordered lists, and we
+divide by the factorial of the length of each. If \(S\) stands for a port of a site or of a mark, and
+\(K'\) for a port of a knot, the possible entries for a pair are
+\[
+ \begin{array}{c|rr}
+ &\text{identity}&\text{field}\\ \hline
+ SS&-I&d_n\\
+ SK'& I&-d_n\\
+ K'K'&0&d_n
+ \end{array}
+\]
+evaluated at the two line indices. A pair that uses the second column is called a \emph{field edge}. A
+pair that uses the first column is nonzero only if its two lines agree, so it imposes an equality. These
+products of weights do not place further queens on the board, and several vertices of a diagram may lie on
+the same line or even at the same cell.
+
+\paragraph{The cost.} For a connected diagram let \(q\) be the number of sites, \(f\) the number of knots
+that are not joined to any site by an identity, \(k\) the number of field edges, and \(x_b,x_d\) the
+numbers of marks on identities and on field edges. Once the line indices have been eliminated, the
+identities become linear equations between the \(2q\) coordinates of the sites. Let \(\mathfrak r\) be
+their rank. The cost of the diagram is
+\[
+ j=\mathfrak r-q-f+k+x_b .
+\]
+It is the power of \(h\) carried by the diagram. Each site, each field edge, and each mark supplies one
+factor \(h\). On the other hand, the sum over the \(2q\) coordinates of the sites loses \(\mathfrak r\)
+independent choices, and each free knot and each mark on a field edge adds one free label. The exponent is
+therefore \((q+k+x_b+x_d)-(2q-\mathfrak r+f+x_d)=j\). The coefficient of this power may still vanish by
+cancellation.
+
+Let \(U_j\) and \(V_j\) be the sums over the connected diagrams of cost \(j\) without a mark and with one
+mark, respectively. The contraction sum of cost \(j\) is
+\begin{equation}\label{eq:marked}
+ \mathcal B_j(G_n)=U_j+
+ \sum_{v=1}^j\frac{(-1)^{v-1}}v
+ \sum_{\substack{i_1+\cdots+i_v=j\\i_\nu\ge1}}
+               V_{i_1}\cdots V_{i_v}.
+\end{equation}
+For the first two costs, the marked part is \(V_1\) and \(V_2-V_1^2/2\), where the two factors of
+\(V_1^2\) are summed independently. In all these sums, labels that take the same value without being
+identified by an equation are included. By~\cite[Lemma~A.1]{c2}, there are finitely many diagrams of each
+cost. At the initial board set
+\[
+ \bar T_{j+1}(n)=n^j\mathcal B_j(G_n),\qquad
+ u_j(n)=d_{j-1}(n)+\bar T_{j+1}(n)\quad(j\ge1).
+\]
+By~\cite[Cor.~D.3 and Prop.~E.2]{c2}, \(d_{j-1}(n)\to d_{j-1}\) and \(\bar T_{j+1}(n)\to\bar\tau_{j+1}\).
+
+\paragraph{Two examples.} Pair all the ports of one site with those of another by identities. The two
+sites then have ports on the same families, and they lie at the same cell \(e\), because any two of the
+identified lines determine it. The rank is two, so \(j=2-2=0\). There are four choices of three families
+and one choice of all four, and their joint contribution is
+\[
+ \frac{4(-1)^3+(-1)^4}{2!}\sum_eP_e^2=-\frac32\sum_eP_e^2 ,
+\]
+which is the term of cost zero in Appendix~\ref{sec:transfer}.
+
+For the second example, let both sites have ports on \(R,C,D\), keep the identities on the two axes, and
+join the two ports on \(D\) by the field. The two sites still lie at the same cell, the two signs multiply
+to \(+1\), and the field edge raises the cost to one. The contribution of this diagram to \(U_1\), and the
+corresponding term of \(\bar T_2(n)\), are
+\[
+ \frac12\sum_e P_e^2\,d_n(D_e,D_e)
+ \quad\xrightarrow{\ \times n\ }\quad
+ \frac12 h^2\sum_e p_n(0;e)^2\,\frac{d_n(D_e,D_e)}h ,
+\]
+where \(D_e\) is the difference diagonal through \(e\). The expression on the right is an average over the
+cells of a \emph{diagonal} entry of the matrix \(d_n/h\). In the continuum this entry is replaced by the
+value of a kernel on its diagonal, which is a set of measure zero. For this reason
+Appendix~\ref{sec:inverse} defines the kernel at every point, and not only almost everywhere.

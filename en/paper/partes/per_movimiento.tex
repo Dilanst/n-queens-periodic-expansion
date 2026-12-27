@@ -1,0 +1,76 @@
+\begin{proof}
+We expand \(\mathcal U_n\) to first order about the sampled inputs, show that the remainder is negligible,
+and compute the limit of the linear term. The perturbation of \(\mathcal H_n\) is \(O(h^2)\) in operator
+norm, by the bounds on the absolute row and column sums. The uniform gap therefore gives \(\theta>0\) and
+\(0<\rho<1\) with \(\|R_n\|_2\le\rho\), \(R_n=I-\theta(I+\mathcal H_n)\), on the entire segment between
+the two inputs and a fixed real neighborhood of it. Expand
+\[
+ L_n=I-\mathcal H_n+
+ \theta\sum_{s\ge0}\mathcal H_n R_n^s\mathcal H_n .
+\]
+For input directions of supremum norm at most one and \(j=0,1,2\),
+\[
+ \max_{a,b}n\left|D^j(\mathcal H_n R_n^s\mathcal H_n)_{ab}\right|
+ \le C_j(1+s)^j\rho^s .
+\]
+Indeed, the first and the last row sections, differentiated or not, have Euclidean norm \(O(n^{-1/2})\),
+and the derivatives of the inner factors cost at most \(j\) powers of \(\rho\), with \(O((1+s)^j)\)
+choices of their positions. The same argument, with uniformly bounded sections in \(L^2\), bounds the
+corresponding continuous kernels. In each contraction there is a fixed number of places for such series,
+and the normalized number of terms is bounded, as one sees by projecting onto independent coordinates. The
+same estimates hold for the cyclic traces, since each entry that does not belong to the identity carries
+its divisor \(n\), and the trace of a single factor is explicit. The second derivatives are thus uniformly
+summable, and Taylor's remainder is \(O(h^4)\). In the first derivatives we can keep finitely many degrees
+\(s\), with an error that is uniform in \(n\) and as small as we like.
+
+Fix these degrees and expand the powers of \(\mathcal H_n\). A product obtained in this way, with its
+summation indices, is called a \emph{word}. For each crossing introduce the cell determined by its two
+lines. For oblique labels \(k,l\) the equations are \(i-j=k,\ i+j+1=l\), so the condition on the sheets is
+automatically satisfied by the integer solutions. Eliminate the label of each free oblique line by means
+of one of the crossings in which it occurs. There is at least one in every nonzero word, because the
+projector vanishes on oblique lines. The substitution preserves the real dimension and gives a bijection
+between integer points. What remains is a lattice \(\Lambda\) of dimension \(d\) on row and column
+coordinates, including free axes. Every class of \(\Lambda/2\Lambda\) has density \(2^{-d}\) in measure of
+covolume one.
+
+After division by \(h^2\), each differentiated word contains one factor taken from the second terms
+of~\eqref{eq:motion-expansion} or~\eqref{eq:motion-A}, which may depend on the sheet and on the parity of
+\(n\). On each class of \(\Lambda/2\Lambda\) the word converges to an integral in which the sheets of all
+the lines are determined by that class. Now add one to all the row coordinates and leave the columns
+fixed. This is a translation of the lattice. It permutes the classes and exchanges the two sheets of all
+the oblique lines at once, whereas the other weights and the domain of the limit do not change. If the
+integrals over the classes are paired in this way, the distinguished factor is replaced by its average
+over the two sheets, even when the other labels satisfy coincidences. The translation is applied only to
+the classes that appear in the limit, and not to the finite sum. A factor on an axis already has this
+symmetry. In the local sums the same average appears because consecutive labels alternate between the two
+sheets.
+
+The limit is therefore a constant that does not depend on the residue class. It remains to identify it.
+For inputs that take the same values on the two sheets, the integrals obtained before and after the
+crossings are expanded agree, since both are the limit of the same Riemann sums. By uniform approximation,
+and since the normalized number of terms is bounded at each degree, this holds also for the derivative in
+continuous directions with the same symmetry. The summable bounds for the derivatives then identify the
+limit with \(D\mathcal U\) and give~\eqref{eq:movement}.
+\end{proof}
+
+We finish this part with the local terms of \(u_1^{\rm fr}(n)\), that is, the first two terms
+of~\eqref{eq:motion-functional} with the frozen weights. Set \(F=9pp_1/2+27p^3/2\) and \(Y=A_1^2\). The
+coefficient of \(h^2\) in these terms is the same for all \(n\), and it equals
+\begin{equation}\label{eq:frozen-local}
+ \begin{split}
+ \lambda_{\rm loc}
+ &=\mathfrak m\left(r\longmapsto\int_0^1 F(r,c)\,dc\right)
+       +\int_0^1 \mathcal E_R F(r)\,dr\\
+ &\quad-\frac14\left(\mathfrak m Y_R+\mathfrak m Y_C+
+    \frac1{12}\sum_I\big[Y'(\sup I-)-Y'(\inf I+)\big]\right).
+ \end{split}
+\end{equation}
+For the square, use~\eqref{eq:fiber-midpoint} along the rows and then the midpoint rule for the remaining
+integral over \(r\), whose integrand has a Lipschitz derivative by the regularity estimate
+of~\cite[App.~E.1]{c2}: in a factor that is differentiated, its argument is taken as the variable of
+integration, and the other factors and the ends move at bounded speed. The same midpoint rule serves for
+the axial terms. In the last sum, \(I\) runs over the two halves into which each oblique family is divided
+by its central label. Since \(Y\) vanishes at the outer ends, the sums over the oblique families are
+trapezoidal sums on these halves, with two half weights at the central label. The rescaled trapezoidal
+kernel \(x(1-x)/2\) has mean \(1/12\). The error of quadrature in \(A_{1,n}\) has already been included
+in~\eqref{eq:motion-A}, and the trace in~\eqref{eq:motion-functional} is treated with the words below.

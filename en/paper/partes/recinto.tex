@@ -1,0 +1,58 @@
+\section{Enclosure of the parity coefficient}\label{app:enclosure}
+
+In this appendix we enclose the finite sum of integrals that gives \(B_2\), and we prove
+Theorem~\ref{thm:sign}. At the end we enclose \(b_3\), which gives the order of the six residue classes.
+The directory \texttt{certificate} (Section~\ref{sec:disponibilidad}) contains the programs, the rational
+input, the bounds for the individual integrals, and an exact check of the final additions. We describe the
+computation here, including the treatment of the jumps of the kernels. For the methods of interval
+analysis see~\cite{mkc,tucker,rump}. The parameter \(m=32\) of the computation is the number of panels
+into which a continuous line is divided, and it never denotes the side of a board. No value of \(Q(n)\)
+enters the computation, nor any number fitted to values on finite boards.
+
+\begin{proposicion}[Computer-assisted enclosure]\label{prop:sign-b2}
+In the normalization of~\eqref{eq:average},
+\[
+                  -1.28<B_2<-1.01 .
+\]
+\end{proposicion}
+
+\paragraph{The terms of the sum.} By Propositions~\ref{prop:two-sites}, \ref{prop:rest}
+and~\ref{prop:adjoint}, \(B_2\) is the sum of the twelve groups of integrals in Table~\ref{tab:recinto}.
+The first five groups are the terms of~\eqref{eq:pa-total}. The next six are those of~\eqref{eq:ot-rest}
+with \(Y=Z=0\), and the last one is the number \(\mathcal S\), which restores once the part removed
+in~\eqref{eq:ad-remove}. The direct pairings of~\eqref{eq:pa-direct} are already contained in the first
+five groups and are not added again. For the sign, what matters is that the \emph{upper} endpoint of the
+total is negative. The estimates of Section~\ref{sec:cifras} play no part in this.
+
+The groups consist of 49 integrals, one for each row of the file \texttt{rows.txt}. In the first five
+groups the rows are the integrals displayed in Appendix~\ref{app:paths}, with two exceptions. The two
+integrals of \(B_{\rm sep}\) with a single delta form one row, and the first row of
+Table~\ref{tab:parte-S} is divided into two, one for each value of \(j\). In the other groups, each double
+delta of~\eqref{eq:ot-deltas} is a row of its own. The two terms of~\eqref{eq:ot-deltas} with a single
+delta are separate rows only for the free knot on a column, where the weight depends on \(t\). Otherwise
+they are contained in the function \(S_j\) of~\eqref{eq:pa-regular}, which the program evaluates as a
+whole. The deltas of \(F_D^1\) in the second line of~\eqref{eq:ot-free}, and those of \(F_i^0F_i^1\) in
+the second line of~\eqref{eq:ot-knots}, also form separate rows. The two rows for \(\mathcal K_1(Z)\)
+vanish, because \(Z=0\). The file \texttt{ROWS.md}, which accompanies the certificate, gives the formula,
+the domain, the substitution and the factor for each row.
+
+\paragraph{From the formulas to the programs.} The files \texttt{t1.h}, \texttt{resto.h} and
+\texttt{sources.h} contain the integrands of the first five groups, of the next six, and of
+\(\mathcal S\), respectively. The functions \texttt{density} and \texttt{strip} of \texttt{mean.cpp}
+evaluate the density \(p\) and the kernel \(S\) of~\eqref{eq:ad-fold}, and the function \texttt{ko} of
+\texttt{tri.h} evaluates the kernel \(K\). In \texttt{mean.cpp} the arrays \texttt{D}, \texttt{O} are
+\(V_{\rm d},V_{\rm c}\), the arrays \texttt{up}, \texttt{um}, \texttt{uo} are \(B_+,B_-,B_{\rm o}\), and
+\texttt{ir}, \texttt{io}, \texttt{oo}, \texttt{oi} are \(I_+,I_{\rm o},C_+,C_{\rm o}\). In
+\texttt{cubo.cpp} the functions \texttt{V} and \texttt{U} evaluate the kernels \(V\) and \(U\) from these
+arrays, the second one by~\eqref{eq:ad-axes} and~\eqref{eq:ad-blocks}. The function \texttt{G} evaluates
+\(G_i^e\) of~\eqref{eq:pa-contact}, and \texttt{L} evaluates \(S_j\), which is computed in
+\texttt{obli.h}. The test in \texttt{joint.h} uses~\eqref{eq:ad-residual} for each of the two coupled
+systems. The file \texttt{sources.h} uses~\eqref{eq:ad-direct} for the two direct actions and keeps the
+indirect blocks separate. Its rows \texttt{src\_K}, \texttt{src\_regular}, \texttt{src\_bordes} and
+\texttt{src\_centro} are the four terms of~\eqref{eq:ad-four}, in the same order.
+\input{partes/jre_entrada}
+\input{partes/jre_polinomios}
+\input{partes/jre_inversos}
+\input{partes/jre_cuatro}
+\input{partes/jre_aritmetica}
+\input{partes/jre_resultado}

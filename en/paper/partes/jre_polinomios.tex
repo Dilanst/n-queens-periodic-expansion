@@ -1,0 +1,56 @@
+
+\paragraph{Polynomial models of the kernels.} On each line take \(m\) equal panels, with local coordinates
+\(s,t\in[-1,1]\) whose orientation is reversed in the right half. Reflection then preserves the local
+coordinate. Each pair of panels is divided into the triangles \(s\le t\) and \(s\ge t\), which separates
+the two sides of the diagonal and of the antidiagonal. On each triangle a kernel is represented by a
+polynomial of total degree seven and a uniform \emph{radius}, which bounds the absolute value of the
+error. The table \texttt{tab32\_7.txt} gives such models for the two functions of the profile, with
+coefficients in units of \(2^{-45}\) and radii in units of \(2^{-54}\), at the centers \(i/64\) and with
+the half-widths \(1/64,2/64,3/64\). The program \texttt{verify\_table.py} subtracts the original
+interpolant on every overlap in rational arithmetic, bounds the difference by its Bernstein coefficients,
+and adds the error of the input. The validity of this test does not depend on how the coefficients were
+chosen.
+
+For a polynomial \(P\) let \(|P|_1\) be the sum of the absolute values of its coefficients. In a product,
+the terms of degree above seven are discarded, and the sum of their absolute values is added to the
+radius. If the factors \(P,Q\) have the radii \(e,f\), we also add \(e(|Q|_1+f)+f|P|_1\). In a composition
+of kernels, the panel of the intermediate variable is divided at the local coordinates of the two outer
+variables. Each monomial in the intermediate variable is integrated with the weight \(du/2\), so the power
+\(a\) contributes \((r^{a+1}-l^{a+1})/(2a+2)\) on the interval \([l,r]\), and the discarded terms are
+bounded at both ends. The three intervals have total length one in this measure, so the largest of the
+three error bounds is sufficient. The panels are added with the factor \(1/m\). These operations are in
+\texttt{tri.h}. The axial factors of \(K\) in~\eqref{eq:ad-fold} depend on the half-sum and on the
+half-difference of the two oblique labels, and this is the origin of the factor \(1/2\) in the arguments
+of their models.
+
+\paragraph{A moving corner.} The kernel \(S(x,t)\) of~\eqref{eq:ad-fold}, which must not be confused with
+the function \(S\) on the axes, contains the factor \(u(|2t-x-1|)\). Its corner runs across the panels and
+requires a separate treatment. On the panels that it crosses, the argument is \(|1+a+2b|/64\), where
+\(a,b\in[-1,1]\) are the local coordinates up to sign and \(a\) is the oblique one. Separate the even and
+the odd powers in the model of \(u\) at \(2/64\) with half-width \(2/64\). In the odd part, replace one
+factor \(|1+a+2b|\) by its orthogonal projection \(q(a,b)\) onto the polynomials of total degree four on
+the square. For the difference \(\eta=|1+a+2b|-q\), with all the means taken in normalized Lebesgue
+measure,
+\[
+ \mathbb E_b\eta=0,\qquad
+ \mathbb E_a\eta=5b/16-b|b|+35b^3/48,\qquad
+ |\mathbb E_a\eta|\le0.05,\quad
+ \max(\mathbb E_a\eta^2,\mathbb E_b\eta^2)\le0.28^2 .
+\]
+On each side of the line \(1+a+2b=0\) the function \(\eta\) is a polynomial with at most thirteen nonzero
+monomials. The program \texttt{hinge.py} integrates \(\eta\) and \(\eta^2\) exactly in each variable and
+bounds the results by their rational Bernstein coefficients. Before any integration, the bound
+\(|\eta|\le13\) is sufficient.
+
+Consider the integral of a product \(\eta AB\) over the intermediate variable on one panel. Let
+\(a_0,b_0\) be the constant terms of the models of \(A\) and \(B\) on one of the two triangles, and put
+\(v=\sup|A-a_0|\), \(w=\sup|B-b_0|\), where the larger bound of the two triangles is used, including that
+of a possible zero branch. By the Cauchy--Schwarz inequality, the integral has absolute value at most
+\[
+ |\mathbb E\eta|\,|a_0 b_0|+0.28(v\sup|B|+|a_0|w).
+\]
+By the same inequality, the integral of a product of two such errors is at most \(0.28^2\) times the
+product of the bounds of the two factors that multiply them. Reflections only change signs and preserve
+these estimates. The file \texttt{corr.h} applies them to both terms of \(W_\nu\) before the residual is
+bounded. If one of these factors is below \(10^{-25}\) and the other one below \(10^4\), the error is
+bounded by \(10^{-20}\).

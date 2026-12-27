@@ -1,0 +1,42 @@
+\section{Collecting the coefficients}\label{sec:sum}
+In this section we prove Theorem~\ref{thm:periodic} from two results of the appendices.
+Theorem~\ref{thm:costtransfer} reduces \(R_Q(n)\) to the finite sums \(u_1(n),\ldots,u_K(n)\), and
+Theorem~\ref{thm:mesh} expands each of them in powers of \(h\), with coefficients \(\mathcal A_{j,a}(n)\)
+that are periodic in \(n\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+Fix \(K\). In the expansion given by Theorem~\ref{thm:costtransfer}, apply Theorem~\ref{thm:mesh} at
+degree \(p=K-j\) to the term of cost \(j\). Its remainder is \(h^jO_{j,K}(h^{K-j+1})=O_K(h^{K+1})\), and
+there are only \(K\) such terms. Take a common multiple of the moduli of all these expansions. Collecting
+the terms with the same power of \(h\) gives
+\begin{equation}\label{eq:diagonals}
+ c_s(n)=\sum_{j=1}^{s}\mathcal A_{j,s-j}(n),\qquad 1\le s\le K .
+\end{equation}
+The values of \(c_1\) and \(c_2\) follow from~\eqref{eq:mesh-first} and~\cite[Cor.~2.2]{c2}.
+
+To prove uniqueness, suppose that two expansions have been obtained, possibly with different values of
+\(K\). Up to the smaller of the two orders, take a common multiple of their periods, and let \(s\) be the
+first index at which the coefficients differ. Choose a residue class on which they differ, subtract the
+two expansions, and multiply by \(n^s\). Along this class the difference of the two coefficients is a
+nonzero constant and is also \(O(1/n)\), which is a contradiction. In particular, the coefficients do not
+depend on the order \(K\) at which the expansion is truncated.
+\end{proof}
+
+For the first three orders, equation~\eqref{eq:diagonals} reads
+\[
+ \begin{aligned}
+ c_1&=\mathcal A_{1,0},\\
+ c_2&=\mathcal A_{1,1}+\mathcal A_{2,0},\\
+ c_3(n)&=\mathcal A_{1,2}(n)+\mathcal A_{2,1}+\mathcal A_{3,0}.
+ \end{aligned}
+\]
+By~\eqref{eq:mesh-first} both \(\mathcal A_{1,1}\) and \(\mathcal A_{2,1}\) vanish, and
+\(\mathcal A_{3,0}=d_2+\bar\tau_4\). Hence
+\begin{equation}\label{eq:third-start}
+ R_Q(n)=hc_1+h^2c_2+h^3\{d_2+\bar\tau_4+
+                   \mathcal A_{1,2}(n)\}+O(h^4).
+\end{equation}
+The dependence of \(c_3\) on the residue class is therefore that of \(\mathcal A_{1,2}(n)\), the second
+mesh coefficient of the first cost. Since the remainder in~\eqref{eq:third-start} has already been
+bounded, this coefficient can be found by computing a limit along each residue class. This is done in
+Appendices~\ref{sec:fibers}--\ref{sec:third}.

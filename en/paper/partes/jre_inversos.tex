@@ -1,0 +1,32 @@
+
+\paragraph{Verification of the inverses.} For a single block \(I+H\), let \(I-P\) be a proposed inverse,
+and put \(R=H-P-HP\). Let \(a\) and \(b\) be bounds for the maximum absolute row integrals of \(R\) and
+\(P\), and let \(\rho\) be a bound for the supremum of the kernel of \(R\). If \(a<1\), the Neumann series
+shows that the error of the proposed kernel is at most \((1+b)\rho/(1-a)\). The proposals for \(A_\pm\)
+and \(B_-\) are verified in this way. For the coupled blocks we use~\eqref{eq:ad-residual}, with the
+direct part \(W_\nu\) kept exact. In this way the error of its pointwise approximation is not propagated
+through successive Schur complements.
+
+Write \(\widetilde L=I-P\), \(R=\mathsf G_\nu\widetilde L-I\) and \(D=\widetilde L-\mathsf G_\nu^{-1}\).
+Then \(D=(I-P-D)R\). Form the matrices of the bounds for the suprema over the pairs of panels, whose
+products carry the weight \(1/m\). Starting with the bound \((1+b)\rho/(1-a)\), where \(a\), \(b\) and
+\(\rho\) are now computed for the coupled system, apply six times
+\[
+      D_{\rm new}^{\rm bd}
+      =R^{\rm bd}+(P^{\rm bd}+D_{\rm old}^{\rm bd})R^{\rm bd}/m .
+\]
+Only ordinary matrix products occur here, and each step gives a valid upper bound, whatever the quality of
+the initial proposal. Since the exact blocks are symmetric or transposes of each other, the smaller of two
+bounds can be used after the factor \(h_\nu\) has been taken into account. The test uses symmetric
+proposals for both diagonal blocks. It gives
+\[
+\begin{array}{c|ccccc}
+ \text{system}& a &\rho&\text{radius of }B_\nu&
+        \text{radius of }I_\nu&\text{radius of }C_\nu\\\hline
+ +&0.000463&0.000624&0.00158&0.00087&0.00087\\
+ {\rm o}&0.000190&0.000293&0.00024&0.00014&0.00038
+\end{array}
+\]
+The two entries of \(V\) have radii below \(1.4\cdot10^{-7}\). The enclosure of \(A_+\) obtained from the
+single block is reused in the test of the coupled system. The proposals were produced by an iteration,
+whose rate of convergence plays no part in the verification.

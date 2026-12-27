@@ -1,0 +1,64 @@
+
+\paragraph{Rounding errors.} The computation uses IEEE binary64 arithmetic with rounding to nearest, the
+assertions of the programs enabled, and no reassociation of the operations, which with the Microsoft
+compiler is the option \texttt{/fp:precise}. For \(j\) elementary roundings write
+\(\gamma_j=j\,2^{-53}/(1-j\,2^{-53})\), as in~\cite[Lemma~3.1]{higham}. The radii of the polynomial models
+are increased by the factor \(1+4\cdot10^{-12}\) and by \(10^{-290}\). At most 20 products enter one
+coefficient of a product of polynomials, and a primitive on a panel uses at most \(2\cdot36^2\) signed
+terms. Thus \(\gamma_{21}<2.4\cdot10^{-15}\) and \(\gamma_{2595}<3\cdot10^{-13}\), which are covered by
+adding \(2\cdot10^{-14}\) and \(10^{-12}\) times the product of the sums of the absolute coefficients. A
+substitution on a trace uses at most eight coefficients, and \(3\cdot10^{-15}\) times the sum of the
+absolute coefficients is added. When an argument of a tabulated function is replaced by an affine form,
+\(2\cdot10^{-14}\) times this sum is added. The centering at the moving corner uses dyadic coefficients
+with denominator \(2^{45}\), and the sum of their absolute values is below seven. At each fixed power the
+common power of two can be factored out, and \(35\cdot7\cdot2^{45}<2^{53}\), so this step is exact.
+Nevertheless, two further terms \(10^{-11}\) are added there. For the other sums of positive bounds,
+including the matrices of residuals, even \(\gamma_{16384}<1.83\cdot10^{-12}\). The number \(10^{-290}\)
+covers a possible underflow.
+
+In the division of the cells, the normalized integer planes have entries of modulus at most 16. By the
+determinant bound of Hadamard~\cite{hj}, the denominators of the vertices are at most \(2^{20}\). A dyadic
+form with denominator at most \(2^{14}\) that is tested at a vertex is therefore zero or has modulus at
+least \(2^{-34}\). The sum of the moduli of its slopes is at most eight, so the threshold \(10^{-11}\)
+separates the two cases. The volumes of the simplices are computed from products of rational heights on
+nested faces and an integer determinant. The sums, whose terms are positive, give a relative error below
+\(10^{-14}\) in the volumes, and absolute errors below \(10^{-13}\) in each entry of the centroids and
+covariances. The operations are counted at the end of \texttt{poly.h}. In a standard deviation,
+\(10^{-9}\|l\|_1^2\) is added to the nonnegative part of the computed variance. For the supremum we use
+the sum of the moduli of the slopes and the absolute value of the displacement at the centroid, and add
+\(10^{-10}\|l\|_1\). Finally, when the contribution of a cell of volume \(v\) is added, its radius is
+increased by
+\[
+ 3\cdot10^{-9}\,v\,\bigl(1+|a|+\|l\|_1+R\bigr),
+\]
+which covers the errors of the volume and of the centroid.
+
+Consider the evaluation of a polynomial on a cell. Let \(a\) be its value and \(a_s,a_t\) its derivatives
+in the two local coordinates, all at the centroid, and let \(T\) be the sum of the three coefficients of
+the quadratic remainder above, weighted by the absolute values of the coefficients of the polynomial. It
+bounds the sum of the absolute values of the coefficients of degree two and higher, and on the square the
+sum of the absolute values of the first derivatives of this part is at most \(2T\). Solving for the
+constant and linear coefficients, we find that the sum of all the absolute coefficients is at most
+\(7(1+|a|+|a_s|+|a_t|+T)\), which also allows for the rounding errors of Horner's rule. The gradient of
+each local coordinate, as a function of the variables of the box, has norm at most 16. The error of the
+centroid in each local argument is at most \(1.7\cdot10^{-12}\), and its displacement within the panel is
+at most two. Thus \(10^{-10}(1+|a|+|a_s|+|a_t|+T)\) covers the evaluation and the centering of the affine
+part. The bounds for the addition and the multiplication of affine forms are in \texttt{cub.h}, and they
+use the absolute values of the products before any cancellation. In a row with \(N<10^9\) cells the error
+of the accumulated sum is covered by
+\[
+ (3\cdot10^{-16}N+3\cdot10^{-13})
+     \sum_{\rm cells} v(1+|a|+H).
+\]
+The final addition in \texttt{sumup.py} uses rational numbers and increases each printed radius by
+\(10^{-9}\), which covers the conversion of the two printed numbers to decimal form.
+
+\paragraph{The domains are covered.} A box is only ever replaced by the two parts into which a plane
+divides it. The cells of a row therefore cover the unit cube, without overlaps of positive volume. The
+programs of the certificate do not test this point, and it was checked separately in rational arithmetic.
+For each of the 49 rows, all the polytopes were recomputed from their integer planes. The volumes of the
+cells of a row add up to exactly one, and those of the cells inside the domain add up to exactly the
+volume of the domain given in the text. There are 20\,952\,574 cells in total. The programs and the
+results of this check are in the directory \texttt{certificate\_checks}. That the programs evaluate the
+kernels and the integrands of the text has to be verified by reading them, with the correspondence given
+above and in \texttt{ROWS.md}.

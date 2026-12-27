@@ -1,0 +1,30 @@
+\section{The motion of the profile and the collapse of a fiber}\label{sec:fibers}
+
+By~\eqref{eq:third-start}, the dependence of \(c_3\) on the residue class is that of the coefficient of
+\(h^2\) in the expansion of \(u_1(n)=d_0(n)+\bar T_2(n)\). The rest of the paper computes this
+coefficient. Two effects contribute to it. First, the Poisson masses of the finite board differ from the
+samples of the continuous profile by a quantity of order \(h^2\). Second, even if the weights were exactly
+those samples, a sum over the cells would differ from an integral. In this appendix we show that the first
+effect contributes the same constant for all \(n\), and we find how the second one depends on the residue
+class.
+
+To separate the two effects we introduce an intermediate quantity on the same mesh. Let \(u_1^{\rm
+fr}(n)\) be the value obtained when the three arrays that enter \(u_1(n)\) are replaced by samples of
+their continuous counterparts, as specified in~\eqref{eq:motion-functional}. We say that the weights are
+\emph{frozen}. Then
+\[
+ u_1(n)-\cerr
+  =\underbrace{u_1(n)-u_1^{\rm fr}(n)}_{\text{motion of the weights}}
+   +\underbrace{u_1^{\rm fr}(n)-\cerr}_{\text{discretization at fixed weights}} .
+\]
+The first difference includes the change in the inverse matrix that is caused by moving the weights. The
+second still contains the inverse of a matrix on the mesh, formed with the frozen weights. It would not be
+correct to replace the entries of this inverse by samples of the continuous inverse, because the error of
+composition studied in Appendix~\ref{sec:inverse} would be lost.
+\input{partes/per_margenes}
+\input{partes/per_desplazamiento}
+\input{partes/per_entradas}
+\input{partes/per_movimiento}
+\input{partes/per_paredes}
+\input{partes/per_palabra}
+\input{partes/per_colapso}

@@ -4,11 +4,12 @@ Dilan Steven Mejia
 
 DOI: [10.5281/zenodo.25677288](https://doi.org/10.5281/zenodo.25677288)
 
-This repository contains the Lean 4 formalization of the main theorems of the paper, the programs of its two computer-assisted
+This repository contains the paper, the Lean 4 formalization of its main theorems, the programs of its two computer-assisted
 proofs, and those that give its numerical estimates.
 
 | Folder | Contents |
 |---|---|
+| `en/paper/` | The paper: LaTeX sources, which compile with XeLaTeX, and the PDF |
 | `lean/` | The Lean 4 project (Lean 4.19.0, Mathlib `c44e0c8`): sources, fingerprints, and a file that shows the statements and their axioms |
 | `certificate/` | The interval computation of Appendix J, which is part of the proof of Theorem 2.4 |
 | `certificate_checks/` | The same computation repeated under Linux, and an exact check that its cells cover the domains |

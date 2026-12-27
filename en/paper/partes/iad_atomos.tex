@@ -1,0 +1,59 @@
+\subsection{The functional of the faces as a measure}
+
+The source \(\mathcal R\psi\) and the field \(Y\) are invariant under all the symmetries of the square. A
+symmetric field \(v\) is given by one function \(v_{\rm a}(t)=v_{\rm a}(1-t)\) on the axes and one
+function \(v_{\rm d}(|x|)\) on the oblique lines. We look for a measure \(\beta_{\rm a}\) and a density
+\(\beta_{\rm d}\) such that
+\begin{equation}\label{eq:ad-pairing}
+ \mathcal D_1(p\,\mathcal T v)=
+ 2\int_0^1 v_{\rm a}\,d\beta_{\rm a}
+ +4\int_0^1 v_{\rm d}(x)\beta_{\rm d}(x)\,dx .
+\end{equation}
+The factors count the two axes and the four halves of the oblique intervals. Use \(S_A\)
+from~\eqref{eq:pa-regular}, which includes the two terms with a single delta and excludes the double
+delta. For \(x,y\ge0\) put
+\begin{equation}\label{eq:ad-means}
+\begin{aligned}
+ \overline S(x,y)&=\tfrac14\sum_{\epsilon,\eta\in\{-1,1\}}
+                             S_A(\epsilon x,\eta y),\\
+ \ell(x)&=\tfrac12\big(L_D(x,x)+L_D(-x,-x)\big),\\
+ e(t)&=w(t)^2 T_t,\qquad
+ j(t)=p(t,1/2)w(|t-1/2|)^2 .
+\end{aligned}
+\end{equation}
+Here \(T_t\) is the function \(T_c\) of~\eqref{eq:pa-contact} at \(c=t\), and not one of the operators
+\(T_\nu\) of~\eqref{eq:ad-schur}. There is no double delta in \(L_D(x,x)\). The identity
+\(F_A^1(a,t)=F_D^0(-a,t)\) gives \(S_A(d,a)=S_A(-a,-d)\), so \(\overline S\) is symmetric in its two
+arguments. The four choices of signs therefore already give the average over the symmetries of the square,
+including the interchange of the two oblique families.
+
+The measure and the density are
+\begin{equation}\label{eq:ad-beta}
+\begin{aligned}
+ b_0(r)&=\tfrac12 e(r)+\tfrac18 j(r)
+       +\int_0^1 p(r,c)\overline S(|r-c|,|r+c-1|)\,dc,\\
+ \lambda_0&=\tfrac14\int_0^1 e(t)\,dt,\qquad
+ \lambda_m=\tfrac18\int_0^1 j(t)\,dt,\\
+ d\beta_{\rm a}&=b_0(r)\,dr+\lambda_0(\delta_0+\delta_1)
+                             +\lambda_m\delta_{1/2},\\
+ \beta_{\rm d}(x)&=\tfrac12 w(x)^2g_A(x)-\ell(x).
+\end{aligned}
+\end{equation}
+To check the part on the axes, take \(v_{\rm d}=0\) in~\eqref{eq:ot-face}. The integral over \(c\)
+contributes \(\int e(c)(v_{\rm a}(0)+v_{\rm a}(c))\,dc\). In the integral over the square, the part
+without the double delta can be averaged as in~\eqref{eq:ad-means}, and its two axial arguments then have
+equal integrals. For the double delta, \(X_D+X_A=2r-1\) and \(X_D<0\) give
+\[
+ \tfrac12\int_{1/2}^1 j(c)
+             \big(v_{\rm a}(1/2)+v_{\rm a}(c)\big)\,dc .
+\]
+By reflection, the interval can be extended to \([0,1]\) with another factor \(1/2\). Dividing by the two
+axes, we obtain the two factors \(1/8\) in~\eqref{eq:ad-beta}.
+
+For the oblique part, take \(v_{\rm a}=0\) and use Lemma~\ref{lem:reduction}. The integral over the square
+in \(\mathcal A_1(v)\) vanishes, and the integral over \(c\) is \(2\int w^2g_A v_{\rm d}\), because
+\(g_D(1-x)=g_A(x)\). The term \(\mathcal K_1(v)\) is \(4\int\ell v_{\rm d}\). After division by four this
+is the last line of~\eqref{eq:ad-beta}. The density \(\beta_{\rm d}\) has a jump at \(x=1/2\), which
+produces no point mass. Since Lemma~\ref{lem:reduction} does not require any continuity,
+\eqref{eq:ad-pairing} holds for all the symmetric fields that are bounded and measurable and have a value
+at every point, and in particular for \(Y\).

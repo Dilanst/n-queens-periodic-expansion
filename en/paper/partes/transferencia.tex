@@ -1,0 +1,127 @@
+\section{Transfer at an arbitrary fixed cost}\label{sec:transfer}
+In this appendix we reduce the count to finite sums on the initial board, with an error of order
+\(n^{-K-1}\). The argument is that of~\cite[App.~C]{c2}, where \(K=2\). We indicate what has to change for
+a general \(K\). The main point is that the potential used on the intermediate boards must be more precise
+than the final result. Truncating it at order \(K\) on every board would not be enough, because some
+powers of \(n\) are lost on the way back to the initial board.
+
+\input{partes/tra_fila}
+
+\begin{teorema}[Fixed-cost transfer]\label{thm:costtransfer}
+One can fix a fraction \(0<b<1\) so that for every fixed \(K\ge1\)
+\begin{equation}\label{eq:costtransfer}
+ \begin{split}
+ \log Q(n)&=P_K(B_{\rm init})+O_{b,K}(n^{-K-1}),\\
+ R_Q(n)&=\sum_{j=1}^{K}n^{-j}u_j(n)+O_{b,K}(n^{-K-1}).
+ \end{split}
+\end{equation}
+Here \(B_{\rm init}\) denotes the initial board, \(P_K\) is the potential recalled in the proof, and the
+\(u_j(n)\) are the finite sums of Section~\ref{sec:contracciones}.
+\end{teorema}
+\begin{proof}
+We use the potential of~\cite[(5)]{c2}, which is an explicit approximation to \(\log Q(B)\). For a
+residual board \(B\) of size \(s\) with balanced weights \(x\), Poisson action
+\(\mathcal P=\sum_a x_a-\#\{\text{lines}\}-\sum_i z_i\) and axial projection \(\Pi\), it is
+\[
+ \begin{split}
+ P_J(B)={}&\mathcal P+s+\log(s!/s^s)
+     -\tfrac12\log(\det(G+\Pi)/2)\\
+ &+\sum_{j=0}^J\{\mathcal B_j(x)-\mathcal B_j(T_s)\}.
+ \end{split}
+\]
+Here \(x_a=w_a e^{v_a^{\mathsf T}z}\), every line has mass one when its vacancy is included,
+\(G=\sum_a x_av_av_a^{\mathsf T}\), and \(T_s\) is the uniform rook background. The potentials \(z\) in
+this action refer to unnormalized weights. In the profile equation the weights of the cells are divided by
+\(n\), and this change of scale produces the term \(n\log n\) at the initial board.
+
+\paragraph{Choice of orders.} Two losses have to be taken into account. Adding the errors of a number of
+rows proportional to \(n\) can cost one power of \(n\). At the stop, extending the estimates from a small
+set of active rows to all the rows can cost another factor \(m^\sigma\). We choose the auxiliary order
+\(J\) large enough to compensate for both losses, and we reduce to the order \(K\) only at the end. Fix
+the constants in the diffusion, vacancy and gap bounds as in~\cite[App.~C.1]{c2}. Choose the admissible
+relative oblique length \(\alpha\) of \cite[Lemma~C.1]{c2}, \(b=\alpha/8\), and a discrepancy tolerance
+\(\varrho<\alpha b/4\) within the reconstruction range. The process reaches the size \(m=\lceil bn\rceil\)
+with these bounds and the required oblique length, except on an event of probability \(O_b(e^{-c_b n})\).
+This step uses the estimates of~\cite{tc}. By~\cite[Thm.~A.2]{c2}, the fraction \(\eta\) of active rows
+and the exponents \(\lambda,\alpha_{\rm face},\alpha_{\rm ext}>0\) are fixed before the auxiliary order
+\(J\). Set
+\[
+ R=2/\sqrt3,\qquad \mathcal L_*=4e/\eta,\qquad
+ p=K+1,\qquad A=p+2,\qquad \sigma=A\log_R\mathcal L_* .
+\]
+Choose \(J\ge\max(K,2)\) so large that
+\begin{equation}\label{eq:orders}
+ \lambda(J+1)\ge p+\sigma,\qquad
+ \alpha_{\rm face}(J+1)\ge p+1+\sigma,\qquad
+ \alpha_{\rm ext}(J+1)\ge p+1 .
+\end{equation}
+Use the truncation degree \(N=\lceil(J+2)\log_2 n\rceil\) and the interpolation degree
+\(d=\lceil A\log_R m\rceil\). The truncation degree is eventually smaller than every size
+\(s\ge(1-\eta)m\). The interpolation degree does not depend on the number of sites in the activation
+problem.
+
+\paragraph{Arrival.} Suppose first that the diagonal constraints are imposed only on a small set of rows,
+and reveal these active rows first. When they have been exhausted, only rooks remain to be placed, and a
+doubly stochastic scaling guarantees that the permanent is positive. By the recursion
+of~\cite[App.~C.2]{c2}, the error at a board is at most the largest error among its children plus the
+absolute value of the row defect. The error when only rooks remain and at most \(m\) row defects give
+\[
+ D_m\le C_{b,J}\left(m^{-\lambda(J+1)}
+             +m^{1-\alpha_{\rm face}(J+1)}\right)
+       =O_{b,J}(m^{-p-\sigma}).
+\]
+The scalar continuation of~\cite[Lemma~C.2]{c2} extends this bound to all the rows. It uses two bounds
+with a common majorant \(C_{b,J}m^2\) for each fixed \(J\). The bound of~\cite[Thm.~B.1]{c2}, on a disc of
+radius two, applies to the average of the activation logarithms over independent choices of the active
+rows. That of~\cite[Lemma~A.5]{c2}, on a disc of radius four, applies to the potential for each set of
+active rows. The norm of the interpolation is at most \(\mathcal L_*^d\le\mathcal L_*m^\sigma\), and its
+remainder, which is given by a contour integral, is bounded separately. On the event \(H\) that the
+process arrives at size \(m\) with the bounds just mentioned,
+\[
+ \begin{split}
+ |\log Q(B_\tau)-P_J(B_\tau)|
+ &\le C_{b,J}\{m^\sigma D_m+
+          m^{2+\sigma}e^{-(\log 2-1/2)\eta m}+m^2R^{-d}\}\\
+ &=O_{b,K}(n^{-p}).
+ \end{split}
+\]
+The last term is \(O(m^{2-A})\), regardless of the size of \(\sigma\).
+
+\paragraph{Return to the initial board.} For the stopped sequence \(B_t\) under the Bethe law put
+\[
+ W=\prod_{t<\tau}\frac{e^{P_J(B_{t+1})-P_J(B_t)}}{p_{e_t}(B_t)},
+ \qquad Y=Q(B_\tau)e^{-P_J(B_\tau)} .
+\]
+By~\cite[Lemma~C.3]{c2}, \(Q(n)e^{-P_J(B_{\rm init})}=\mathbb E_{\rm B}(WY)\), \(W\) is bounded above and
+below by positive constants, and
+\[
+ |\log\mathbb E_{\rm B}W|\le C_{b,J}\sum_{s=m+1}^n s^{-p-1}
+                       \le C_{b,J}m^{-p}/p .
+\]
+The exit estimate~\cite[(34)]{c2} gives \(0\le Y\mathbf1_{H^c}\le\exp(C_{b,J}(1+n^{2/3}))\). Thus
+\[
+ \begin{split}
+ |\mathbb E_{\rm B}(WY)-1|
+ &\le|\mathbb E_{\rm B}W-1|+(e^{C_{b,K}n^{-p}}-1)\mathbb E_{\rm B}W\\
+ &\quad+C_{b,J}e^{-c_b n}\left(1+e^{C_{b,J}(1+n^{2/3})}\right)
+ =O_{b,K}(n^{-p}).
+ \end{split}
+\]
+Taking logarithms and discarding the finitely many costs \(K+1,\ldots,J\), now that all the estimates
+refer to the initial board, gives the first part of~\eqref{eq:costtransfer}.
+
+\paragraph{Subtraction of the reference value.} By~\cite[Lemma~F.1]{c2} and Stirling's expansion, at every
+fixed \(K\),
+\[
+ n+\log(n!/n^n)-\sum_{j=0}^K\mathcal B_j(T_n)
+       =\tfrac12\log(2\pi n)+O_K(n^{-K-1}).
+\]
+Thus the terms of Stirling's expansion~\cite[\S5.11(i)]{dlmf} cancel with the sums of the rook background.
+At cost three, for example, the term \(-1/(360n^3)\) disappears, and only the contraction sum
+\(\mathcal B_3(G_n)\) of the queen board remains. The determinant in the potential is divided by two,
+which adds \(\frac12\log2\), and the term of cost zero of the queen board is \(-\frac32\sum_eP_e^2\).
+These terms, together with the Poisson action and the determinant at the initial board and after
+subtracting \(\ell_n\), add up to the quantity \(A_n\) of~\cite[(54)]{c2}. By~\cite[Prop.~E.2]{c2} its
+Taylor expansion has coefficients~\eqref{eq:comp} with remainder \(O_K(n^{-K-1})\). Adding the positive
+costs proves the second assertion.
+\end{proof}

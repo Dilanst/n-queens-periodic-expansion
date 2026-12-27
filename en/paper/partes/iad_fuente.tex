@@ -1,0 +1,47 @@
+\subsection{The common source}
+
+We now consider the terms of~\eqref{eq:ot-rest} that contain \(Y\) and \(Z\). The first step is to express
+\(Y\) by a single function on the square. With the fields of~\eqref{eq:ot-fields} and~\eqref{eq:ot-Y}, put
+\[
+ s(X)=\sum_{i<j}u_{ij}(X),\qquad
+ \psi(X)=p(X)\big(s(X)-6p(X)\big),\qquad R_1=I-U .
+\]
+For the six entries of \(s\) we use \(U\) at the labels of \(X\) and add \(V_{DA}\) to \(U_{DA}\), so that
+the direct crossing of the two oblique lines has its full weight. We claim that
+\begin{equation}\label{eq:ad-source}
+ Y=R_1\mathcal R\psi,\qquad Z=Y-k/2-3q .
+\end{equation}
+To prove this, recall that \(H_0=M_0+E\). The margin equations of the profile give \((I+M_0)E=0\) on every
+line. Since \(E^2=E\), it follows that \((I+H_0)E=E\), and by symmetry \(E(I+H_0)^{-1}=E\). Therefore
+\((I+M_0)U=M_0+E\). In the alternating sector the corresponding identity is \((I+K_o)V=K_o\). Both
+identities hold at every pair of labels, and not only as identities of operators, because the kernels are
+defined by their sections, as in the identities after~\eqref{eq:inverse-kernel}. We can therefore take
+their diagonals. For a crossing of \(D\) and \(A\), the factor \(1/2\) is exactly the Jacobian of the free
+coordinate along the line. Hence
+\[
+ \mathcal R_i\left(p\sum_{j\ne i}u_{ij}\right)=f_i-k_i,\qquad
+ a_i=\mathcal R_i(ps)-f_i+k_i-q_i .
+\]
+Since \(b=k+2q\), we have \(\Delta+f-3q=\mathcal R\psi\), which proves~\eqref{eq:ad-source}. The margin
+equations are used here only for the continuous fields at \(z=1\).
+
+Let \(\mathcal S\) be the part of~\eqref{eq:ot-rest} that disappears when \(Y\) and \(Z\) are both
+replaced by zero. The field \(Y\) is symmetric, bounded and continuous, so Lemma~\ref{lem:reduction} gives
+\begin{equation}\label{eq:ad-remove}
+\begin{aligned}
+ \mathcal S
+ &=-\mathcal A_1(Y)+\mathcal K_1(Z)\\
+ &=-\mathcal D_1(p\,\mathcal T Y)-\mathcal K_1(k/2+3q).
+\end{aligned}
+\end{equation}
+In particular, the two terms \(\mathcal K_1(Y)\) cancel. It remains to transfer \(R_1\) from the common
+source to the functional of the faces.
+
+\paragraph{A corner of \(Y\).} The field \(Y\) is continuous, but on the axes \(\mathcal R\psi\) and \(Y\)
+have a corner at \(t=1/2\). It comes from the paths \(D\)--\(C\)--\(A\) and \(D\)--\(R\)--\(A\) in
+\(u_{DA}(X)\), whose interval of integration changes its ends when \(X\) crosses the middle row or the
+middle column. The field \(\xi\) of Appendix~\ref{app:other} has no such corner. For this reason, \(Y\) is
+used only after the parity projection has been taken, in~\eqref{eq:ot-rest} and in this appendix, and it
+is never sampled in a finite sum. Lemma~\ref{lem:reduction} does not require any regularity. In what
+follows the value \(Y(1/2)\) is read by a point mass, and an estimate that differentiates
+\(\mathcal R\psi\) or \(Y\) on an axis has to divide the interval at \(1/2\).

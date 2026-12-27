@@ -1,0 +1,50 @@
+
+\begin{proof}[Proof of Proposition~\ref{prop:sign-b2}]
+Each of the 49 integrals is enclosed separately, after its kernels have been combined. We describe the
+input, the bounds for the kernels, the integration, and the control of the rounding errors.
+
+\paragraph{The input.} The profile has the form \(p(r,c)=S(r)S(c)u(|r-c|)u(|r+c-1|)\), with one function
+\(S\) on the axes and one function \(u\) on the oblique lines. The file \texttt{candidato\_M16d14.json}
+contains integers in units of \(10^{-45}\). On each interval of width \(1/16\) they are the values, at
+fifteen equally spaced points, of a polynomial of degree fourteen, and \(S\) is extended by reflection
+about \(1/2\). We recall how the error of this input is bounded. Set
+\[
+ m_R(r)=\int_0^1p(r,c)\,dc,\qquad
+ m_D(s)=\int_s^1p(t,t-s)\,dt .
+\]
+For the exact profile \(m_R=1\) and \(m_D+u=1\). For the interpolants we have \(1\le S\le5\) and
+\(1/6\le u\le1\), and both \(m_R-1\) and \(m_D+u-1\) have absolute value below \(8.5\cdot10^{-20}\). These
+inequalities are proved in \texttt{profile\_input.py}. The inner interval of integration is divided at the
+points where the argument of some factor is a multiple of \(1/16\). The order of these points is fixed on
+each outer interval of width \(1/32\). The inner polynomial, without the factor that depends only on the
+outer variable, has degree at most 42, and the result of the integration has degree at most 57 in the
+outer variable. Exact interpolation and integration, and the bound of a polynomial by its Bernstein
+coefficients~\cite{farouki} on each of four equal subintervals, give the result.
+
+The size of the residuals is converted into an error of the solution by the following stability estimate.
+In the variables \((\log S,\log u)\), the linear part of the map that gives the two residuals has the
+quadratic form
+\[
+ \mathcal E=\tfrac12\int p\big[f(r)+f(c)+g(|r-c|)
+                +g(|r+c-1|)\big]^2\,dr\,dc+2\int u g^2
+\]
+in the product space with weights \(1,2\), where \(f(1-r)=f(r)\). We have \(p\ge1/36\), and with respect
+to the area the absolute values of the two oblique labels have densities that are at most two. Hence
+\(\|g\|_2\le2\sqrt{\mathcal E}\) and \(\|f\|_2\le6\sqrt{\mathcal E}+2\|g\|_2\), so the form is coercive.
+If the data have supremum norm at most one, the solution satisfies \(\sqrt{\mathcal E}\le14\). Separate
+the diagonal factors \(m_R\) and \(m_D+u\), which are at least \(1/2\). Since \(p\le25\) and the mass of a
+line is at most two, the integral of one of the other terms along a line is at most \(8\) times the
+\(L^2\) norm of the corresponding function on that line. For \(g\) this norm is at most
+\(\sqrt2\,\|g\|_2\) on a row and \(\|g\|_2\) on an oblique line. We obtain a solution with supremum norm
+at most 5000. If the data are continuous, so is the solution, as one sees by approximating \(f\) and \(g\)
+in these integrals by continuous functions in \(L^2\). Differentiating the four factors, we find that the
+second derivative of the map has norm below 40 in the ball of radius \(10^{-6}\) in the logarithmic
+variables. For \(r_*=4.3\cdot10^{-16}\),
+\[
+ 5000(8.5\cdot10^{-20}+20r_*^2)<r_*,\qquad
+ 5000\cdot40r_*<1 .
+\]
+The iteration with the inverse taken at the interpolant is therefore a contraction of the ball of radius
+\(r_*\) into itself. Since the problem is strictly convex in the logarithmic variables, its fixed point is
+the profile. In the original variables we use the error bounds \(3\cdot10^{-15}\) for \(S\) and
+\(5\cdot10^{-16}\) for \(u\).

@@ -1,0 +1,31 @@
+\section{The parity coefficient: two cubic sites}\label{app:paths}
+
+In this and the next three appendices we prove Theorem~\ref{thm:sign}. By~\eqref{eq:average}, \(B_2\) is
+half the difference between the second mesh coefficients of the classes zero and three. The constants that
+are common to all the classes cancel in this difference, and so does the term of period three. What
+remains is the contribution of the faces of content two. In this appendix and the next one we write it as
+a finite sum of integrals of piecewise smooth kernels. Appendix~\ref{app:adjoint} puts part of this sum in
+a form that requires a single adjoint calculation, and Appendix~\ref{app:enclosure} encloses the total.
+
+We begin with the contraction \(\mathrm{T1}\), in which the ports of two cubic sites are paired with each
+other. Each of its field edges contains the inverse matrix, and hence products with any number of
+crossings. The two cells that reach opposite sides of the board on a face may belong to the same product.
+For instance, two consecutive crossings can use the same intermediate column. If the two columns were
+integrated independently, the contribution of this entire family would be lost. We therefore determine
+first which pairs of cells can be the extremes of a face of content two, and then sum the rest of each
+product by means of the inverses of two integral operators.
+
+Two facts from Appendix~\ref{sec:incidences} will be used throughout. An active face of content two
+contributes \(-J_P/8\) to the coefficient of \((-1)^n\), before this number is multiplied by the factor of
+the word. Moreover, two different parities must be distinguished. The condition at a crossing concerns the
+line indices on a fixed board and restricts the steps that are allowed. The coefficient of \((-1)^n\)
+records how the sum changes between boards of even and of odd size, and it comes from the place where the
+last allowed step meets the boundary.
+\input{partes/gca_medida}
+\input{partes/gca_filas}
+\input{partes/gca_nucleos}
+\input{partes/gca_raices}
+\input{partes/gca_una}
+\input{partes/gca_dos}
+\input{partes/gca_comun}
+\input{partes/gca_directos}

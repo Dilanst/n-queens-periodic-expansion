@@ -1,0 +1,83 @@
+\subsection{Two bounds for the error of composition}
+
+The matrix of samples of \(I+H\) and that of \(I+J\) are not exactly inverse to each other, because
+composing the kernels requires an integral and composing the matrices requires a sum. We now bound this
+defect of composition. Let \(\mathsf S_n\) be the operator that samples a kernel at the \(6n-2\) labels of
+the lines of the board, without any factor. Thus \(E_n=h\mathsf S_n E\). For a matrix \(A\) let
+\(|A|_{\max}\) be its maximum entry modulus and \(\|A\|_\infty\) its maximum absolute row sum. Set
+\[
+ W_n^0=I+h\mathsf S_n H,\qquad D_n=I+h\mathsf S_n J.
+\]
+The matrix \(D_n\) must not be confused with the diagonal matrix \(D(t)\) of Section~\ref{sec:canonical}.
+\begin{lema}\label{lem:inverse-defect}
+If \(\|W_n-W_n^0\|_\infty=O(h^2)\), then for \(T=I-W_nD_n\) or \(T=I-D_nW_n\),
+\begin{equation}\label{eq:inverse-defect}
+ |T|_{\max}=O(h^2),\qquad \|T\|_\infty=O(h).
+\end{equation}
+In particular \(W_n^{-1}\) exists and has bounded row norm for large \(n\).
+\end{lema}
+\begin{proof}
+The pointwise identities give
+\[
+ (W_n^0D_n-I)_{xy}
+ =h\left[h\sum_{v\ {\rm physical}}H(x,v)J(v,y)-(H*J)(x,y)\right].
+\]
+Here the sum runs over the labels of the lines of the board. For fixed \(x,y\) the bracket is \(O(h)\)
+uniformly. The integrand is bounded with a uniformly bounded number of Lipschitz pieces and isolated
+points by Lemma~\ref{lem:mesh-smooth}. On each interval the sum and the integral are compared by means of
+the Lipschitz bound, and the supremum is used on the intervals of the grid that contain an end, even if
+the two ends coincide. On the oblique sheets the spacing is \(2h\) and the density is \(1/2\), which again
+gives the weight \(h\) per label. The extreme labels that are missing on the board cost \(O(h)\) in the
+bracket. The same argument applies to the reversed product. Summing over fewer than \(6/h\) columns proves
+the row estimate. The perturbation costs \(O(h^2)\) in row norm in either product since \(D_n\) has
+bounded row norm. Finally, \(W_n^{-1}=D_n(I-T)^{-1}\) for \(T=I-W_nD_n\), and the geometric series
+converges because the defect \(T\) is small.
+\end{proof}
+
+\subsection{A finite iteration for the profile}
+
+We now approximate the solution \(p_n(t)\) of the discrete margin equations, starting from the samples of
+the continuous solution at \(t=0\). Fix a mesh degree \(p\ge0\) and a Taylor degree \(L\) in the parameter
+\(t\) of the margin equation. In this subsection we use \(p(t)\) for the density, with the argument
+distinguishing it from the degree. All operations are modulo \(t^{L+1}\). Let \(\widehat z_0\) be the
+sample of the continuum potentials at zero and put \(w_*=z_n(t)-\widehat z_0\). We use
+from~\cite[Lemma~E.1]{c2} the bounds \([t^0]w_*=O(h^2)\) and \([t^l]w_*=O_L(1)\) for \(1\le l\le L\),
+uniformly over line labels.
+
+For \(z=\widehat z_0+w\), let \(\mathcal F_n(t,w)\) be the margin residual \(\mathcal R_n
+p(t)+(0,0,e^{z_D},e^{z_A})-\mathbf1\) plus \(E_n z\). Without the gauge term, the totals of the residual
+over the rows and over the columns agree identically, so a zero of \(\mathcal F_n\) satisfies both the
+margin equations and the gauge condition. With \(\psi(v)(1-v\psi(v))^3=1\), \(\psi(0)=1\), write
+\[
+ p(t)=\sum_{l=0}^L \bigl([v^l]\psi(v)\bigr)\, t^l
+       e^{(l+1)\mathcal T\widehat z_0}
+       e^{(l+1)\mathcal T w} \pmod{t^{L+1}} .
+\]
+Replace the exponentials of increments, including those in the vacancies, by their Taylor polynomials
+through \(s=p+L+2\), leaving the gauge term unchanged. Denote this residual by \(\widetilde{\mathcal
+F}_n\). Starting with \(w^{(0)}=0\), use
+\begin{equation}\label{eq:inverse-margin}
+ w^{(i+1)}=w^{(i)}-D_n\widetilde{\mathcal F}_n(t,w^{(i)}).
+\end{equation}
+
+We claim that \(p+L+1\) steps give \(w_*\) with error \(O_{p,L}(h^{p+1})\) in every coefficient. For this
+fixed number of steps the constant terms remain \(O(h^2)\) and all other coefficients remain bounded by
+induction. Indeed, the initial residual at \(t=0\), including the gauge term, is \(O(h^2)\) by the
+midpoint rule, the derivatives are bounded, and \(D_n\) has bounded row norm. In a power of degree \(a>s\)
+of an increment, a term of degree at most \(L\) in \(t\) has at least \(a-L\) factors of degree zero, each
+of which is \(O(h^2)\). Summing the tail of the exponential series bounds the truncation error by
+\(O(h^{2(s+1-L)})\).
+
+At degree zero, the derivative of the residual at the samples, including the gauge term, differs from
+\(W_n^0\) by \(O(h^2)\) in row norm, because the crossings off the diagonal agree and the error in the
+margins on the diagonal is \(O(h^2)\). Along the segment between the current iterate and \(w_*\) this
+estimate persists, since the constant terms are \(O(h^2)\). Lemma~\ref{lem:inverse-defect} therefore
+bounds the degree-zero derivative of the exact iteration by \(Ch\). The higher coefficients of that
+derivative are bounded. For \(e_{i,l}=\|[t^l](w^{(i)}-w_*)\|_\infty\) this proves
+\[
+ e_{i+1,l}\le Ch e_{i,l}+C\sum_{v<l}e_{i,v}+Ch^{2(s+1-L)} .
+\]
+This is a triangular system in the degree \(l\). In a product of \(i\) of its matrices, the degree can
+change strictly at most \(L\) times, and each of the other factors contributes \(Ch\). Taking \(i=p+L+1\)
+proves the claim, since the truncation errors enter only a fixed number of times. The final evaluation of
+the cell weights and vacancies by the same polynomials has the same accuracy.

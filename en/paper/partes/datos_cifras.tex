@@ -1,0 +1,29 @@
+
+\subsection{Numerical comparison}\label{sec:cifras}
+Table~\ref{tab:cifras} gives numerical estimates of \(c_3(n)-\bar\tau_4\). By~\eqref{eq:third-start} this
+difference equals \(d_2+\mathcal A_{1,2}(n)\). The values of \(\mathcal A_{1,2}(n)\) were obtained from
+the finite sums \(u_1(n)\) on the \(132\) boards with \(36\le n\le167\), by ordinary least squares for
+\(n^3u_1(n)\). Thus the squared residuals of \(u_1(n)\) have weight \(n^6\). The fit has \(39\) unknowns,
+of which six are the values of the coefficient of \(h^2\) on the classes modulo six. That this coefficient
+depends only on the class modulo six, and that there is no term in \(h\), is taken from the theorems. The
+constant \(d_2\approx-6.464\) was obtained by extrapolating the finite values \(d_2(n)\). The constant
+\(\bar\tau_4\) is subtracted because it comes from the contraction sums of cost three, whose limit is
+known numerically with much less precision. Both constants are the same for all the classes and do not
+affect the differences between them.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrl@{}}\toprule
+\(n\bmod6\)&\(0\)&\(1,5\)&\(2,4\)&\(3\)&Status\\\midrule
+\(c_3(n)-\bar\tau_4\)&\(-7.459\)&\(-7.169\)&\(-9.462\)&\(-5.166\)&\status{N}\\\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:cifras}\par\nobreak\smallskip\nobreak
+\textbf{Table \thetable.} Numerical estimates of \(c_3(n)-\bar\tau_4\) on the six classes.
+\end{center}
+By Corollary~\ref{cor:classes}, the value for the class \(0\) minus the value for the class \(2\), and the
+value for the class \(3\) minus the value for the class \(1\), must both equal \(b_3\). At the precision
+of the table both differences are \(2.003\), in agreement with Proposition~\ref{prop:b3}, whose proof uses
+none of these sums. The value for the class \(0\) minus the value for the class \(3\) equals \(2B_2\),
+which gives \(B_2\approx-1.15\), inside the interval of Theorem~\ref{thm:sign}. Since the direct part of
+\(B_2\) in Proposition~\ref{prop:direct} is positive, the negative sign comes from the other contractions.
+These estimates have no certified error bounds. No coefficient in the proofs was chosen by means of them,
+and they play no part in the enclosure of Appendix~\ref{app:enclosure}.

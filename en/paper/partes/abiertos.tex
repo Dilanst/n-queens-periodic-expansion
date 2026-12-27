@@ -1,0 +1,56 @@
+\section{Discussion, open problems, and future work}\label{sec:discusion}
+At orders \(1/n\) and \(1/n^2\) the error of the predictor does not depend on the residue class of \(n\).
+At order \(1/n^3\) it does. The reason is that some regions of summation taper to zero width, and the sum
+depends on where the tip falls relative to the cells of the board. The term of period three comes from
+twelve configurations that contribute with the same sign, so it cannot cancel, and no numerical
+computation is needed to show that it is present.
+
+The term of period two is different. Its contributions have both signs, and the total is negative although
+the direct part is positive. Its sign was found by isolating the two cells that reach opposite sides of
+the board together, which replaces a difference between board sizes by integrals of piecewise smooth
+kernels. In the half difference \(B_2=(e_0-e_3)/2\) of~\eqref{eq:average} the constants \(d_2\) and
+\(\bar\tau_4\) and the motion of the profile do not appear, since they are the same for all the classes.
+For this reason the enclosure of \(B_2\) gives no information on the common term \(K_3\).
+
+\subsection{What remains open}\label{sec:open}
+\begin{enumerate}
+\item \emph{Rigorous values.} Among the constants of the second and third orders, we enclose only \(B_2\)
+and \(b_3\). For \(c_2\) and \(K_3\) an enclosure with rigorous error bounds is still missing. For \(K_3\)
+one needs bounds for \(d_2\), for the contractions of cost three in \(\bar\tau_4\), and for the mean
+\(B_0\), which includes the motion of the profile. Appendix~\ref{sec:third} gives each of these numbers by
+a finite prescription.
+\item \emph{The higher coefficients.} For \(s\ge4\) the proof supplies a period for \(c_s\), but it may be
+larger than the least one, because the contributions of different cells can cancel. We do not know the
+least periods, nor whether all these coefficients depend on \(n\). To decide which denominators survive
+one needs information on the signs of the weights, as in the case of \(b_3\).
+\item \emph{The dependence on the order.} The expansion is proved for each fixed order. We do not know how
+the constants in the remainder grow with the order, or from which size the expansion is accurate. The
+proof does not show that the infinite series converges, and it gives no rule for recovering the integer
+\(Q(n)\) by rounding.
+\item \emph{The predictor itself.} The periodic terms found here belong to the difference
+\(\log Q(n)-\ell_n\). We do not expand \(\ell_n\) in powers of \(1/n\), so we do not decide at which order
+the residue class of \(n\) first appears in \(\log Q(n)\).
+\end{enumerate}
+
+\subsection{Future work}\label{sec:next}
+We propose four directions.
+\begin{enumerate}
+\item \emph{Other pieces.} The denominators found here come from the directions of the lines and from the
+shape of the board, whereas the weights only decide whether the contributions cancel. For other pieces
+that move along lines, at which order does the residue class of \(n\) first appear, and with which period?
+A rule stated in terms of the geometry alone would predict when the arithmetic of \(n\) influences a count
+of this type.
+\item \emph{From the expansion to the number.} With explicit constants in the remainder, the expansion
+would give approximations of \(Q(n)\) with guaranteed error for boards far beyond the reach of exact
+enumeration. One would have to choose the order according to \(n\) and to study terms smaller than every
+power of \(1/n\). The exact counts for \(16\le n\le27\) show an oscillation of period four whose fitted
+amplitude decreases exponentially~\cite[App.~J]{c1}, and its relation to the expansion is not known.
+\item \emph{Counting with guarantees in other problems.} The predictor belongs to the family of Bethe
+approximations, which are used for permanents and for statistical models on graphs~\cite{yfw,cc,vontobel}.
+In the present case the corrections are obtained to every order with a proved error. General conditions on
+a system of constraints under which this is possible would turn such corrections into a method of
+approximate counting with guarantees.
+\item \emph{Certified and formally verified constants.} To enclose \(c_2\) and \(K_3\) one has to keep the
+cancellations between integrals of both signs. A formal proof of the enclosure of \(B_2\) would make the
+statement that the least period of \(c_3\) is six completely verified in Lean.
+\end{enumerate}

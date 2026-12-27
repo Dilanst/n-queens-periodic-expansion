@@ -1,0 +1,24 @@
+\section{Periodic coefficients on the mesh}\label{sec:mesh}
+
+In this appendix we expand the sums \(u_j(n)\) in powers of \(h=1/n\). With the approximations of
+Appendix~\ref{sec:inverse}, each of them becomes a finite combination of sums over lattice points in
+rational polyhedra, whose summands do not depend on \(n\). For smooth summands, expansions of such sums
+are classical~\cite{bv,ksw,gs}. Here the summands are only piecewise smooth, and their values on the faces
+count.
+
+\begin{teorema}[Expansion at a fixed cost]\label{thm:mesh}
+For fixed integers \(j\ge1\) and \(p\ge0\) there is a positive integer \(M_{j,p}\) and there are real
+functions of \(n\bmod M_{j,p}\) such that
+\begin{equation}\label{eq:mesh-expansion}
+ u_j(n)=\sum_{a=0}^p h^a\mathcal A_{j,a}(n)+O_{j,p}(h^{p+1}).
+\end{equation}
+The functions at common degrees agree after passage to a common multiple of the periods. The first two are
+constant,
+\begin{equation}\label{eq:mesh-first}
+ \mathcal A_{j,0}=d_{j-1}+\bar\tau_{j+1},\qquad
+ \mathcal A_{j,1}=0 .
+\end{equation}
+\end{teorema}
+\input{partes/mal_reduccion}
+\input{partes/mal_intervalos}
+\input{partes/mal_prueba}

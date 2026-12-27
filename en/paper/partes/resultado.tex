@@ -1,0 +1,101 @@
+\section{Main results}\label{sec:resultado}
+All logarithms are natural. Write \(\ell_n=\log Q_{\rm pred}(n)\), with the normalization recalled in
+Section~\ref{sec:canonical}, and \(R_Q(n)=\log Q(n)-\ell_n\). The predictor is defined whenever the
+maximizer from which it is built is interior, in particular for all sufficiently large \(n\)~\cite[\S3 and
+(P2.7)]{pc}. Theorems~\ref{thm:periodic} and~\ref{thm:third} are proved \status{D}, given the results
+imported in Section~\ref{sec:importados}. They have also been verified in Lean~4 without assuming those
+results, with \(K_3\) and \(B_2\) given by limits of finite sums and except for the parts named in
+Section~\ref{sec:formal}. The equality \(c_1=\cerr\), where \(\cerr\) is given by the explicit formula
+of~\cite{c1}, depends also on the computer-assisted steps of that work \status{D/O}.
+Theorem~\ref{thm:sign} is proved with computer assistance \status{O}, and Corollary~\ref{cor:order} is
+deduced from it and from an enclosure of \(b_3\) \status{D/O}. Section~\ref{sec:claim-ledger} explains
+these labels.
+
+\begin{teorema}[Periodic asymptotic expansion for the \(n\)-queens problem]\label{thm:periodic}
+There is a unique sequence of real periodic functions \(c_s\) on the integers, each with a finite integer
+period, such that for every fixed \(K\ge1\),
+\begin{equation}\label{eq:expansion}
+ \log Q(n)=\ell_n+\sum_{s=1}^K n^{-s}c_s(n)+O_K(n^{-K-1}).
+\end{equation}
+The first two coefficients do not depend on \(n\). They are \(c_1=\cerr\) and \(c_2=d_1+\bar\tau_3\), the
+constants of~\cite{c1} and~\cite{c2}.
+\end{teorema}
+
+\begin{teorema}[First periodic coefficient]\label{thm:third}
+There are real constants \(K_3,B_2,b_3\) such that
+\begin{equation}\label{eq:third}
+ c_3(n)=K_3+B_2(-1)^n+b_3\chi_3(n),\qquad
+ \chi_3(n)=\mathbf1_{3\mid n}-\tfrac13 .
+\end{equation}
+With \(J_R,J_D\) as in~\eqref{eq:JR-JD},
+\[
+ b_3=\frac{8J_R+4J_D}{3}>0,\qquad
+ K_3=d_2+\bar\tau_4+B_0 .
+\]
+The constants \(B_0,B_2\) have the finite integral prescription in Appendix~\ref{sec:finite-third}.
+\end{teorema}
+
+\begin{corolario}\label{cor:classes}
+For \(n\to\infty\) along \(n\equiv r\pmod6\),
+\[
+ n^3\left(R_Q(n)-\frac{c_1}n-\frac{c_2}{n^2}\right)
+ \longrightarrow
+ \begin{cases}
+ K_3+B_2+2b_3/3,&r=0,\\
+ K_3-B_2-b_3/3,&r=1,5,\\
+ K_3+B_2-b_3/3,&r=2,4,\\
+ K_3-B_2+2b_3/3,&r=3 .
+ \end{cases}
+\]
+The least period of \(c_3\) is three if \(B_2=0\) and six otherwise.
+\end{corolario}
+\begin{proof}
+Take \(K=3\) in~\eqref{eq:expansion}. The differences \(c_3(0)-c_3(2)\) and \(c_3(3)-c_3(1)\) are both
+equal to \(b_3>0\), which rules out the periods one and two. Since \(c_3(0)-c_3(3)=2B_2\), the period is
+three when \(B_2=0\) and six when \(B_2\ne0\).
+\end{proof}
+
+Here \(c_3(r)\) denotes the value of the periodic function \(c_3\) on the residue class of \(r\). Thus
+\(c_3(0)\) is the limit of the corollary along \(n=6,12,18,\ldots\)
+
+\begin{teorema}[Sign of the parity coefficient]\label{thm:sign}
+In the normalization of Theorem~\ref{thm:third},
+\[
+ -1.28<B_2<-1.01 .
+\]
+Consequently the least period of \(c_3\) is six.
+\end{teorema}
+
+The proof is given in Appendix~\ref{app:enclosure}. Six is the smallest shift that preserves the whole
+sequence of values, although some of the six classes have the same value. A bound for \(b_3\), proved in
+the same appendix, determines the order of these values.
+
+\begin{corolario}[Order of the six classes]\label{cor:order}
+The six residue classes give four distinct values of \(c_3\), and
+\[
+ c_3(2)=c_3(4)<c_3(0)<c_3(1)=c_3(5)<c_3(3).
+\]
+\end{corolario}
+\begin{proof}
+The two equalities are contained in Corollary~\ref{cor:classes}. The first and the last inequality say
+that \(b_3>0\). For the other one, \(c_3(0)-c_3(1)=b_3+2B_2\), and Proposition~\ref{prop:b3} and
+Theorem~\ref{thm:sign} give \(b_3+2B_2<2.0031-2.02<0\).
+\end{proof}
+
+This is the order of the coefficients of \(n^{-3}\) in \(R_Q(n)\). It does not compare the numbers of
+placements on boards of different sizes, and it says nothing about small boards.
+
+The constant \(b_3\) is a combination, with positive coefficients, of two integrals of positive functions,
+so its sign is known without any numerical computation. The sign of \(B_2\) is less direct. In the terms
+of Section~\ref{sec:contracciones}, the contributions to \(B_2\) that come from two sites with three ports
+each, joined by one identity and two direct crossings, add up to
+\[
+ B_{2,\mathcal D}=\tfrac12J_{\rm ax}+J_{\rm ob}>0,
+\]
+where \(J_{\rm ax},J_{\rm ob}\) are the two integrals in~\eqref{eq:Jax-Job}. This is
+Proposition~\ref{prop:direct}. The remaining contributions to \(B_2\) have both signs, and by
+Theorem~\ref{thm:sign} their sum outweighs this part.
+
+The constant in the remainder of~\eqref{eq:expansion} and the size from which the estimate holds may
+depend on \(K\). We do not assert that one period serves for all the coefficients, nor do we bound the
+error when \(K\) grows with \(n\).

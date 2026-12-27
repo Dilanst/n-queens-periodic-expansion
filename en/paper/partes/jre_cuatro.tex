@@ -1,0 +1,72 @@
+
+\paragraph{The four-dimensional integral.} The first row of Table~\ref{tab:parte-S} can be simplified
+before it is integrated. Put \((x,u)=(|X_D|,|X_A|)\) and \((y,v)=(|Y_j|,|Y_{\bar j}|)\). Both pairs run
+over the unit simplex, and the two changes of coordinates have the total Jacobian \(1/4\) before the
+sixteen choices of signs are added. The weight \(p(X)p(Y)\) and the alternating kernel do not depend on
+these signs. For fixed \(x,y\), the regular part \(S_j\) is the sum of a constant and of a function of
+each of the two individual signs. Changing both signs of one site reflects both of its axes. Therefore the
+part of the axial kernel sum that is odd in both sites integrates to zero. In each of the other three
+terms, the signs of at least one site are unrestricted. Averaging over these two signs independently
+interchanges the axial positions of this site, up to reflection. This cancels the block of the axial
+difference and the two constant projectors, whereas the block of the even sum does not change under either
+interchange. What remains is
+\[
+ 2\int p(X)p(Y)\,
+   V_{A\bar j}(u,v)\,\overline S_j(x,y)
+        \sum_{a,b=R,C}B_+(X_a,Y_b)\,dx\,du\,dy\,dv .
+\]
+Here \(X\) and \(Y\) are reconstructed with positive labels, and \(\overline S_j\) is the average of the
+regular part at \((x,y)\) and \((-x,-y)\). This equals the average over the four signs, because \(S_j\) is
+a sum of functions of a single sign. The double delta is integrated with Table~\ref{tab:doble-delta} and
+does not take part in this reduction. The corresponding function of the program is \texttt{mean4}.
+
+\paragraph{The domains of integration.} The kernels \(L_{ij}\) of~\eqref{eq:ot-column} with \(B=1\) are
+evaluated by the composition of kernels described above, and their two terms with a single delta are
+included. For the free knot on a column the weight \(B\) depends on \(t\), and \(t\) is kept as a variable
+of integration. In the terms of the adjoint, the panels of the outer variable have width \(1/(2m)\). On a
+row or a column, the places where \(|r-c|\) and \(|r+c-1|\) cross the ends of the panels alternate, so
+after a reflection of the inner parameter on every second square a single triangular cut is sufficient. On
+an oblique line whose label has the local coordinate \(s\) in its panel, the additional cuts in the local
+coordinate \(t\) of the inner parameter are \(t=s\), \(t=(s-1)/2\) and \(t=(s+1)/2\), and the four
+resulting intervals are mapped with slope \(1/2\) to ordered triangles. The point masses at the two ends
+and at the midpoint are applied separately.
+
+Each variable is divided into \(128,64,32,32\) equal parts in dimensions one to four, respectively. Every
+comparison in an integrand, including the choice of a panel and the order of the local coordinates, is the
+sign of an affine function. A box is divided further whenever such a sign is not constant on it. Two
+triangles are treated as one only if their polynomials coincide, or if the difference of the coefficients
+is added to the radius. If a direct term has a jump and the equality holds identically along the domain,
+the prescribed interior value is used. The other cuts have volume zero. All the coordinates, active
+constraints and incidence tests in \texttt{poly.h} are rational. The volume, the centroid and the
+covariance of each polytope are computed by triangulation. For the vertices \(v_i\) of a simplex of
+dimension \(d\), with \(s=\sum_i v_i\), the means are
+\[
+   {\mathbb E}v=\frac{s}{d+1},\qquad
+   {\mathbb E}(vv^{\mathsf T})=\frac{ss^{\mathsf T}+\sum_i v_iv_i^{\mathsf T}}
+                                 {(d+1)(d+2)} ,
+\]
+and the weights of the simplices in a polytope are positive.
+
+\paragraph{The integrands on a cell.} The variables of a box are normalized to \([-1,1]\). On each cell an
+integrand is stored as a constant \(a\), a linear form \(l\) that vanishes at the centroid, and bounds
+\(R,H\) for the supremum and for the mean absolute value of the remainder. We write \(\|l\|_1\) for the
+sum of the moduli of the slopes of \(l\). The polynomial of a kernel is truncated at degree four, and the
+sum of the absolute values of the discarded coefficients is added. For a monomial \(s^it^j\), the
+remainder after the linear terms on the unit square of the local coordinates is bounded by
+\[
+  \binom i2|\delta s|^2+ij|\delta s\,\delta t|
+                           +\binom j2|\delta t|^2 .
+\]
+For the bound of the mean, the Cauchy--Schwarz inequality allows us to replace \(|\delta s|,|\delta t|\)
+by the standard deviations. In a product we keep the constant and the linear terms. Let \(L_i\) be an
+upper bound for \(\sup|l_i|\), and put \(\sigma_i^2={\mathbb E}l_i^2\). The remainder of the product of
+two integrands is then bounded by
+\[
+\begin{aligned}
+ R&=|a_1|R_2+|a_2|R_1+(L_1+R_1)(L_2+R_2),\\
+ H&=(|a_1|+L_1)H_2+(|a_2|+L_2)H_1+\sigma_1\sigma_2
+                                  +\min(R_1H_2,R_2H_1).
+\end{aligned}
+\]
+Since the mean of the linear part vanishes, a cell of volume \(v\) contributes \(va\) with the radius
+\(vH\), before the rounding errors are taken into account.

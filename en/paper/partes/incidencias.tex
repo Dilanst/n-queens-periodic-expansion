@@ -1,0 +1,35 @@
+\section{Incidences at cost one}\label{sec:incidences}
+
+By the collapse formula~\eqref{eq:collapse}, the periods that can occur in the second mesh coefficient are
+the contents \(g_P\) of the faces on which a fiber collapses. In this appendix we determine these contents
+for the words of cost one. We show that they are at most three, that twelve pairings produce the faces of
+content three, all with the same sign, and that one family of faces of content two can be evaluated
+explicitly.
+
+The words come from the inverse matrix, and to treat products of any length together we use a parameter
+\(z\),
+\[
+ d_z=I+E_n-(I+z\mathcal H_n)^{-1}
+     =E_n+z\mathcal H_n-z^2\mathcal H_n^2+\cdots,\qquad
+ \mathcal H_n=M_n+E_n .
+\]
+Here \(M_n\) has the crossing entries and \(E_n\) is the axial projector. In this appendix a word is one
+term of the expansion at a fixed degree in \(z\), with specified crossings and projectors. The weights are
+frozen, as in Appendix~\ref{sec:fibers}. The passage from the coefficients of the expansion at \(z=0\) to
+the value at \(z=1\) is made in Appendix~\ref{sec:third}.
+
+The figures of this appendix represent products of weights, and not placements of queens. Two of their
+points may share a row, as do the two sites of \(R_s\) in Figure~\ref{fig:incidence-three}. A solid edge
+represents an identity, which forces two sites to share a line. The empty circles are the cells at which a
+crossing is evaluated.
+
+The content of a difference of coordinates has to be computed on the whole integer lattice, before the
+configuration is restricted to the board. For example, if the difference takes all the values \(3s\) with
+\(s\in\mathbb Z\), its content is three. If it takes the values \(3s+t\), where \(t\) is another free
+integer, its content is one, even if a figure shows only the case \(t=0\). We therefore have to find which
+parameters remain free once the lines have been identified.
+\input{partes/inc_raices}
+\input{partes/inc_red}
+\input{partes/inc_tercios}
+\input{partes/inc_paridad}
+\input{partes/inc_directos}

@@ -1,0 +1,73 @@
+\subsection{The defect of the sampled margins}
+
+As before, \(h=1/n\), and the center of a cell has coordinates \(r=(i+1/2)h\), \(c=(j+1/2)h\). Its oblique
+lines have labels \(D=r-c=kh\) and \(A=r+c=lh\). We recall the profile equations~\cite[(51)]{c2}. The
+operator \(\mathcal T\) adds the potentials of the four lines through a cell. The operator \(\mathcal R\)
+integrates along a line, with \(c\) as variable on a row and \(r\) on the lines of the other three
+families. In its discrete version \(\mathcal R_n\), each cell of the line has weight \(h\). The continuum
+branch satisfies
+\[
+ p(t)(1-tp(t))^3=e^{\mathcal T z(t)},\qquad
+ \mathcal R p(t)+(0,0,u_D(t),u_A(t))=\mathbf1,\qquad
+ u_f(t)=e^{z_f(t)}\quad(f=D,A),
+\]
+in the gauge \(\mu_R(z_R)=\mu_C(z_C)\), where \(\mu\) integrates in line measure. A subscript \(n\)
+denotes the discrete solution, and a hat denotes the samples of a continuous function. We work on a closed
+disc inside the common disc of~\cite[Lemma~E.1]{c2}, and we reduce it when necessary. The potentials are
+holomorphic in \(t\), with values in the continuous functions that are \(C^{1,1}\) on each closed piece of
+a partition whose only possible cuts are \(D=0\) and \(A=1\).
+
+Our first aim is to compute the error that is made when the continuous solution is substituted in the
+discrete margins, up to \(o(h^2)\). Write \(m(x)=\operatorname{dist}(x,\mathbb Z)\). For a continuous
+piecewise \(C^{1,1}\) weight \(F\) in the fiber variable \(s\), let \(J_v=F'(v+)-F'(v-)\) at each interior
+cut. Both ends of every sampled fiber are mesh nodes. The midpoint sum minus the integral satisfies the
+exact formula
+\begin{equation}\label{eq:fiber-midpoint}
+ h^{-2}\left(h\sum_{\rm centers}F-\int F(s)\,ds\right)
+ =-\frac12\int m(ns)^2 F''_{\rm reg}(s)\,ds
+  -\frac12\sum_v m(nv)^2J_v .
+\end{equation}
+To see this, write \(F\) on each interval as an affine function plus the integral of \((s-v)_+\) against
+its distributional second derivative, and integrate this ramp directly. A unit jump of \(F'\) at a node
+contributes zero, and one at the center of an interval contributes \(-1/8\).
+
+For \(p(t)\), \(p(0)^2\) and the local cell weights used below, we may replace the first term by \(-\int
+F''_{\rm reg}/24\) with an \(o(1)\) error that is uniform in the sampled line and in \(t\). This
+replacement requires a compactness argument. When the scalar branch is differentiated along a line, the
+factors that are differentiated belong to the other three families, and their arguments have the form
+\(bs+ey+f\), \(b\ne0\), with \(y\) the line label. Extend the second derivatives on each piece by zero.
+Translations are continuous in \(L^1\), and the dependence on \(t\) is continuous in the piecewise
+\(C^{1,1}\) norm, which bounds the second derivatives almost everywhere. Products preserve this \(L^1\)
+continuity by the uniform bounds. The factors that are not differentiated are continuous, and moving the
+ends adds or removes intervals whose length tends to zero. Thus the second derivatives, extended by zero,
+form a relatively compact family in \(L^1\). Since the mean of \(m^2\) is \(1/12\), the replacement is
+valid for indicators of intervals, and by approximation it is uniform on a finite net of the family. The
+same argument applies to fixed coefficients of the holomorphic branch.
+
+Put \(\epsilon=n\bmod 2\). Denote the expression after this replacement by \(\mathcal E^\epsilon F\),
+retaining the jump terms of Table~\ref{tab:saltos}.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Family & Cuts in \(s\) & Contribution \(-J_v/8\)\\
+\midrule
+\(R\) & \(r,1-r\) & always\\
+\(C\) & \(c,1-c\) & always\\
+\(D\) & \((1+kh)/2\) & \(n+k\) odd\\
+\(A\) & \(lh/2\) & \(l\) odd\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:saltos}\par\nobreak\smallskip\nobreak
+\textbf{Table \thetable.} Jump terms on each family of lines.
+\end{center}
+All the other jumps contribute zero. On an oblique line the cut is the midpoint of the part of the line
+that lies in the board, even when the line contains a single cell. On the lines \(D=0\) and \(A=1\) the
+function is first restricted to the line, whose own factor is constant along it. If two cuts of a row or
+of a column coincide, the total jump is used once, which is justified because the factors are continuous.
+The expression \(\mathcal E^\epsilon F\) is continuous in the interior of each sheet. Indeed, the integral
+of the second derivative equals the difference of the derivatives at the two ends minus the interior
+jumps. The one-sided limits of the derivatives vary continuously up to each point where two cuts meet, and
+there the jumps add. At the outer ends of the sheets we use the one-sided limits. A jump need not tend to
+zero when the length of the line does, and the empty lines at the ends are not included in the sums. The
+same formulas show that \(\mathcal E^\epsilon p(t)\) is holomorphic in \(t\).

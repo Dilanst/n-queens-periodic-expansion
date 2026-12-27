@@ -1,0 +1,91 @@
+\paragraph{The full integer lattice.} We now describe the lattice on which the differences have to be
+computed. Use the integer indices \(R=i,\ C=j,\ D=i-j,\ A=i+j\), where the term \(1\) of \(i+j+1\) has
+been dropped. Each crossing of two lines of distinct families introduces a cell. Only the two lines that
+cross are arguments of the corresponding entry, and the other two lines of the cell do not appear in the
+neighboring factors. A projector involves only axial lines and imposes no equality between their indices.
+Once the identities have been resolved, the intermediate labels are summed independently, and so are the
+labels of the free knots and of the marks on field edges. In terms of the labels of the two lines that
+cross, the row of a cell is one of
+\begin{equation}\label{eq:row-forms}
+ R,\qquad C+D,\qquad A-C,\qquad (D+A)/2 .
+\end{equation}
+
+The only arithmetic condition at a crossing is that two oblique lines meet at a cell only if
+\(D\equiv A\bmod2\). Consider the graph whose vertices are the oblique labels and whose edges are the
+crossings of two oblique lines. In each of its components all the labels have the same parity, and the two
+oblique lines of a root also have the same parity. When there are two roots, the only additional condition
+that can arise is therefore that their oblique lines have the same parity, if some component contains
+lines of both. There are no other conditions, because in each component attached to a root one can assign
+the parity of the root, and in a free component either parity. The labels of the free oblique lines are
+determined by the crossings in which they occur, so we obtain the same integer lattice as
+in~\eqref{eq:collapse}. The bounds of the board are imposed only after this lattice has been formed.
+
+The difference between a row and a column has content one, since all the rows can be translated by one
+while the columns are fixed. By transposition it remains to compare two rows. A free axial index can be
+changed by one, and a free oblique index by two, while the other labels are fixed. In the difference of
+two forms of~\eqref{eq:row-forms}, the coefficient of an axial label has modulus at most two, and that of
+an oblique label at most one. If the difference depends on a free label, its content is therefore at most
+two. If all the free labels cancel and there is at most one root, the difference is invariant under
+translations and must vanish. The same argument applies to the words that come from the trace
+in~\eqref{eq:motion-functional}: the leading diagonal has been canceled, so their labels, which form a
+cycle, are free, the trace of a single factor involves only an axial line, and the frozen weight of a line
+depends only on that line.
+
+\paragraph{Two roots.} Translate the first root to \((0,0)\), and let \((u,v)\) be the second. Consider
+first two rows whose expressions contain the same free label, and suppose that it cancels in their
+difference. The label then has the same coefficient in both expressions, and substituting
+in~\eqref{eq:row-forms} we find that the difference is, up to sign, one of
+\[
+ 0,\quad v,\quad u-v,\quad u+v,\quad (u-v)/2,\quad (u+v)/2 .
+\]
+If the roots have no common direction, each of \(u,v\) can be changed by two. If they lie on a common
+axial line, the other coordinate can be changed by two. If they lie on a common oblique line, \(u=\pm v\),
+and we can move along it by unit steps, since the condition on the parities holds automatically. In all
+cases the differences listed have content at most two. This includes the case of an intermediate label
+that is shared by two consecutive crossings and disappears from the difference of their rows.
+
+It remains to compare two rows that do not depend on any free label. The possible rows are
+\[
+ 0,\quad u,\quad \pm v,\quad u-v,\quad u+v,\quad
+ (u-v)/2,\quad (u+v)/2 .
+\]
+Suppose first that the roots have no common direction. If the coefficient of \(u\) in the difference is
+not zero, a change of \(u\) by two changes the difference by one or two in modulus, and the content is at
+most two. If that coefficient vanishes, the coefficient of \(v\) is an integer of modulus at most two, and
+the values \(u=v=1\) are admissible, so the content is again at most two. If the roots lie on a common
+column, \(v=0\), and it is enough to change \(u\) by two.
+
+If the roots lie on a common oblique line, we can take \(u=v=s\) by reflection. The possible rows are then
+\(0,s,-s,2s\), where \(s\) is an arbitrary integer, and only the pair \(-s,2s\) gives content three. If
+they lie on a common row, \(u=0\) and the possible rows are \(0,\pm v,\pm v/2\). When there is no
+condition on \(v\), only the rows with integer coefficients occur, and the content is at most two. When
+the parity condition is present, \(v=2s\) runs over all the even integers, and the only differences that
+could have content greater than two are \(3|s|\) and \(4|s|\).
+
+\paragraph{Why four is impossible.} In each of these candidates, the two rows whose difference is taken
+are different, as forms, from the rows of both roots. Each of them is therefore the row of a crossing
+between a line of one root and a line of the other. Indeed, a crossing with the row of a root lies on that
+row, so it does not give either of the two. In the expressions of~\eqref{eq:row-forms} that involve
+oblique lines both labels have nonzero coefficients, and an intermediate label can always be changed by
+two, even when its parity is prescribed. Since the two rows do not depend on any free label, neither of
+them comes from a crossing with an intermediate label. In a path with at least two factors \(M_n\) or
+\(E_n\), each factor has an intermediate label as argument. This is so even for
+\(\mathcal H_n I\mathcal H_n\), where the sum between the two factors remains. That an intermediate label
+may take the value of an endpoint for some assignment does not remove it as a variable. Thus each of the
+two crossings takes up a whole field edge, which consists of a single factor \(M_n\).
+
+To obtain \(4|s|\), both rows \(v\) and \(-v\) are needed, and each of them comes from the crossing of a
+column and an oblique line. These crossings use the two edges allowed by~\eqref{eq:two-links}, and neither
+of them is a crossing of two oblique lines. Hence there is no condition on the parity and \(v=1\) is
+admissible, which contradicts the assumption that \(v\) is even. To obtain \(3|s|\) when the roots lie on
+a common row, one edge must be the crossing of a column and an oblique line, and the other the crossing of
+two oblique lines, which gives half a step in the opposite direction. When the roots lie on a common
+oblique line, the two rows also use both edges.
+
+In either case \(k=q=2\) and \(f=x_*=0\). Each site has at least two ports outside the common direction.
+Each of these ports needs one endpoint of a field edge, or at least two if it is joined to a knot of its
+own, which has at least three ports. Since the two field edges have four endpoints, all of them are used
+in this way. No site can then have a fourth port, and the sites cannot be joined through a knot, which
+would receive only two identities from sites and would need another endpoint. There remain two cubic
+sites, joined by one identity and by two direct crossings, as asserted.
+\end{proof}

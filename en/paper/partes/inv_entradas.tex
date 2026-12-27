@@ -1,0 +1,52 @@
+\subsection{Entrywise approximation of the inverse}
+
+We now approximate the entries of \(d_n\). Take \(W_n=G_n+E_n\), where \(G_n\) is the Poisson matrix of
+the board. The \(O(h^2)\) sampling bound on the density implies \(\|W_n-W_n^0\|_\infty=O(h^2)\). Let
+\(\widetilde W_n\) be the matrix obtained from \(W_n\) by replacing the weights of the crossings by those
+of the finite iteration. The unit diagonal of \(G_n\) and the projector are kept exactly. We may assume
+that the iteration has degree at least one. Since the weight of each crossing carries a factor \(h\),
+\[
+ |\widetilde W_n-W_n|_{\max}=O(h^{p+2}),\qquad
+ \|\widetilde W_n-W_n\|_\infty=O(h^{p+1}).
+\]
+For \(p=0\) we can simply use \(W_n^0\). Put
+\begin{equation}\label{eq:inverse-product}
+ T_n=I-\widetilde W_nD_n,\qquad
+ L_{n,p}=D_n\sum_{i=0}^p T_n^i,\qquad
+ \widetilde W_n L_{n,p}=I-T_n^{p+1}.
+\end{equation}
+By \eqref{eq:inverse-defect} and \(|AB|_{\max}\le\|A\|_\infty |B|_{\max}\),
+\(|T_n^{p+1}|_{\max}=O(h^{p+2})\). The two inverses have bounded row and column norms by symmetry and
+Lemma~\ref{lem:inverse-defect}. Applying the identity for the difference of inverses therefore gives
+\begin{equation}\label{eq:inverse-entry}
+\begin{aligned}
+ |L_{n,p}-W_n^{-1}|_{\max}&=O(h^{p+2}),\\
+ |h^{-1}(I+E_n-L_{n,p})-h^{-1}d_n|_{\max}&=O(h^{p+1}).
+\end{aligned}
+\end{equation}
+In the second line the error is divided by \(h\), and this is where the additional power of \(h\) in the
+bound for the entries is needed. In the finite expression \(L_{n,p}\), the identity cancels in \(T_n\),
+and then in \(I+E_n-L_{n,p}\), before the division by \(h\). Each of the remaining matrix products has one
+factor \(h\), and another for each internal index over which it is summed. It is therefore a normalized
+sum with bounded factors, also when the two external labels coincide.
+
+\begin{corolario}[Deformation with fixed weights]\label{cor:inverse-parameter}
+If the weights are the samples of the continuous profile, the construction
+\eqref{eq:inverse-product}--\eqref{eq:inverse-entry} applies to \(I+z h\mathsf S_n H\) on a connected
+complex neighborhood \(\Omega\) of \([0,1]\), where the projector in the term \(I+E_n\), outside the
+inverse, is not multiplied by \(z\). The bounds hold locally uniformly in \(z\), with holomorphic weights
+and partitions independent of \(z\).
+\end{corolario}
+\begin{proof}
+Put \(a_*=\max(1-c_0,C_0-1)\). For \(\operatorname{dist}(z,[0,1])<c_0/(2a_*)\), the spectral theorem gives
+\(\|(I+z\mathcal H)^{-1}\|_{2\to2}\le2/c_0\). Use this tube for \(\Omega\) and replace \(H\) by \(zH\) in
+\eqref{eq:inverse-kernel} and \eqref{eq:inverse-powers}, with bilinear pairings. Each of the sections in
+the last pairing acquires the factor \(z^a\), and the operator between them is holomorphic. All the
+estimates for the piecewise derivatives hold locally uniformly, if the same partitions are kept even where
+a weight vanishes. The proof of Lemma~\ref{lem:inverse-defect} now gives the discrete bounds for large
+\(n\), uniformly on compact subsets of the tube. It remains to apply~\eqref{eq:inverse-product} to this
+matrix. The iteration~\eqref{eq:inverse-margin} for the margins is not needed here, because the weights
+are fixed. In particular, at \(z=1\) the inverse still uses the samples of the continuous profile. The
+passage to the actual weights of the board is studied in Appendix~\ref{sec:fibers}, and it contributes the
+constant \(\lambda_{\rm mov}\) of~\eqref{eq:movement}.
+\end{proof}

@@ -1,0 +1,41 @@
+\subsection{Dependencies in the proof}\label{sec:dependencias}
+Table~\ref{tab:dependencias} gives an order in which the statements can be verified. The stopping fraction
+\(b\) is fixed before the order \(K\) of the expansion is chosen, and the auxiliary order \(J\) of the
+potential is chosen after \(K\).
+
+{\small
+\begin{longtable}{@{}L{.24\linewidth}L{.69\linewidth}@{}}
+\toprule Result & Inputs and subsequent use\\ \midrule
+\endhead
+Transfer & Theorem~\ref{thm:costtransfer} uses the local estimates, the scalar continuation, the change of
+weights and the rook background of~\cite{c2}. It reduces \(R_Q(n)\) to the finite sums \(u_j(n)\),
+\(1\le j\le K\).\\
+Inverse and margins & Lemma~\ref{lem:mesh-smooth} gives the regularity of the kernels and
+Lemma~\ref{lem:inverse-defect} the defect of composition. By means of them the inverse and the discrete
+profile are replaced by finite products~\eqref{eq:inverse-margin}--\eqref{eq:inverse-entry}.\\
+Mesh & Lemma~\ref{lem:rational-sum} sums these products on rational cells. With the limits at fixed cost
+of~\cite{c2} it gives Theorem~\ref{thm:mesh}.\\
+Expansion & In Section~\ref{sec:sum}, Theorems~\ref{thm:costtransfer} and~\ref{thm:mesh} give
+Theorem~\ref{thm:periodic} and reduce the dependence of \(c_3\) on \(n\) to the second mesh degree of the
+first cost.\\
+Motion of the profile & By Proposition~\ref{prop:movement}, replacing the discrete profile by samples of the
+continuous one changes the coefficient at this mesh degree by the same constant for all \(n\).\\
+Collapse of a fiber & Lemma~\ref{lem:wall} gives Proposition~\ref{prop:collapse}, the residue dependence of
+a fixed word with frozen weights.\\
+Incidences & Proposition~\ref{prop:contents} bounds the contents by three. Propositions~\ref{prop:thirds}
+and~\ref{prop:direct} evaluate the faces of content three and the direct ones of content two.\\
+Third coefficient & The continuation~\eqref{eq:hol} passes from fixed words to the full inverse and proves
+Theorem~\ref{thm:third}. Proposition~\ref{prop:direct} is not used in it.\\
+Sign of the parity coefficient & Propositions~\ref{prop:two-sites} and~\ref{prop:rest} write \(B_2\) as a
+finite sum of integrals, and Proposition~\ref{prop:adjoint} evaluates two of its terms together.
+Proposition~\ref{prop:sign-b2} encloses the sum and proves Theorem~\ref{thm:sign}. Together with
+Proposition~\ref{prop:b3} it gives Corollary~\ref{cor:order}. No other result uses it.\\
+\bottomrule
+\end{longtable}
+\addtocounter{table}{-1}
+\vspace{-\baselineskip}
+\begin{center}
+\refstepcounter{table}\label{tab:dependencias}%
+\textbf{Table \thetable.} Order of the results and choice of the parameters.
+\end{center}
+}

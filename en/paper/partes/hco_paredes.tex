@@ -1,0 +1,86 @@
+\subsection{Which two rows can reach opposite sides?}
+
+As in Appendix~\ref{app:paths}, we use the parities of the original integer labels, so that the oblique
+sign of a root is \((-1)^{i+j}\), and we merge the linear forms that are identical before the two extremes
+are chosen. By Proposition~\ref{prop:contents}, two different rows have the same parity on the whole
+lattice exactly when their difference has content two. Let \(a,b\) be two such rows, which must not be
+confused with the fields of~\eqref{eq:ot-fields}. By~\eqref{eq:pa-coarea}, an ordered face contributes
+\[
+ -\tfrac18 J_{a,b}
+ =-\tfrac14\int \Phi\,\delta(a)\delta(b-1)\,d\mu ,
+\]
+where \(\Phi\) is the integrand, including the other restrictions to the board. Here the two labels run
+over the lattice of the pairs with equal parity, by the common translation and the content, and its base
+measure is \(da\,db/2\). The measure \(d\mu\) has covolume one before the two deltas are imposed. The two
+orders of \(a,b\) and transposition change the factor into \(-1\) for each unordered pair in the symmetric
+sum. We call this number the \emph{factor of the face}. We use both symmetries throughout, and they may
+permute the families in the sum.
+
+Consider again the four forms in~\eqref{eq:row-forms}. A free row can be moved by one. In a half-sum a
+free oblique label can be moved by two, which changes the row by one. This change can be compensated
+modulo two only by another half-sum with the same free label. The other two labels then agree or belong to
+roots, so the difference of the rows is zero or half a difference of two labels of the same family. With
+two different roots, outside \(\mathrm{T1}\), this can happen only along the pair that joins the two
+sources, which we call the \emph{bridge}. The labels at its ends can differ by two, and the half
+difference is primitive. A direct crossing of two oblique lines on the bridge changes its row by one when
+one coordinate of the second root is moved by two, whereas all the rows with integer coefficients change
+by even amounts. A direct crossing of the two oblique lines of one root repeats the row of that root.
+
+This leaves the rows of the roots and the contacts, that is, the crossings of a column with an oblique
+line that are selected as extremes. A free intermediate column must occur in both contacts, since
+otherwise it could be moved by one. The two contacts are then consecutive on one path, unless the column
+is that of a knot at which several paths meet. The parity of the row of a contact is the sum, modulo two,
+of the parities of its column and of its oblique line. The oblique lines that have to be compared must
+therefore be connected by crossings of two oblique lines only. An intermediate axis or a projector breaks
+the connection.
+
+\paragraph{The kernels.} We use \(U,V\) of~\eqref{eq:pa-kernels} and \(G,F,g,T_c\)
+of~\eqref{eq:pa-contact}. From now on~\eqref{eq:ot-fields} is read with the measures of the continuum and
+with
+\begin{equation}\label{eq:ot-local}
+ \begin{aligned}
+ u_{ij}(X)&=U_{ij}(X_i,X_j)+V_{ij}(X_i,X_j),\\
+ k_i(s)&=U_{ii}(s,s)+V_{ii}(s,s).
+ \end{aligned}
+\end{equation}
+In particular, the direct crossing of the two oblique lines of a cell \(X\) has the total weight
+\(zp(X)\). The direct crossing of its row and its column has its full weight up to the boundary.
+
+To see that the products below have the correct joint density, write each condition at an integer crossing
+as \((1+\chi\chi')/2\), where \(\chi,\chi'\) are the signs of its two lines, and average over the free
+signs. On a path without contacts each intermediate label must carry zero or two selected signs. This
+gives \(U\) and, between oblique lines, \(\chi\chi' V\) with the signs of the two ends. If the lattice has
+to equate these two signs, multiply the indicators by \(\chi\chi'\) before averaging. This factor is one
+on their support if the signs are linked, and otherwise a change of sign in one component makes the
+average vanish. In particular, two remaining paths give \(U_1V_2+V_1U_2\), even if both consist of oblique
+crossings, and two copies of one direct crossing give \(2(zp/2)^2\), with a single congruence.
+
+Put \(P=P_0(c)\), and write \(\bar i\) for the oblique family other than \(i\). We need the following
+weighted form of~\eqref{eq:pa-column}, in which any other parameters of the weight \(B\) are held fixed,
+\begin{equation}\label{eq:ot-column}
+ L_{ij}[B](x,y)=\int_0^1 w(t)^2 B(t) F_i^0(x,t) F_j^1(y,t)\,dt,
+ \qquad L_{ij}=L_{ij}[1].
+\end{equation}
+Thus \(L_{Dj}=L_j\). A nonempty oblique continuation with \(l\) crossings has the sign \((-1)^l\) relative
+to the contact. Each of its crossings introduces one new oblique label, whose average over the two
+parities costs \(1/2\). The empty continuation preserves the label, which gives the delta in
+\(F=\delta-G\). Before the factor of the face is included, two contacts at an intermediate column of one
+path give \(-z^2L\), and two contacts at the column of a knot, on different paths, give \(+z^2L\). A path
+that returns to its own initial column through a nonempty oblique part gives \(+z^2w(c)^2T_c\). If the
+oblique part is empty, the return repeats the same row.
+
+The deltas in~\eqref{eq:ot-column} can be resolved as follows. Put \(b_*(t)=w(t)^2B(t)\), \(t_x=-x\), and
+\(t_y=1-y\) for \(j=D\), \(t_y=y\) for \(j=A\). Set \(h_D(x)=1+x\) and \(h_A(x)=-x\). Then
+\begin{equation}\label{eq:ot-deltas}
+ \begin{split}
+ L_{Dj}[B](x,y)={}&\int_0^1 b_*(t)G_D^0(x,t)G_j^1(y,t)\,dt\\
+ &-\mathbf1_{\{x<0\}} b_*(t_x)G_j^1(y,t_x)\\
+ &-\mathbf1_{\{y>0\}} b_*(t_y)G_D^0(x,t_y)\\
+ &+\mathbf1_{\{x<0\}} b_*(t_x)\delta(y-h_j(x)).
+ \end{split}
+\end{equation}
+Reflection of the columns exchanges \(D,A\) and replaces \(t\) by \(1-t\). The double delta is absent in
+\(L_{DD}(x,x)\). In \(L_{DA}(X_D,X_A)\) it imposes \(r=1/2,\ c\ge1/2\), with factor \(1/2\) and
+\(t=c-1/2\). If \(x\) is instead a free oblique label, the last line sets \(x=y-1\) for \(D,D\) and
+\(x=-y\) for \(D,A\), with unit Jacobian. In ordinary integrals the values at the ends of the intervals do
+not matter. Where a delta fixes a whole trace, we keep the full interior value.

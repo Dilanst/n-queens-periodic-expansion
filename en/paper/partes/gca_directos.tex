@@ -1,0 +1,49 @@
+\subsection{Direct crossings and the value at \texorpdfstring{\(z=1\)}{z=1}}
+
+As a check of the factors, keep only the terms with exactly one identity and two paths with a single
+crossing each. These are the direct pairings of Appendix~\ref{sec:direct}. In~\eqref{eq:pa-roots} the
+crossing of an extreme row with an oblique line of the other root lies outside the board, except for the
+end values of \(c\), and the two crossings of opposite oblique lines would require \(c\le1/2\) and
+\(c\ge1/2\) at the same time. In~\eqref{eq:pa-oblique} and~\eqref{eq:pa-shared} at least one path has two
+or more crossings. In~\eqref{eq:pa-one} only the last row of Table~\ref{tab:una-raiz} remains, with the
+direct part of \(N_A\), and there the only admissible crossing on a set of positive measure is that of
+\(R\) and \(C\). In~\eqref{eq:pa-separate} the integral with both deltas remains. Consequently the set
+\(\mathcal D\) of the direct pairings contributes
+\begin{equation}\label{eq:pa-direct}
+ \begin{aligned}
+ \mathfrak B_z(\mathcal D)&=z^2\int_{1/2}^1
+       w(c)^2w(c-1/2)p(1/2,c-1/2)\,dc\\
+ &\quad+\frac{z^2}2\int_0^{1/2}
+       p(1/2,c)p(1/2,c+1/2)w(c)w(c+1/2)\,dc .
+ \end{aligned}
+\end{equation}
+By the symmetries of the profile the two integrals are \(J_{\rm ob}\) and \(J_{\rm ax}\)
+in~\eqref{eq:Jax-Job}. This recovers Proposition~\ref{prop:direct} by a different route. The direct
+pairings are already included in~\eqref{eq:pa-total}, together with other words that also have degree two.
+
+\begin{proof}[End of the proof of Proposition~\ref{prop:two-sites}]
+Apply the construction of~\eqref{eq:hol} to the single summand~\eqref{eq:pa-start}, with all the supports
+fixed during the deformation. This is possible because the proof of Theorem~\ref{thm:mesh} treats each sum
+separately. The parity projection of the second mesh coefficient of this summand is holomorphic in
+\(\Omega\). By Cauchy's formula on a circle about zero, and since the remainder of the mesh expansion is
+locally uniform, each Taylor coefficient can be extracted before Proposition~\ref{prop:collapse} is
+applied. The terms that are common to all the classes and the contrast modulo three vanish under the
+projection. At each fixed degree there are only finitely many words. For them the preceding classification
+and~\eqref{eq:pa-coarea} give exactly the corresponding Taylor coefficient of the right-hand side
+of~\eqref{eq:pa-total}.
+
+It remains to show that the right-hand side is also holomorphic. Separate the functions on the two sheets
+of Appendix~\ref{sec:inverse} into their mean and their difference, and index the difference by the
+original parity of the oblique line. On the sum lines it then has the opposite sign to the one obtained
+from the index \(i+j+1\). The operator \(\mathcal H\) preserves these two subspaces and acts on them as
+\(H_0\) and \(K_o\). In particular, by the bounds of Appendix~\ref{sec:inverse}, the spectra of \(I+H_0\)
+and of \(I+K_o\) are contained in \([c_0,C_0]\), and the inverses in~\eqref{eq:pa-kernels} are holomorphic
+and locally bounded in \(\Omega\). The two outer sections of each indirect term have bounded \(L^2\)
+norms, also at the labels that are fixed by a delta or by an extreme row, and the direct terms are affine
+in \(z\). After the substitutions above there remain only finite products on fixed domains of finite
+measure, so Cauchy's formula can be applied inside each integral. Near zero, the series of the operators
+and the two bounded outer sections also allow us to read off the Taylor coefficients at each point. By the
+identity theorem, \eqref{eq:pa-total} holds in the connected set \(\Omega\), and in particular at \(z=1\).
+By Proposition~\ref{prop:movement} the motion of the inputs is the same for all the residue classes, so it
+adds nothing to this projection.
+\end{proof}

@@ -1,0 +1,101 @@
+\subsection{A kernel with prescribed values on the faces}
+
+Let \(h=1/n\). We use the line space of~\cite[App.~D.2]{c2}, with one copy of \([0,1]\) per axis and two
+copies of each oblique interval \([-1,1]\), \([0,2]\). Each oblique copy has half Lebesgue measure. We
+call these two copies the \emph{sheets} of the family. They record the parity of the line: the two oblique
+lines through the cell \((i,j)\) lie on the sheets given by \(i-j\) and \(i+j+1\) modulo two. These two
+numbers have opposite parities, so two oblique lines can meet at a cell only if they lie on opposite
+sheets. For instance, the oblique lines \(i-j=1\) and \(i+j=3\) meet at the cell \((2,1)\), whereas
+\(i-j=1\) and \(i+j=2\) meet between cells. The sheets preserve this arithmetic information when the line
+labels are replaced by continuous intervals. The term \(1\) in \(i+j+1\) is there because the coordinates
+of a cell are those of its center. With \(k=i-j\) and \(l=i+j+1\) we recover
+\[
+ i=(l-1+k)/2,\qquad j=(l-1-k)/2 ,
+\]
+so \(k\) and \(l\) have opposite parities exactly when \(i-j\) and \(i+j\) have the same parity. The
+condition is used in this second form in Appendices~\ref{sec:incidences}, \ref{app:paths}
+and~\ref{app:other}.
+
+Let \(\omega\) be the vector that is \(1\) on rows, \(-1\) on columns, and zero on oblique lines, and let
+\(p\) be the continuous density at \(t=0\). Define
+\[
+ E(x,y)=\tfrac12\omega(x)\omega(y),\qquad
+ H(x,y)=p(e)\mathbf1_{\{\text{admissible crossing at }e\}}+E(x,y).
+\]
+The term with \(p\) is present only if \(x\) and \(y\) belong to different families and meet at a point
+\(e\) of the closed square, on opposite sheets when both are oblique. Let \(\mathcal H\) be the integral
+operator of kernel \(H\). We use two estimates proved in \cite[(42), (43) and App.~D.3]{c2}. The spectrum
+of \(I+\mathcal H\) is contained in \([c_0,C_0]\) with \(0<c_0<1<C_0\), and \(x\mapsto H(x,\cdot)\) is
+Lipschitz in \(L^1\) on each line interval or sheet.
+
+Set \(\mathcal L=(I+\mathcal H)^{-1}\) in \(L^2\). Define the following representative of the kernel of
+\(\mathcal L-I\),
+\begin{equation}\label{eq:inverse-kernel}
+ J(x,y)=-H(x,y)+\langle H(x,\cdot),\mathcal L H(\cdot,y)\rangle .
+\end{equation}
+Writing \(*\) for integration over the intermediate label, we have
+\[
+ J+H+H*J=0,\qquad J+H+J*H=0
+\]
+at every pair of points. Indeed, for fixed \(y\) the column of \(J\) represents \(-\mathcal L H(\cdot,y)\)
+in \(L^2\). Pairing it with the row at \(x\) gives the first identity at every point,
+by~\eqref{eq:inverse-kernel}, and symmetry gives the second. In particular, the value of \(J\) is fixed
+also on the diagonal \(x=y\), where the contractions will need it.
+
+We shall need these kernels to be piecewise smooth, in a sense that keeps track of their values on the
+faces. A \emph{piecewise \(C^{s,1}\) function} is given on a finite partition into rational polyhedra,
+which are relatively open and have all the possible dimensions, so that the faces of a polyhedron are also
+pieces of the partition. On each piece the function has bounded tangential derivatives up to order \(s\),
+those of order \(s\) are Lipschitz, and all of them extend to the closure. The limits from two adjacent
+pieces may be different, and on a face the function has its own value.
+
+\begin{lema}\label{lem:mesh-smooth}
+For every finite \(s\ge0\), the continuous profile factors at zero and the kernels \(H,J\) are piecewise
+\(C^{s,1}\). The partitions may depend on \(s\).
+\end{lema}
+
+\begin{proof}
+At \(t=0\) each of the four positive Lipschitz factors of the profile is the reciprocal of the integral,
+along its line, of the product of the other three, with one added to the denominator for an oblique line.
+We argue by induction on the regularity. Suppose these factors are piecewise \(C^{s-1,1}\), \(s\ge1\).
+Split each fiber at the cuts of the factors and order those cuts together with the ends. Their positions
+are affine rational in the line label on each resulting interval, since the transverse slopes have modulus
+one or two. On such an interval the \(s\)-th derivative of a fiber integral has endpoint terms using at
+most \(s-1\) one-sided derivatives. In the interior terms all factors are Lipschitz unless one carries a
+weak derivative of order \(s\). In that case use the argument of this factor as integration variable. Its
+weak derivative is then bounded and does not depend on the label of the line, the remaining factors vary
+at bounded speed, and the length of interval gained or lost is bounded by a constant times the change in
+the label. Thus this derivative of the integral has a Lipschitz representative. The rule follows also by
+smoothing on each closed piece with uniformly bounded derivatives of order \(s\) converging in \(L^1\) and
+uniform convergence of the lower derivatives. This completes the induction, since the denominators stay
+away from zero. An affine substitution gives the assertion for \(H\).
+
+For \(J\) we first consider products. Let \(H^{[l]}\) be the kernel of the \(l\)-th power of
+\(\mathcal H\), defined at every point by the sections of \(H\), with \(H^{[1]}=H\). These products have
+the same regularity. At each integration we order the affine ends, including ties, and integrate the
+appropriate restriction. On an interval \((l,u)\) the change \(v=l+(u-l)w\), \(0<w<1\), retains the factor
+\(u-l\). Consequently no derivative bound requires a positive lower bound on the interval length. The
+argument also applies on a face of the partition on which the whole interval of integration lies in a cut.
+
+For \(a\ge s+2\), the finite geometric identity inside the pairing in \eqref{eq:inverse-kernel} gives
+\begin{equation}\label{eq:inverse-powers}
+ J(x,y)=\sum_{l=1}^{2a-1}(-1)^l H^{[l]}(x,y)
+  +\langle H^{[a]}(x,\cdot),\mathcal L H^{[a]}(\cdot,y)\rangle .
+\end{equation}
+Indeed the remaining power \(\mathcal H^{2a-2}\mathcal L\) splits equally between the two sections by
+symmetry and commutation. The identity holds at every pair \(x,y\).
+
+To control the last term, note that \(\mathcal H\) maps the \(L^2\) unit ball to uniformly bounded
+functions, and that \(\mathcal H^2\) maps it to a Lipschitz ball by the \(L^1\) row estimate. Each
+additional application gains one derivative on refined pieces. In an integral of \(H(x,v)g(v)\) between
+affine ends, differentiating \(j\) times in \(x\) uses only \(\partial_x^j H\) inside and at most \(j-1\)
+derivatives of \(g\) at the ends. Ordering the cuts of both factors gives a fixed refinement with the
+required bounds. Hence \(\mathcal H^a\) maps the unit ball to a bounded piecewise \(C^{s,1}\) set. On each
+piece the same bounds hold in \(L^2\) norm for the row sections of \(H^{[a]}\). In fact, the value at
+\(x\) of each derivative of the image is a bounded linear functional of the input in \(L^2\). Taking the
+supremum of the Taylor remainders over the unit ball, we see that the function that represents this
+functional is the corresponding derivative, in norm, of the section. The Lipschitz estimate at order \(s\)
+follows by the same supremum. Symmetry gives the column bounds, and the final pairing in
+\eqref{eq:inverse-powers} has the claimed regularity on rectangles. If one of the two points is fixed on a
+lower-dimensional piece, we use its actual section.
+\end{proof}

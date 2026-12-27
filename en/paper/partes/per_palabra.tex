@@ -1,0 +1,111 @@
+\subsection{The second error of a frozen word}
+
+We now apply the lemma to a word with frozen weights, that is, to one of the products of crossings and
+projectors that appear in the proof of Proposition~\ref{prop:movement}, after the substitutions made
+there. Its real solution space \(V\subset \mathbb R^a\) has dimension \(d\) and lattice
+\(\Lambda=V\cap\mathbb Z^a\). After the substitutions, each coordinate is the row or the column of a cell,
+or a free axial label. The equations are preserved when all the row coordinates are translated by the same
+integer, and also when all the column coordinates are. In particular \(\mathbf1\in\Lambda\). Give the
+lattice covolume one. Apart from its scalar factor with sign, the normalized sum is
+\[
+ W_n(f)=n^{-d}
+ \sum_{\substack{z\in\Lambda\\(z+\mathbf1/2)/n\in(0,1)^a}}
+                  f((z+\mathbf1/2)/n).
+\]
+The indicators of the crossings are contained in the condition that all the cells lie in the board. The
+weight \(f\) is continuous and piecewise \(C^{1,1}\) up to the closed pieces. Its only possible interior
+walls are \(x_i-x_j=0\) and \(x_i+x_j=1\) for row \(i\) and column \(j\). Indeed, the value of \(A_1\) on
+an oblique line is read at one of its cells, and its only possible cut is at the center of the family. The
+factors on the axes are regular up to the ends. These properties hold because the weights are finite
+products of samples of the profile. The kernel of the inverse can have jumps, and this is why we work with
+words.
+
+If there are no variables, the sum is a single evaluation. Otherwise write
+\[
+ x=y+t\mathbf1,\qquad y_1=0,\qquad
+ \Lambda_0=\Lambda\cap\{y_1=0\}.
+\]
+The splitting \(\Lambda=\Lambda_0\oplus\mathbb Z\mathbf1\) gives \(dx_\Lambda=dy\,dt\) with \(dy\) of
+covolume one on the base. Let
+\[
+ a(y)=-\min_i y_i,\qquad b(y)=1-\max_i y_i,\qquad
+ G(y)=\int_{a(y)}^{b(y)} f(y+t\mathbf1)\,dt
+\]
+for \(a(y)<b(y)\), and set \(G(y)=0\) otherwise. The support is compact since \(y_1=0\) and \(\max
+y_i-\min y_i\le1\) there. The base is divided into finitely many rational regions by the order of the ends
+and of the transverse cuts \(v=(1-y_i-y_j)/2\), and by the parallel walls \(y_i-y_j=0\). On each region
+\(G\) is an integral of \(C^{1,1}\) functions between affine limits, and by Leibniz's rule it is
+\(C^{1,1}\) up to the closure. The integral is continuous even at a vanishing interval. Thus
+Lemma~\ref{lem:wall} applies to \(G\) in an integer basis of \(\Lambda_0\).
+
+In geometric terms, the base point \(y\) fixes the shape of a configuration of cells, and \(t\) is its
+position along the main diagonal. The positions at which the configuration fits in the board form the
+fiber over \(y\), an interval of length \(\max(0,1-(\max_iy_i-\min_iy_i))\). A cut that moves inside the
+fiber does not produce a jump of the gradient of \(G\), because the two adjacent integrals contribute
+opposite terms at the cut. When the difference between the largest and the smallest coordinate reaches
+one, however, the fiber shrinks to a point and disappears. We say that it \emph{collapses}. The integral
+over it tends to zero, but its derivative need not. Figure~\ref{fig:fiber} shows this in one variable.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+ \begin{scope}[x=1cm,y=1cm]
+ \node[anchor=west] at (0,3.02) {Interval of translations \(t\)};
+ \foreach \j/\u/\v in {2.35/0/4.4,1.46/{1/6}/2.2,.57/{1/3}/0}{
+   \draw[black!30] (0,\j)--(4.4,\j);
+   \draw[btinta,line width=1.7pt] (0,\j)--(\v,\j);
+   \fill[btinta] (0,\j) circle (1.8pt) (\v,\j) circle (1.8pt);
+   \node[anchor=east] at (-.12,\j) {\(u=\u\)};
+ }
+ \node[below] at (0,.38){\(0\)};
+ \node[below] at (2.2,.38){\(1/2\)};
+ \node[below] at (4.4,.38){\(1\)};
+ \end{scope}
+ \begin{scope}[xshift=6.6cm]
+ \node[anchor=west] at (0,3.02) {Fiber length as \(u\) varies};
+ \draw[->] (0,.52)--(5.35,.52) node[right] {\(u\)};
+ \draw[->] (0,.52)--(0,2.72);
+ \draw[btinta,line width=1.2pt] (0,2.42)--(3.6,.52)--(5.08,.52);
+ \draw[black!55,densely dashed] (3.6,.52)--(3.6,2.52);
+ \node[above right] at (1.48,1.79){\(1-3u\)};
+ \node[left] at (0,2.42){\(1\)};
+ \node[below] at (0,.45){\(0\)};
+ \node[below] at (3.6,.45){\(1/3\)};
+ \fill[btinta] (3.6,.52) circle (2.1pt);
+ \end{scope}
+\end{tikzpicture}
+\caption{A configuration of width \(3u\) can be translated by any \(t\) with \(0\le t\le 1-3u\). At
+\(u=1/3\) this interval reduces to a point, and the slope of its length jumps from \(-3\) to zero. The
+grid \(u=k/n\) of the base contains the point \(1/3\) exactly when \(3\mid n\). The collapsed fiber itself
+contains no center of a cell.}
+\label{fig:fiber}
+\end{figure}
+
+A fiber collapses where \(y_i-y_j=1\), if \(y_i\) is the maximum of the coordinates and \(y_j\) the
+minimum. The residue class of \(n\) enters through the greatest common divisor of the values that this
+difference takes on the lattice, which we call its \emph{content}. Define the content, the corresponding
+primitive form, and the integral of the weight over the face by
+\begin{equation}\label{eq:content}
+ \begin{split}
+ g_P&=\gcd\{z_i-z_j:z\in\Lambda_0\},\qquad
+ \nu\cdot y=(y_i-y_j)/g_P,\\
+ J_P&=\int_{P\ {\rm active}} f(y+a(y)\mathbf1)\,d\lambda_P,
+ \qquad P=\{y:\nu\cdot y=1/g_P\}.
+ \end{split}
+\end{equation}
+Here \(g_P>0\). The same value is obtained if \(\Lambda\) is used instead of \(\Lambda_0\), since a common
+translation does not change the differences. The active part of \(P\) is the set of its points at which
+\(y_i\) is the maximum and \(y_j\) the minimum of the coordinates. If several pairs \(i,j\) give the same
+hyperplane, it is counted once, and its active part is the union of the corresponding sets.
+
+\begin{proposicion}[Collapse of a fiber]\label{prop:collapse}
+For each fixed word as above there is a constant \(C_{\rm reg}\), independent of the residue class of
+\(n\), such that
+\begin{equation}\label{eq:collapse}
+ n^2\left(W_n(f)-\int_{V\cap[0,1]^a} f\,dx_\Lambda\right)
+ = C_{\rm reg}
+   -\frac12\sum_{P\ {\rm collapse}}g_P\,
+        \widetilde B_2(n/g_P)J_P+o(1).
+\end{equation}
+The sum runs over the hyperplanes on which a fiber collapses, and for \(d=1\) it is empty.
+\end{proposicion}

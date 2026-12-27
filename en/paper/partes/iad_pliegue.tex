@@ -1,0 +1,74 @@
+\subsection{Folding the line equations}
+
+The products of kernels on \([0,1]\) are operator products with Lebesgue measure on that interval, and
+those of \(E,H_0,U,V\) use the measure on the lines of Appendix~\ref{app:paths}. A star denotes the
+transpose. Write \(\mathsf P(r,c)=p(r,c)\), and let \(\mathsf J\) have the constant kernel one. For
+\(x,y,t\in[0,1]\) put
+\begin{equation}\label{eq:ad-fold}
+\begin{aligned}
+ K(x,y)&=\mathbf1_{\{x+y\le1\}}\,
+ p\left(\frac{1+x+y}{2},\frac{1-x+y}{2}\right),\\
+ S(x,t)&=\mathbf1_{\{x\le t\}}p(t,t-x),\qquad
+ S^\rho(x,t)=S(x,1-t),\\
+ W_+&=S+S^\rho,\qquad W_{\rm o}=S-S^\rho .
+\end{aligned}
+\end{equation}
+The profile is evaluated only on the indicated supports, and at their boundaries we keep the interior
+values. By the reflections of the two axes and their interchange, the crossing of a line \(D\) and a line
+\(A\) is even in each of the two labels. In signed coordinates its value is \(K(|x|,|y|)/2\). When it acts
+on an even function, the two signs of the integrated label remove the factor \(1/2\), and on odd functions
+it vanishes.
+
+\paragraph{The alternating sector.} Define
+\[
+ A_\pm=I-(I\pm K)^{-1},\qquad
+ V_{\rm d}=(A_++A_-)/4,\qquad V_{\rm c}=(A_+-A_-)/4 .
+\]
+The two inverses exist. On fields on the oblique lines that are even in each label, the operator \(I+K_o\)
+of~\eqref{eq:pa-kernels} acts as \(I+K\) on the sum of the two families and as \(I-K\) on their
+difference. As we saw at the end of Appendix~\ref{app:paths}, the spectrum of \(I+K_o\) is contained in
+\([c_0,C_0]\), so the same is true for \(I+K\) and \(I-K\). Returning from the sum and the difference to
+the two families gives a factor \(1/2\), and returning to signed coordinates gives another. Thus
+\(V_{DD}=V_{AA}=V_{\rm d}\) and \(V_{DA}=V_{AD}=V_{\rm c}\) at the absolute values of the two arguments.
+The other blocks of \(V\) vanish.
+
+\paragraph{The mean sector.} Use the order \(R,C,D,A\) of the families. Let \(g_{\rm e}(x)=g(|x|)\) and
+\(g_{\rm o}(x)=\operatorname{sgn}(x)g(|x|)\). For a function \(f\) on an axis, even and odd refer to the
+reflection about \(1/2\). The following two systems act on a pair \((f,g)\). For \(\nu=+\) take \(f\)
+even, and lift the pair to \((f,f,g_{\rm e},g_{\rm e})\). For \(\nu={\rm o}\) take \(f\) odd, and use
+either of the two lifts
+\[
+ (f,0,g_{\rm o}/2,g_{\rm o}/2),\qquad
+ (0,f,-g_{\rm o}/2,g_{\rm o}/2).
+\]
+The factors \(1/2\) make the two off-diagonal blocks of the second system equal, up to transposition. With
+\[
+ \begin{aligned}
+ (h_+,\mathsf P_+,\mathsf K_+,\mathsf A_+)&=(2,\mathsf P,K,A_+),\\
+ (h_{\rm o},\mathsf P_{\rm o},\mathsf K_{\rm o},\mathsf A_{\rm o})
+     &=(1,0,0,0),
+ \end{aligned}
+\]
+the restriction of \(I+H_0\) to each lift is
+\begin{equation}\label{eq:ad-system}
+ \mathsf G_\nu=
+ \begin{pmatrix}
+   I+\mathsf P_\nu & h_\nu W_\nu^*\\
+   W_\nu & I+\mathsf K_\nu
+ \end{pmatrix}.
+\end{equation}
+Here \(\mathsf K_\nu\) is a block on \([0,1]\), and \(\mathsf K_{\rm o}=0\) must not be confused with the
+kernel \(K_o\) of~\eqref{eq:pa-kernels}. To verify the lower left entry, fix \(D=x>0\). The row
+contributes \(\int_x^1 p(t,t-x)f(t)\,dt\), and the column contributes the same integral with \(f(1-t)\),
+as one sees by reflecting and interchanging the coordinates. For \(A=x\) the column has the same sign as
+the row. In the opposite direction, the sum over the two signs of the oblique label gives the upper right
+entry. For unit inputs, the ratio of the squared norms of the oblique and axial parts of a lift is
+\(h_\nu\), in agreement with the factor in that entry.
+
+Two further subspaces are invariant. On \((f,-f,0,0)\) with \(f\) even the operator is
+\(I+\mathsf J-\mathsf P\), where \(\mathsf J\) comes from the projector \(E\) inside \(H_0\), and on
+\((0,0,g_{\rm e},-g_{\rm e})\) it is \(I-K\). Together with the three lifts above, these subspaces span
+all the fields on the lines. The inverses on them exist because the spectrum of \(I+H_0\) is contained in
+\([c_0,C_0]\). When an operator defined for even or for odd functions acts on the whole unit interval, we
+extend it by the identity on the functions of the opposite parity. The kernels above are already written
+in this way.

@@ -1,0 +1,69 @@
+\subsection{Kernels for paths and contacts}
+
+We now sum over the intermediate labels of the paths. To treat the conditions on the parity, we separate
+the mean of a function over the two sheets of an oblique family from the part that changes sign with the
+sheet. For the mean we use one copy of each line interval with Lebesgue measure, \([0,1]\) on each axis
+and \([-1,1]\) on each oblique family. Write \(H_0=M_0+E\), where \(E_{ij}(x,y)=\omega_i\omega_j/2\) and
+\((\omega_R,\omega_C,\omega_D,\omega_A)=(1,-1,0,0)\). The kernel \(M_0\) vanishes on equal families and
+for lines that do not meet in the board. At an admissible crossing it is the value of \(p\) at that cell,
+multiplied by \(1/2\) if both lines are oblique. In the latter case the cell is \(((1+D+A)/2,(1-D+A)/2)\).
+Let \(K_o\) be the restriction of \(H_0\) to pairs of oblique lines. Set
+\begin{equation}\label{eq:pa-kernels}
+ \begin{aligned}
+ U&=E+zH_0-z^2H_0(I+zH_0)^{-1}H_0,\\
+ V&=zK_o-z^2K_o(I+zK_o)^{-1}K_o ,
+ \end{aligned}
+\end{equation}
+and extend \(V\) by zero to the axes. As in~\eqref{eq:inverse-kernel}, each indirect term pairs a row
+section of the first factor with a column section of the last one through the inverse, so both kernels are
+defined at every pair of labels. The direct terms are evaluated on the closed board. In particular, a
+crossing that is forced to lie on the boundary has its full weight. We write
+\(U_{ij}(X,Y)=U_{ij}(X_i,Y_j)\), and similarly for \(V\).
+
+\paragraph{Origin of the two kernels.} The indicator of a crossing of two oblique lines is
+\((1+\sigma_D\sigma_A)/2\), where \(\sigma\) denotes the signs of the original integer labels. Expand
+these indicators along a path and average over the signs of the intermediate labels. A sign that is
+selected at a free label must be selected a second time, since otherwise the average vanishes. On a path
+without contacts only two selections survive: the empty one and, if all its crossings are between oblique
+lines, the complete one. For fixed signs at the roots the sum over all the paths from the port \(i\) of
+\(X\) to the port \(j\) of \(Y\) is therefore \(U_{ij}+\chi_X\chi_Y V_{ij}\). When the two roots coincide,
+the two halves of a direct crossing of two oblique lines add up to its full weight.
+
+Two paths can impose the same condition. Since
+\[
+ \left(\frac{1+\sigma_D\sigma_A}{2}\right)^2
+       =\frac{1+\sigma_D\sigma_A}{2},
+\]
+two tests of the same crossing count as a single restriction. For two paths between the same roots, put
+\(\epsilon=\chi_X\chi_Y\) and distinguish their kernels by a subscript. The projection
+\[
+ \frac12\sum_{\epsilon=\pm1}
+ \epsilon(U_1+\epsilon V_1)(U_2+\epsilon V_2)
+             = U_1V_2+V_1U_2
+\]
+uses the \emph{same} \(\epsilon\) in both factors. If each factor were averaged on its own, the mixed
+products that are needed in~\eqref{eq:pa-roots} would be lost.
+
+\paragraph{Contacts.} For \(i,j,\alpha\) in \(\mathcal O\), put
+\begin{equation}\label{eq:pa-contact}
+ \begin{aligned}
+ G_i^e(x,t)&=\sum_\alpha V_{i\alpha}(x,P_e(t)_\alpha),\\
+ F_i^e(x,t)&=\delta(x-P_e(t)_i)-G_i^e(x,t),\\
+ T(X,Y)&=\sum_{i,j} V_{ij}(X,Y),\\
+ g_j(c)&=G_j^1(P_0(c)_j,c),\qquad
+ T_c=T(P_0(c),P_1(c))=g_D(c)+g_A(c).
+ \end{aligned}
+\end{equation}
+Consider a contact at \(P_e(t)\), followed by a sequence of crossings of two oblique lines, possibly
+empty, that ends on the line of family \(i\) and label \(x\). We call this sequence the
+\emph{continuation} of the contact. Once the sign of the oblique line of the contact has been transmitted
+to that end, the contact and its continuation contribute \(z w(t)F_i^e(x,t)\). The delta corresponds to
+the empty continuation, which preserves the label. If the continuation has \(k>0\) crossings, there are
+\(k\) new oblique labels, one of which is fixed by the contact with unit Jacobian. The average over their
+signs gives \(2^{-k}\), and the sign of the \(k+1\) steps is \((-1)^k\), which explains the minus sign in
+\(F_i^e\). The signs of the root and of the column still have to be averaged.
+
+Unless limits are displayed, axial variables are integrated over \([0,1]\) and cells over the unit square.
+A delta stands for a substitution with the Jacobian that is stated. If several identities between the two
+sites occur together, they are first imposed on the integer lattice, as explained after
+Proposition~\ref{prop:two-sites}.

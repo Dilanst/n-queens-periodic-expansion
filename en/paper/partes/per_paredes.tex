@@ -1,0 +1,93 @@
+\subsection{A quadrature rule for the walls}
+
+We turn to the second effect, the difference between a sum with fixed weights and the corresponding
+integral. The weights are continuous, but their gradients jump across certain hyperplanes, which we call
+\emph{walls}. The next lemma shows that at order \(h^2\) each wall contributes the integral of its jump
+multiplied by a periodic function of \(n\). For smooth functions on polytopes, expansions of this type are
+given in~\cite{gs,tate}. We work in coordinates with respect to an integer basis of the lattice, so that
+the ambient measure is ordinary Lebesgue measure. Put
+\[
+ \widetilde B_2(x)=\{x\}^2-\{x\}+1/6,
+\]
+which is the periodic Bernoulli polynomial of degree two.
+
+\begin{lema}[Wall contributions]\label{lem:wall}
+Let \(G\) be continuous with compact support in \(\mathbb R^l\) and \(C^{1,1}\) up to the closure of each
+piece cut out by a finite arrangement of rational hyperplanes. Merge identical planes. For each wall
+\(P=\{x:\nu\cdot x=c\}\) with primitive integer normal \(\nu\), write
+\[
+ \nabla G_+-\nabla G_-=j_P\nu,\qquad d\lambda_P=dS/\|\nu\|_2 ,
+\]
+where the signs refer to \(\nu\cdot x-c\). The jump of the gradient is normal to the wall because \(G\) is
+continuous, and \(j_P=0\) wherever the gradient is continuous. Then
+\begin{equation}\label{eq:wall}
+ n^2\left(h^l\sum_{k\in\mathbb Z^l} G(kh)-\int_{\mathbb R^l}G(x)\,dx\right)
+ =-\frac12\sum_P\widetilde B_2(nc)\int_P j_P\,d\lambda_P+o(1).
+\end{equation}
+In dimension zero the sum and the integral coincide.
+\end{lema}
+
+\begin{proof}
+We change the sum into an integral one coordinate at a time. Let \(Q_i\) denote the sum over \(x_i=kh\)
+with weight \(h\), and let \(I_i\) denote the integral in that coordinate. The difference of the two
+products telescopes as \(\sum_i I_{<i}(Q_i-I_i)Q_{>i}\). Write \(u\) for the coordinates other than
+\(x_i\), and \(u_n\) for the vector obtained from \(u\) by rounding the coordinates after the \(i\)-th to
+the nearest mesh points. Applying \(I_{<i}Q_{>i}\) is the same as integrating in \(u\) with these rounded
+arguments. In the coordinate \(x_i\) the sample points are now \(kh\), which are the centers of cells
+translated by half a step. A jump \(J\) of the derivative in the increasing direction at \(x_i=v\)
+therefore contributes
+\[
+ -\tfrac12 J\operatorname{dist}(nv,\mathbb Z+1/2)^2
+\]
+after multiplication by \(n^2\), as in the calculation that leads to~\eqref{eq:fiber-midpoint}.
+
+The regular part tends to \(-\int\partial^2_{ii,{\rm reg}}G/24\). This has to be justified, because the
+line along which we integrate changes with \(u_n\). To every point of a cell in \(x_i\) assign the
+difference between the value at the center and the average on the cell, at the same \(u_n\), multiplied by
+\(n^2\). Subtract the corresponding differences of the ramps inside the cell. The result is uniformly
+bounded, since removing the jumps leaves a first derivative with uniformly bounded Lipschitz constant. On
+lines contained in a wall we use the restriction of \(G\) to the wall, which satisfies the same bounds.
+Everything is supported on a fixed compact set. Almost every point lies in the interior of a piece where
+the Lipschitz gradient is differentiable. Its second-order Taylor approximation has error \(o(h^2)\)
+throughout the displaced cell. The common shift in \(u\) cancels the terms independent of \(x_i\) and the
+mixed terms integrate exactly. This leaves \(-\partial^2_{ii}G/24\) in the limit. Dominated convergence
+proves the assertion. In this way the second derivative, which is defined only almost everywhere, is never
+evaluated at given points.
+
+Lines contained in a wall or meeting the intersection of two distinct walls project to a finite union of
+proper affine subspaces in \(u\). In a fixed compact set, the points \(u\) for which \(u_n\) belongs to
+that union lie in strips of width \(O(h)\), so their volume is \(O(h)\). Each section has a bounded number
+of bounded jumps, so the contribution of these lines to the jump terms is negligible. For any other
+section and \(\nu_i\ne0\), put
+\[
+ v(u)=\frac{c-\sum_{j\ne i}\nu_j u_j}{\nu_i},\qquad
+ J(u)=|\nu_i|\,j_P(x_i=v(u),u).
+\]
+The absolute value accounts for the reversal of the sides when \(\nu_i<0\). Replacing \(J(u_n)\) by
+\(J(u)\) costs \(o(1)\) in the integral by bounded piecewise continuity. In the argument of
+\(\operatorname{dist}\), however, \(v(u_n)\) cannot be replaced by \(v(u)\), since it is multiplied by
+\(n\). Along a fixed line, compact support implies that the integral of the regular second derivative is
+minus the sum of the jumps. Since \(\operatorname{dist}(t,\mathbb Z+1/2)^2=\widetilde B_2(t)+1/12\), the
+constant in the ramp terms cancels the regular integral. The contribution of coordinate \(i\) becomes
+\begin{equation}\label{eq:wall-sections}
+ -\frac12\sum_{P:\nu_i\ne0}\int J(u)\widetilde B_2(nv(u_n))\,du+o(1).
+\end{equation}
+
+It remains to average the phases. If \(\nu_j\ne0\) for some \(j<i\), the coordinate \(x_j\) is integrated
+without rounding. Since \(\widetilde B_2\) has mean zero, its integral over an interval tends to zero,
+uniformly in the other phases. Approximate \(J\) in \(L^1\) by linear combinations of box indicators to
+obtain the same conclusion in \eqref{eq:wall-sections}. Thus only the first \(i\) with \(\nu_i\ne0\)
+contributes for this wall.
+
+Put \(m=|\nu_i|\). In the limit, the indices \(k_j\) of the rounded coordinates after the \(i\)-th take
+all the residue vectors modulo \(m\) in equal proportions, again by approximation by boxes. Since \(\nu\)
+is primitive, \(\sum_{j>i}\nu_j k_j\) is then uniformly distributed modulo \(m\). If there are no such
+coordinates, \(m=1\). By the multiplication formula for Bernoulli polynomials~\cite[\S24.4(v)]{dlmf},
+\[
+ m^{-1}\sum_{q=0}^{m-1}\widetilde B_2((x-q)/m)
+      =m^{-2}\widetilde B_2(x).
+\]
+Since \(\widetilde B_2\) is even, the sign of \(\nu_i\) does not matter. We can therefore replace the
+periodic factor in the integral by \(m^{-2}\widetilde B_2(nc)\) with error \(o(1)\). Finally
+\(du=m\,d\lambda_P\) and \(J=m j_P\). Their product cancels \(m^{-2}\), proving \eqref{eq:wall}.
+\end{proof}

@@ -1,0 +1,104 @@
+\subsection{Two contacts at a common intermediate column}
+
+Finally, the two contacts can be the two consecutive crossings that share an intermediate column, on a
+path from \(X_i\) to \(Y_j\) with \(i,j\in\mathcal O\). The sign of the common column occurs twice and
+cancels. The contacts transmit \(\chi_X\chi_Y\) through their oblique continuations, and both rows depend
+on the free column. If the continuations have \(k\) and \(l\) crossings, the path has the sign
+\((-1)^{k+l+3}\), so its factor is \(-z^2 L_{ij}(X_i,Y_j)\), where
+\begin{equation}\label{eq:pa-column}
+ \begin{aligned}
+ L_{ij}(x,y)&=\int_0^1 w(t)^2 F_i^0(x,t)F_j^1(y,t)\,dt,\\
+ L_j(x,y)&=L_{Dj}(x,y).
+ \end{aligned}
+\end{equation}
+The only oblique lines still available are \(\bar i\) at \(X\) and \(\bar j\) at \(Y\). They must be
+joined to each other, by a path that transmits the parity or by an identity, and then the last pair is
+axial. The only other possibility is that both remaining pairs are axial identities, which by themselves
+merge the roots. Indeed, a path between an axis and an oblique line does not transmit the sign, and it
+leaves the other path with at least one axial end. With \(\delta_a=\delta(X_a-Y_a)\), we therefore put
+\begin{equation}\label{eq:pa-project}
+ \begin{aligned}
+ \mathcal A(X,Y)&=\sum_{a,b\in\{R,C\}}U_{ab}(X,Y),\\
+ \mathcal P_{ij}(X,Y)&=(\mathcal A-\delta_R-\delta_C)
+ \bigl(V_{\bar i\bar j}(X,Y)-\mathbf1_{\{i=j\}}\delta_{\bar i}\bigr)
+                +\delta_R\delta_C .
+ \end{aligned}
+\end{equation}
+By reflection of the columns we can take \(i=D\), which cancels the remaining divisor two. The negative
+sign of the path cancels that of the outer factor. The last contribution is
+\begin{equation}\label{eq:pa-shared}
+ B_{\rm C}=z^2\sum_{j\in\mathcal O}
+    \int p(X)p(Y)\mathcal P_{Dj}(X,Y)L_j(X_D,Y_j)\,dX\,dY .
+\end{equation}
+
+\paragraph{The integrals without deltas.} Put \(x=r-c,\ y=Y_j,\ v(t)=w(t)^2,\ g(t)=G_D^0(x,t)\) and
+\(k_j(t)=G_j^1(y,t)\). The two deltas in~\eqref{eq:pa-column} fix the column at \(-x\) and at \(t_y\),
+respectively. For \(j=D\) set \(t_y=1-y,\ h_j(x)=1+x\), and for \(j=A\) set \(t_y=y,\ h_j(x)=-x\). Both
+derivatives with respect to the column have modulus one. Then
+\begin{equation}\label{eq:pa-regular}
+ \begin{aligned}
+ S_j(x,y)&=\int_0^1 v(t)g(t)k_j(t)\,dt\\
+ &\quad-\mathbf1_{\{x<0\}}v(-x)k_j(-x)
+       -\mathbf1_{\{y>0\}}v(t_y)g(t_y),\\
+ L_j(x,y)&=S_j(x,y)+\mathbf1_{\{x<0\}}v(-x)\delta(y-h_j(x)).
+ \end{aligned}
+\end{equation}
+Whether the inequalities are strict only affects sets of measure zero. Use the abbreviations
+\[
+ \begin{aligned}
+ a&=\mathcal A(X,Y),& b_j&=V_{A\bar j}(X,Y),\\
+ W_j&=p(X)p(Y)S_j(x,y),& W_*&=p(X)p(Y)v(c-r).
+ \end{aligned}
+\]
+Each row of Tables~\ref{tab:parte-S} and~\ref{tab:doble-delta} stands for the integral of its last entry
+over the free variables. These run over the unit intervals, with the restrictions stated below. Then
+\(B_{\rm C}\) is \(z^2\) times the sum of all these integrals, over all the values of \(j\) that are
+listed.
+
+In the fourth row of Table~\ref{tab:parte-S}, \(s\) is restricted to \([\max(0,r+c-1),\min(1,r+c)]\). The
+factor in the last row is the number of pairs of identities that merge the roots.
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+\(j\)& Free variables & Substitution & Integrand\\
+\midrule
+both & \(r,c,s,d\) & none & \(W_j a b_j\)\\
+both & \(r,c,d\) & \(s=r\) & \(-W_j b_j\)\\
+both & \(r,c,s\) & \(d=c\) & \(-W_j b_j\)\\
+\(D\)& \(r,c,s\) & \(d=r+c-s\) & \(-W_D a\)\\
+both & \(r,c\) & \(Y=X\) & \((1+2\mathbf1_{\{j=D\}})W_j\)\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:parte-S}\par\nobreak\smallskip\nobreak
+\textbf{Table \thetable.} Integrals for the part \(S_j\) of~\eqref{eq:pa-regular}.
+\end{center}
+The first row can also be integrated in the four oblique labels, each written as \(2u-1\) with
+\(u\in[0,1]\). The domain is then \(|X_D|+|X_A|\le1\), \(|Y_D|+|Y_A|\le1\), and the Jacobian is
+\(2^4/2^2=4\).
+
+For the double delta write \(h_*=h_j(r-c)\). In the first two rows of Table~\ref{tab:doble-delta} the free
+variables satisfy \(0\le r\le c\le1\) and \(h_*\le s\le1\).
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+\(j\)& Free variables and bounds & Substitution & Integrand\\
+\midrule
+\(D\)& \(r,c,s\) & \(d=s-h_*\) & \(W_* a b_D\)\\
+\(A\)& \(r,c,s\) & \(d=1+h_*-s\) & \(W_* a b_A\)\\
+\(D\)& \(r\le1/2\le c\) & \(s=r+1/2,\ d=c-1/2\) & \(-W_* a/2\)\\
+\(A\)& \(r\le c\le\min(2r,1)\) & \(s=r,\ d=1+c-2r\) & \(-W_* b_A\)\\
+\(A\)& \(r\le c\) & \(s=1-r,\ d=c\) & \(-W_* b_A\)\\
+\(A\)& \(1/2\le c\) & \(r=s=1/2,\ d=c\) & \(W_*/2\)\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:doble-delta}\par\nobreak\smallskip\nobreak
+\textbf{Table \thetable.} Integrals for the double delta in~\eqref{eq:pa-regular}.
+\end{center}
+For \(j=D\) the delta imposes \(s-d=1+r-c\). With \(s=r\) it would give \(d=c-1\), and with \(d=c\) it
+would give \(s=1+r\), and both sections have measure zero. Together with the identity \(s+d=r+c\) it forms
+a system whose determinant has modulus two, which gives the factor \(1/2\) in the third row. The equality
+\(X=Y\) is impossible. For \(j=A\) the delta imposes \(s+d=1+c-r\). With one axial identity the remaining
+equation has unit derivative. With both identities it becomes \(2r=1\), which gives the factor \(1/2\) in
+the last row.

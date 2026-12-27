@@ -1,0 +1,52 @@
+\subsection{What the parity test detects}
+
+The faces of content two produce the term \(B_2(-1)^n\). They are more numerous than those of content
+three, and their contributions do not all have the same sign. In this subsection we explain how they can
+be recognized and why their total is not determined by a simple positivity argument. For a difference of
+two forms that is not identically zero, the average
+\[
+ \Pi_{ij}=\frac1{|\Lambda/2\Lambda|}
+       \sum_{v\in\Lambda/2\Lambda}(-1)^{v_i-v_j}
+\]
+equals one when the content is two and zero when it is odd. Indeed, by Proposition~\ref{prop:contents} two
+is the only possible even content, and when the content is odd, translation by a vector with odd
+difference pairs opposite signs. The test refers to the whole lattice, before the limits of the board are
+imposed. It can be carried out with residues only. The parity of \((D+A)/2\) is read from the labels
+modulo four, with \(D\equiv A\bmod2\). Two roots on a common line are described by their integer step, and
+a configuration of four roots by its two translations and its step. In these parameters the only other
+conditions are the equalities of parities found above, so every compatible assignment of residues comes
+from a point of the integer lattice.
+
+Content two is not sufficient. The face must also be active on a set of positive measure. For example, for
+the roots \((r,c),(r,c+v)\), each of the pairs \(CD,DC\) and \(CA,AC\) gives the rows \(r\pm v\), where
+\(v\) is an arbitrary integer. In continuous coordinates, the points with \(r=v=1/2\) and \(0<c<1/2\) form
+an active face for each pair, and both contributions have degree two in \(z\). If the same difference is
+realized by several pairs of coordinates on the same hyperplane, it gives a single face, as
+in~\eqref{eq:collapse}.
+
+An active face of content two contributes \(-J_P/8\) to the coefficient of \((-1)^n\), before this number
+is multiplied by the factor of the word. A sum in two variables shows where the parity comes from. Let
+\(a=t\) and \(b=t+2u\) be two integer rows with \(0\le a\le b<n\). For fixed \(u\) there are \(n-2u\)
+possible translations \(t\). The sum over \(u\) is \(m(m+1)\) if \(n=2m\) and \((m+1)^2\) if \(n=2m+1\).
+Equivalently,
+\[
+ \frac1{n^2}\sum_{0\le 2u<n}(n-2u)
+ =\frac14+\frac1{2n}+\frac{1-(-1)^n}{8n^2}.
+\]
+The coefficient of \((-1)^n/n^2\) is \(-1/8\), in agreement with the general formula for a weight equal to
+one and one sign of the step. The term of order \(1/n\) depends on whether the case \(a=b\) is included,
+whereas the term with \((-1)^n\) comes from the other end of the interval, where \(2u=n\). Two different
+parities must be distinguished here. The condition at a crossing concerns the parity of the line indices
+on a fixed board, and the coefficient of \((-1)^n\) describes how the sum changes between boards of even
+and of odd size.
+
+The factors of the words can have either sign. For instance, take a single site \((r,c)\) with four ports,
+which are paired with each other by two field edges. Its cost is \(2-1=1\). For the field edge that joins
+the ports on \(C\) and \(D\), take the term \(-z^2\mathcal H_n^2\) with two crossings through a free sum
+diagonal \(A^*=r+c+2s\). Their cells are \((r+2s,c),(r+s,c+s)\), and they give a face of content two at
+\(r=0,\ s=1/2,\ 0<c<1/2\) in continuous units. For the field edge that joins \(R\) and \(A\) there are two
+possibilities. The direct crossing at the site itself gives a word with negative factor. Two crossings
+through a free column \(w\) add the cells \((r,w),(r+c-w,w)\). The same face is then active for \(0<w<c\),
+and the factor of the word is positive. The integral over the face is positive in both cases, so the two
+words contribute to \(B_2\) with opposite signs. Positivity of the weights alone therefore does not
+determine the sign of \(B_2\).

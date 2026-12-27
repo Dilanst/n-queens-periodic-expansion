@@ -1,0 +1,64 @@
+\subsection{Notation for the expansion}\label{sec:notacion}
+Table~\ref{tab:notacion} collects the symbols used throughout. We say \emph{square} for a position of the
+board. When the board is regarded as a mesh of side \(h=1/n\), we call the same position a \emph{cell},
+and its coordinates are those of its center. Rows and columns, denoted by \(R\) and \(C\), are called
+\emph{axial} lines. The diagonals on which the difference or the sum of the coordinates is constant,
+denoted by \(D\) and \(A\), are called \emph{oblique} lines.
+
+{\small
+\begin{longtable}{@{}L{.25\linewidth}L{.68\linewidth}@{}}
+\toprule Symbol & Meaning\\ \midrule
+\endhead
+\(\ell_n,\ R_Q(n),\ \cerr\) & Logarithm of the predictor, signed error, and limit of \(nR_Q(n)\).\\*
+\(c_s(n)\) & Coefficient of \(n^{-s}\), a periodic function of \(n\).\\*
+\(\mathcal B_j,\ \bar T_{j+1}(n),\ \bar\tau_{j+1}\) & Contraction sum~\eqref{eq:marked} of cost \(j\),
+normalized sum \(n^j\mathcal B_j(G_n)\), and limit of the normalized
+sum.\\
+\(d_{j-1}(n),\ d_{j-1}\) & Contribution, at order \(n^{-j}\), of the passage between the two stationary
+points, and its limit;
+see~\eqref{eq:comp}.\\
+\(u_j(n),\ \mathcal A_{j,a}(n)\) & The sum \(d_{j-1}(n)+\bar T_{j+1}(n)\) and its coefficient of \(h^a\).\\
+\(p(t),\ z(t)\) & Profile joining the two stationary points, and its line potentials. Without argument,
+\(p=p(0)\).\\
+\(H,\ \mathcal L,\ J(x,y)\) & Crossing kernel, inverse \((I+\mathcal H)^{-1}\), and the representative of
+the kernel of \(\mathcal L-I\).\\
+\(\mathcal U_n,\ u_1^{\rm fr}(n)\) & The functional~\eqref{eq:motion-functional} of three inputs, and its
+value at sampled continuum inputs.\\
+\(g_P,\ J_P\) & Content and trace integral~\eqref{eq:content} of a collapse face.\\
+\(J_R,J_D;\ J_{\rm ax},J_{\rm ob}\) & Face integrals of content three~\eqref{eq:JR-JD} and of the direct
+pairings of content two~\eqref{eq:Jax-Job}.\\
+\(K_3,B_2,b_3;\ B_0\) & Constants of \(c_3\), and the mesh contribution to \(K_3\).\\
+\(\mathfrak B_z(\Sigma)\) & Coefficient of \((-1)^n\) in the second mesh coefficient of a summand
+\(\Sigma\) of cost one.\\
+\(U,\ V\) & Kernels~\eqref{eq:pa-kernels} of a path of crossings: its mean, and the part that transmits the
+parity.\\
+\(\mathcal P_z,\mathcal K_z,\mathcal D_z,\mathcal A_z\) & Functionals~\eqref{eq:ot-face} that collect the
+faces of a single path.\\
+\(P_J,\ B_{\rm init}\) & Local potential of auxiliary order \(J\), and initial board.\\
+\(K,\ J\) & Order requested on the full board, and auxiliary order kept during the transfer.\\
+\(\widetilde B_2(x)\) & Periodic Bernoulli polynomial \(\{x\}^2-\{x\}+1/6\).\\
+\bottomrule
+\end{longtable}
+\addtocounter{table}{-1}
+\vspace{-\baselineskip}
+\begin{center}
+\refstepcounter{table}\label{tab:notacion}%
+\textbf{Table \thetable.} Symbols used in the proof.
+\end{center}
+}
+
+Two complex parameters appear in the proofs. The variable \(t\) moves the stationary array on a fixed
+mesh, and the predictor corresponds to \(t=h\). The scalar \(z\) of
+Appendices~\ref{sec:incidences}--\ref{app:other} multiplies the whole matrix \(\mathcal H_n\) inside the
+inverse, while the profile is kept fixed, and the complete inverse with the same weights corresponds to
+\(z=1\). This scalar must not be confused with the vector \(z(t)\) of line potentials.
+
+Some letters have relatives in the last four appendices. The kernel \(K_o\) of~\eqref{eq:pa-kernels} is
+the restriction of the crossing kernel to pairs of oblique lines, whereas the sans serif \(\mathsf K_\nu\)
+of~\eqref{eq:ad-system} are blocks on \([0,1]\), and \(\mathsf K_{\rm o}=0\). Similarly, \(\mathsf J\) is
+the operator with constant kernel one, \(J_\nu\) are blocks of an inverse, and \(J_0(r),J_1(r)\) are
+functions of a row, all of them different from the kernel \(J(x,y)\) of~\eqref{eq:inverse-kernel}. The
+function \(S(x,t)\) is a strip of the density~\eqref{eq:ad-fold}, \(S_j\) is the regular part of a
+kernel~\eqref{eq:pa-regular}, and \(\mathcal S\) is the number defined by~\eqref{eq:ad-remove}. Finally,
+\(e(t)\) and \(\ell(x)\) in~\eqref{eq:ad-means} are functions, whereas \(e\) also denotes one of the two
+boundary rows and \(\ell\) a family.

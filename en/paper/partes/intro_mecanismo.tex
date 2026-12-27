@@ -1,0 +1,61 @@
+
+\paragraph{How the residue class enters.} The mechanism can be seen in a sum in one variable. For a
+positive integer \(g\), put \(h=1/n\). Direct summation gives
+\begin{equation}\label{eq:example}
+ h\sum_{k=1}^{\lfloor n/g\rfloor}(1-gkh)
+ =\frac1{2g}-\frac h2+
+  \frac{gh^2}2\{n/g\}\bigl(1-\{n/g\}\bigr),
+\end{equation}
+where braces denote the fractional part. The coefficients of \(h^0\) and of \(h\) are the same for all
+\(n\), and for \(g>1\) that of \(h^2\) depends on the residue class of \(n\) modulo \(g\). This dependence
+comes from the end \(x=1/g\) of the interval of summation. The summand \(1-gx\) vanishes there, but its
+slope does not, and the sum records where this end lies between two consecutive lattice points. In the
+expansion of \(R_Q(n)\), sums of this type are multiplied by \(h\), so the first periodic term that they
+can produce has order \(h^3\).
+
+It remains to show that such a term survives in \(R_Q(n)\). This is the main difficulty of the paper,
+because the stationary point, the inverse matrix, and the region of summation all depend on \(n\), and the
+contributions of different terms might cancel. We shall see that the displacement of the stationary point
+contributes only a constant, and that all the contributions of period three have the same sign. The
+contributions of period two have both signs, and their sum is much smaller than its largest parts. To find
+its sign we isolate, in every term, the two cells that reach opposite sides of the board together. The sum
+then becomes a finite number of integrals of piecewise smooth kernels, which can be enclosed with rigorous
+error bounds. All the coefficients refer to the predictor \(Q_{\rm pred}(n)\). If another reference
+satisfies \(\ell'_n=\ell_n+a(n)n^{-3}+O(n^{-4})\) with \(a\) periodic, the third coefficient with respect
+to it is \(c_3(n)-a(n)\).
+
+\paragraph{Related expansions.} Asymptotic expansions with any number of terms are known for other
+counting problems, such as Eulerian orientations~\cite{imz} and regular graphs~\cite{depanafieu}. The sums
+over lattice points that we have to expand are governed by formulas of Euler--Maclaurin type. For smooth
+functions on polytopes, such formulas have been studied in~\cite{bv,ksw,gs,tate}. Our weights are only
+piecewise smooth, some of them take separate values on faces of lower dimension, and they depend on an
+inverse matrix. We therefore prove the versions that we need.
+
+\paragraph{What the proof relies on.} The proofs of Theorems~\ref{thm:periodic} and~\ref{thm:third} given
+here are not self-contained. They use the local potential, the stopping argument, the mesh estimates, and
+the stationary comparison of the companion paper~\cite{c2}. Through it they also use the results on the
+profile~\cite{pv,ef}, on the canonical maximizer~\cite{pc}, and on the stopping rule behind the constant
+term~\cite{tc}. Section~\ref{sec:importados} lists the statements used, with their hypotheses. The two
+theorems have also been verified in the proof assistant Lean~4, with \(K_3\) and \(B_2\) given by limits
+of finite sums, and there none of these statements is assumed. Section~\ref{sec:formal} describes what has
+been verified and what has not. The proof of the first correction in~\cite{c1} has two computer-assisted
+steps. Here that result is used only to identify \(c_1\) with the explicit formula given there. Two
+results of this paper have a computer-assisted proof of their own: the sign of the term of period two
+(Theorem~\ref{thm:sign}) and the value of \(b_3\) (Proposition~\ref{prop:b3}). The programs and the data
+that verify them are available with the paper (Section~\ref{sec:disponibilidad}), and
+Theorems~\ref{thm:periodic} and~\ref{thm:third} do not use them. No numerical estimate without a rigorous
+error bound enters a proof.
+
+\paragraph{Organization.} Section~\ref{sec:resultado} states the results. Section~\ref{sec:mapa} recalls
+the finite quantities, explains the strategy, and lists the results taken from earlier papers.
+Section~\ref{sec:sum} proves the expansion, assuming the transfer of Appendix~\ref{sec:transfer} and the
+mesh expansion of Appendices~\ref{sec:inverse} and~\ref{sec:mesh}. Section~\ref{sec:datos} contains
+checks, the numerical evidence, the status of each claim, and the scope of the formal verification. The
+next three appendices determine the form of the third coefficient. Appendix~\ref{sec:fibers} studies the
+motion of the profile and the end of a region of summation, Appendix~\ref{sec:incidences} finds the
+configurations that depend on the residue class, and Appendix~\ref{sec:third} extends the result from
+finite products to the inverse matrix. The last four appendices prove the sign of the term of period two.
+Appendices~\ref{app:paths} and~\ref{app:other} write it as a finite sum of integrals,
+Appendix~\ref{app:adjoint} reduces part of this sum to a single adjoint calculation, and
+Appendix~\ref{app:enclosure} encloses the result and the constant \(b_3\). Section~\ref{sec:discusion},
+which is placed after the appendices, lists what remains open and proposes directions for future work.

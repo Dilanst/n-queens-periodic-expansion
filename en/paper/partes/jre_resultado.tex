@@ -1,0 +1,81 @@
+
+\paragraph{The result.} The program \texttt{run.py} verifies the table of the input and the moments at the
+moving corner, builds the two executables, tests the inverses, integrates the 49 rows, and checks the sum.
+The profile is verified separately by \texttt{profile\_input.py}. The groups in Table~\ref{tab:recinto}
+are rounded outwards.
+\begin{center}
+\small
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+ & Group & Formula & Rows & Lower bound & Upper bound\\\midrule
+\(B_{\rm roots}\) & Two root rows & \eqref{eq:pa-roots}
+  & 1 & \(0.207509\) & \(0.209141\)\\
+\(B_{\rm one}\) & One root row and one contact & \eqref{eq:pa-one}
+  & 6 & \(-2.316090\) & \(-2.297677\)\\
+\(B_{\rm sep}\) & Contacts on different paths & \eqref{eq:pa-separate}
+  & 3 & \(-0.153245\) & \(-0.152104\)\\
+\(B_{\rm O}\) & Contacts joined by oblique lines & \eqref{eq:pa-oblique}
+  & 2 & \(-0.631965\) & \(-0.629215\)\\
+\(B_{\rm C}\) & Contacts at a common column & \eqref{eq:pa-shared}
+  & 12 & \(-5.754838\) & \(-5.709355\)\\\midrule
+\(\mathcal P_1,\mathcal K_1\) & Single paths, with \(Y=Z=0\) & \eqref{eq:ot-rest}
+  & 5 & \(-1.179148\) & \(-1.161727\)\\
+\(Q_f\) & One contact in each source & \eqref{eq:ot-sources}
+  & 1 & \(0.145515\) & \(0.146056\)\\
+\(\mathrm{T2}_{\rm id}\) & Contacts on two paths of a site & \eqref{eq:ot-identity}
+  & 1 & \(-0.421786\) & \(-0.421116\)\\
+\(\mathrm{T2}_{\rm free}\) & Free knot on a column & \eqref{eq:ot-free}
+  & 4 & \(-1.224742\) & \(-1.204113\)\\
+\(\mathrm{T2}_{\rm free}\) & Free knot on an oblique line & \eqref{eq:ot-free}
+  & 5 & \(12.328604\) & \(12.393826\)\\
+\(\mathrm{T3}\) & Two cubic knots & \eqref{eq:ot-knots}
+  & 5 & \(-3.538851\) & \(-3.480445\)\\
+\(\mathcal S\) & The part with \(Y\) and \(Z\) & \eqref{eq:ad-four}
+  & 4 & \(1.268477\) & \(1.284803\)\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:recinto}\par\nobreak\smallskip\nobreak
+\textbf{Table \thetable.} Enclosures of the twelve groups. The first five give
+\(\mathfrak B_1(\mathrm{T1})\), and the others \(B_{2,\rm rest}\).
+\end{center}
+When the sums are formed before the values are rounded for display, the first five groups give
+\([-8.648626,-8.579211]\) and the other seven give \([7.378073,7.557281]\). With the precision of the
+individual rows, the total lies in \([-1.270553,-1.021931]\). In particular its upper endpoint is
+negative. This proves the proposition.
+\end{proof}
+
+The 49 centers and radii agree digit by digit when the rows are computed under Windows with the Microsoft
+compiler and under Linux with \texttt{g++} and the option \texttt{-ffp-contract=off}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign}]
+Proposition~\ref{prop:sign-b2} gives the interval. In particular \(B_2\ne0\), and
+Corollary~\ref{cor:classes} shows that the least period is six.
+\end{proof}
+
+\paragraph{The constant \(b_3\).} The input described above also gives a rigorous value of \(b_3\), which
+is used only in Corollary~\ref{cor:order}.
+
+\begin{proposicion}[Computer-assisted value of \(b_3\)]\label{prop:b3}
+The constant \(b_3\) of Theorem~\ref{thm:third} satisfies
+\[
+ 2.0030050<b_3<2.0030051 .
+\]
+\end{proposicion}
+\begin{proof}
+By Theorem~\ref{thm:third}, \(b_3=(8J_R+4J_D)/3\). Write each integrand in~\eqref{eq:JR-JD} as a product
+of sixteen values of \(S\) and \(u\), and replace these functions by their interpolants. The arguments are
+constant or have slope \(1\) or \(-1\) in the variable of integration, and their constant terms are
+multiples of \(1/3\). Since the interpolants are polynomials on intervals of width \(1/16\), each
+integrand is a polynomial between consecutive multiples of \(1/48\), with rational coefficients and degree
+at most \(224\). The program \texttt{b3.py} in the directory \texttt{b3} integrates it exactly. The
+interpolants are at least \(1\) for \(S\) and \(1/6\) for \(u\), and their errors are at most
+\(3\cdot10^{-15}\) and \(5\cdot10^{-16}\), so each factor has a relative error of at most
+\(3\cdot10^{-15}\). The integrals of the profile therefore lie between the computed ones multiplied by
+\((1-3\cdot10^{-15})^{16}\) and by \((1+3\cdot10^{-15})^{16}\). This gives
+\[
+ 0.4161823714018<J_R<0.4161823714020,\qquad
+ 0.6698890520875<J_D<0.6698890520877 .
+\]
+The linear combination was formed before either integral was rounded, and \(b_3\) lies between
+\(2.0030050598550\) and \(2.0030050598553\).
+\end{proof}

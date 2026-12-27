@@ -1,0 +1,45 @@
+\section{Introduction}\label{sec:intro}
+The \(n\)-queens problem asks how many ways there are to place \(n\) queens on an \(n\times n\) board so
+that no two attack each other. We denote this number by \(Q(n)\) and count solutions related by a symmetry
+separately. If we record the column of the queen in each row, a solution becomes a permutation \(\sigma\)
+of \(\{0,\ldots,n-1\}\) for which the \(n\) differences \(i-\sigma(i)\) are distinct and so are the \(n\)
+sums \(i+\sigma(i)\).
+
+Bell and Stevens~\cite{bs} survey the history of the problem. The growth of \(Q(n)\) was conjectured by
+Rivin, Vardi, and Zimmermann~\cite{rvz} and established by Luria~\cite{luria}, by Luria and
+Simkin~\cite{ls}, and by Bowtell and Keevash~\cite{bk}. Simkin~\cite{simkin} determined the leading
+exponential scale by means of a variational problem, and its constant has been computed with high
+accuracy~\cite{nab}. There are also numerical estimates of \(Q(n)\) for large \(n\)~\cite{zm,llw}.
+
+How does the number of placements depend on the arithmetic of \(n\)? For a fixed number \(q\) of queens
+the answer is known. Chaiken, Hanusa, and Zaslavsky~\cite{chz,chzii} showed that the number of ways to
+place \(q\) nonattacking queens on an \(n\times n\) board is a quasipolynomial in \(n\), that is, a
+polynomial whose coefficients are periodic functions of \(n\). Their proof is based on Ehrhart's theory of
+lattice points in polytopes~\cite{ehrhart,br}. It does not apply to \(Q(n)\), where the number of queens
+grows with the board. On the toroidal board the residue class of \(n\) matters even for the existence of
+solutions, since Pólya~\cite{polya} proved that they exist exactly when \(n\) is congruent to \(1\) or
+\(5\) modulo \(6\) (see also~\cite{bk}). On the ordinary board there are solutions for every \(n\ge4\),
+and it is natural to ask at which order of the asymptotic expansion the residue class of \(n\) first
+appears. We answer this question for the expansion about the canonical predictor.
+
+The predictor \(Q_{\rm pred}(n)\), introduced in~\cite{pc}, is computed on the finite board from the
+maximizer of an entropy. Its logarithm \(\ell_n=\log Q_{\rm pred}(n)\) has the same leading term and the
+same constant term as \(\log Q(n)\)~\cite{tc}; the proofs use our results on the variational
+profile~\cite{pv} and on the last rows of a solution~\cite{ef}. The finer comparison concerns the signed
+error
+\[
+ R_Q(n)=\log Q(n)-\ell_n .
+\]
+In~\cite{c1} we proved that \(nR_Q(n)\) converges to a constant \(\cerr\), for which we gave an explicit
+formula, and in the companion paper~\cite{c2} that \(R_Q(n)=\cerr/n+c_2/n^2+o(n^{-2})\) with another
+constant \(c_2\). Neither of these two coefficients depends on the residue class of \(n\).
+
+In the present paper we show that the expansion of \(R_Q(n)\) continues to every order, with coefficients
+\(c_s(n)\) that are periodic functions of \(n\) (Theorem~\ref{thm:periodic}). We also determine the form
+of the third coefficient, which is the first one that is not constant (Theorem~\ref{thm:third}). It is the
+sum of a constant, a term of period three, and a term of period two. That the term of period three is
+different from zero is seen without any numerical computation. That the term of period two is also
+different from zero is proved with computer assistance (Theorem~\ref{thm:sign}). The least period of
+\(c_3\) is therefore six. A rigorous value of \(b_3\) then determines the order of the values of \(c_3\)
+on the six residue classes (Corollary~\ref{cor:order}).
+\input{partes/intro_mecanismo}
